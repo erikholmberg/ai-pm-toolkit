@@ -21,7 +21,7 @@ What you need to know about building on Amazon Bedrock—without being an AWS ex
 | Concept | What it means |
 |--------|----------------|
 | **Foundation model (FM)** | A pre-trained model (e.g. Claude, Llama) you invoke via API. |
-| **Model ID** | The Bedrock identifier for a model (e.g. `anthropic.claude-3-5-sonnet-v2-20241022`). |
+| **Model ID** | The Bedrock identifier for a model (of the form `anthropic.<model>-<date>-v<n>:0`; copy the exact ID from the Bedrock console's model catalog, since IDs change with each model release). |
 | **On-demand inference** | Pay per request (per input/output token). Default for most use cases. |
 | **Provisioned Throughput** | Reserve capacity (model units) for predictable latency and higher throughput; billed by time. |
 | **Batch inference** | Submit large jobs (e.g. overnight); often ~50% cheaper than on-demand. |
@@ -34,7 +34,7 @@ What you need to know about building on Amazon Bedrock—without being an AWS ex
 
 | Provider | Examples | Typical use |
 |----------|----------|-------------|
-| **Anthropic** | Claude 3.5 Sonnet, Claude 3 Haiku | General chat, long context, strong instruction-following |
+| **Anthropic** | Claude Opus, Sonnet and Haiku (current generation per the Bedrock model catalog) | General chat, long context, strong instruction-following |
 | **Amazon** | Nova, Titan (text, embeddings, image) | Low latency, embeddings, image generation, AWS-native |
 | **Meta** | Llama 3.2, 3.3 | Open weights, cost-effective, customization (fine-tuning) |
 | **Mistral** | Mistral Large, Ministral | Multilingual, good quality/cost |

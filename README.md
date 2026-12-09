@@ -24,7 +24,8 @@ A comprehensive collection of prompts, templates, tools, and frameworks for Prod
 | [**prompts/**](./prompts/) | AI-assisted prompts for core PM tasks, AI/ML work, and developer communities |
 | [**templates/**](./templates/) | PRD, postmortem, OKRs, RICE, technical specs, prioritization, prompt library management |
 | [**scripts/**](./scripts/) | 118 Python utilities by category: experiments, cost/ROI, delivery & velocity, adoption & health, incidents/SLO, feedback & support, risk & governance, launch, evals, strategy, agentic AI & orchestration, AI safety & red-teaming — plus shared modules for [pricing](./scripts/model_pricing.py), [CSV headers](./scripts/csv_columns.py), [result envelope](./scripts/toolkit_io.py), and a [smoke test](./scripts/smoke-test.py) that runs all 114 scripts against real sample data. See [scripts/README.md](./scripts/README.md) for the full index and sample CSVs. |
-| [**connectors/**](./connectors/) | Pull data from Jira (API or CSV export) and AI gateways (LiteLLM, OpenRouter) into the CSV shapes `scripts/` already reads — canonical [dataset contracts](./connectors/datasets.py), a [one-command CLI](./connectors/fetch.py), and a [self-test](./connectors/self-test.py) that verifies each connector's output actually feeds its consuming scripts. See [connectors/README.md](./connectors/README.md). |
+| [**connectors/**](./connectors/) | Pull data from Jira (API or CSV export — issues, sprint aggregates, burndown, status history), AI gateways (LiteLLM, OpenRouter), and eval platforms (Braintrust, or any export) into the CSV shapes `scripts/` already reads — canonical [dataset contracts](./connectors/datasets.py), a [one-command CLI](./connectors/fetch.py), and a [self-test](./connectors/self-test.py) that verifies each connector's output actually feeds its consuming scripts. See [connectors/README.md](./connectors/README.md). |
+| [**plugin/**](./plugin/) | Claude Code plugin: `sprint-review`, `llm-cost-review` and `eval-gate` skills that fetch, analyze and interpret in one request |
 | [**frameworks/**](./frameworks/) | Prioritization, ML product lifecycle, build vs. buy, AI feature deprecation, SPACE (team health) |
 | [**mcps/**](./mcps/) | MCP servers for Jira, Confluence, GitHub, Slack, Notion, Braintrust, LangSmith, product analytics, and Calendar/meetings ([mcps/README.md](./mcps/README.md)) |
 | [**agents/**](./agents/) | System prompts, rules, and patterns for AI agents |
@@ -88,7 +89,7 @@ python scripts/nps-csat-summary.py nps --promoters 40 --passives 30 --detractors
 python scripts/survey-sample-size.py --margin 0.05 --confidence 0.95
 python scripts/latency-slo-calculator.py --availability 99.9 --requests-per-month 10e6
 python scripts/churn-risk-calculator.py --cohort "New Users" --usage-drop 40 --adoption 25 --tickets 12
-python scripts/prompt-cost-optimizer.py --file prompt.txt --model gpt-4o --requests-per-month 500000
+python scripts/prompt-cost-optimizer.py --file prompt.txt --model claude-opus-5-5 --requests-per-month 500000
 python scripts/data-drift-detector.py --baseline baseline.csv --current current.csv
 python scripts/adoption-funnel-analyzer.py --steps "Visit:10000" "Signup:4000" "Activate:2500" "Repeat:800"
 python scripts/sla-uptime-calculator.py --sla 99.9 --incidents 45 120 15 --forecast-days 90
@@ -132,12 +133,23 @@ python scripts/model_pricing.py --check
 python scripts/launch-checklist.py --name "Agent Copilot" --type backend --csv gate.csv
 ```
 
+### Using the Claude Code plugin
+
+Three skills chain the connectors and scripts into one request: `/pm-toolkit:sprint-review`, `/pm-toolkit:llm-cost-review`, and `/pm-toolkit:eval-gate`. Each fetches the data, runs the relevant scripts, and reports the decision with its caveats.
+
+```bash
+claude --plugin-dir ./plugin          # from a clone of this repo
+```
+
+Or install it: `claude plugin marketplace add erikholmberg/ai-pm-toolkit`, then `claude plugin install pm-toolkit@ai-pm-toolkit`. See [plugin/README.md](./plugin/README.md).
+
 ### Trusting the numbers
 
 - **Pricing** comes from one table ([scripts/model_pricing.py](./scripts/model_pricing.py)),
-  and every model carries a `last_verified` date. Anthropic rates are verified; Bedrock,
-  OpenAI, and Google entries are inherited from earlier versions of this toolkit and are
-  labeled `UNVERIFIED` until checked. Run `python scripts/model_pricing.py --check` to see
+  and every model carries a `last_verified` date. Anthropic, OpenAI, and Google
+  current-generation rates were checked against each vendor's pricing page on 2026-12-09;
+  Bedrock entries and a few retired-generation models are inherited from earlier versions
+  of this toolkit and are labeled `UNVERIFIED` until checked. Run `python scripts/model_pricing.py --check` to see
   what needs attention, and expect any comparison including an unverified model to say so.
 - **CSV headers** don't have to match exactly. `Duration (Minutes)`, `duration_minutes`,
   and `DURATION MINUTES` all resolve to the same column, so a raw Jira or analytics export
@@ -166,6 +178,7 @@ python scripts/launch-checklist.py --name "Agent Copilot" --type backend --csv g
 pm-toolkit/
 ├── README.md
 ├── .gitignore
+├── plugin/                   # Claude Code plugin: sprint-review, llm-cost-review, eval-gate skills
 ├── prompts/
 │   ├── core-pm/              # PRDs, user stories, stakeholder updates, pricing page, API changelog
 │   ├── ai-ml/                # ML system design, model cards, MLOps, migration playbooks
@@ -176,7 +189,7 @@ pm-toolkit/
 │   ├── datasets.py           # Canonical dataset contracts (the column shapes scripts read)
 │   ├── fetch.py              # CLI: fetch.py <source> <dataset> --out FILE
 │   ├── base.py               # Shared config, retries, normalization, provenance sidecar
-│   ├── sources/              # One module per system (csvfile, jira, gateway)
+│   ├── sources/              # One module per system (csvfile, jira, gateway, evals)
 │   ├── profiles/             # Per-instance field mappings (e.g. Jira custom field IDs)
 │   └── fixtures/             # Recorded responses for offline runs and self-test
 ├── frameworks/               # Prioritization, ML lifecycle, build vs. buy, deprecation playbook, SPACE

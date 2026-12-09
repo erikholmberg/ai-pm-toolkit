@@ -16,7 +16,7 @@ You are helping me choose an Amazon Bedrock foundation model for a product featu
 - **Volume:** [e.g. 10K requests/day, batch overnight jobs]
 
 ## Available model families (representative)
-- **Anthropic Claude** (e.g. Claude 3.5 Sonnet, Haiku, Opus): Strong instruction-following, long context, higher cost for larger models.
+- **Anthropic Claude** (Haiku, Sonnet and Opus tiers): Strong instruction-following, long context, higher cost for larger models.
 - **Amazon Nova / Titan**: Low latency, cost-effective, good for high volume; Titan for embeddings and image.
 - **Meta Llama** (e.g. 3.2, 3.3): Open, cost-effective, fine-tunable.
 - **Mistral** (e.g. Mistral Large, Ministral): Good quality/cost, multilingual.

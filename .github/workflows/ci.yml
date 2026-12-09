@@ -45,3 +45,40 @@ jobs:
 
       - name: Run connector self-test
         run: python connectors/self-test.py --verbose
+
+  mcp-build:
+    name: MCP build (${{ matrix.server }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        server:
+          - braintrust-pm-tools
+          - calendar-meetings-pm-tools
+          - confluence-docs
+          - github-pm-tools
+          - jira-pm-assistant
+          - langsmith-pm-tools
+          - notion-pm-tools
+          - product-analytics-pm-tools
+          - slack-pm-assistant
+    defaults:
+      run:
+        working-directory: mcps/servers/${{ matrix.server }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: mcps/servers/${{ matrix.server }}/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Type-check and compile. Two of the nine servers did not compile before
+      # this job existed, and nothing noticed.
+      - name: Build
+        run: npm run build

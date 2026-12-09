@@ -16,22 +16,18 @@ Requirements:
 
 import argparse
 import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Optional, List, Any
 
-# Approximate USD per 1M tokens (input / output) - update as needed
-DEFAULT_PRICING: Dict[str, Dict[str, float]] = {
-    "claude-3-opus-20240229": {"input": 15.0, "output": 75.0},
-    "claude-3-sonnet-20240229": {"input": 3.0, "output": 15.0},
-    "claude-3-haiku-20240307": {"input": 0.25, "output": 1.25},
-    "claude-3-5-sonnet-20241022": {"input": 3.0, "output": 15.0},
-    "gpt-4o": {"input": 2.5, "output": 10.0},
-    "gpt-4o-mini": {"input": 0.15, "output": 0.60},
-    "gpt-4-turbo": {"input": 10.0, "output": 30.0},
-    "gpt-4": {"input": 30.0, "output": 60.0},
-    "gpt-3.5-turbo": {"input": 0.50, "output": 1.50},
-}
+# Prices come from the toolkit's shared table (scripts/model_pricing.py) so
+# this script cannot drift from the cost scripts. It used to carry its own
+# table, which had fallen two model generations behind.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import model_pricing  # noqa: E402
+
+DEFAULT_MODEL = "claude-sonnet-5-5"
 
 
 @dataclass
@@ -48,13 +44,23 @@ class CostEstimate:
 
 
 def get_pricing(model: str) -> Dict[str, float]:
-    """Get pricing for model (per 1M tokens). Uses first key match if full name not found."""
-    model_lower = model.lower()
-    for key, val in DEFAULT_PRICING.items():
-        if key.lower() in model_lower or model_lower in key.lower():
-            return val
-    # Default to sonnet-like if unknown
-    return {"input": 3.0, "output": 15.0}
+    """Price per 1M tokens for `model`, from the shared pricing table.
+
+    Unknown models fall back to DEFAULT_MODEL with a warning rather than a
+    silent guess — an eval budget priced on the wrong model is worse than one
+    that says it could not price the model.
+    """
+    try:
+        p = model_pricing.lookup(model)
+        model_pricing.warn_if_stale(model)
+    except model_pricing.UnknownModelError:
+        print(
+            f"Warning: no price on file for '{model}'; using {DEFAULT_MODEL} rates. "
+            f"Run `python scripts/model_pricing.py --list` for known models.",
+            file=sys.stderr,
+        )
+        p = model_pricing.lookup(DEFAULT_MODEL)
+    return {"input": p.input_per_mtok, "output": p.output_per_mtok}
 
 
 def estimate_cost(
@@ -112,7 +118,7 @@ def estimate_from_results(results_path: str, model: Optional[str] = None) -> Opt
             out = r.get("output_tokens", total - inp)
             total_input += inp
             total_output += out
-    model_name = model or (items[0].get("judge_model") if items and isinstance(items[0], dict) else "claude-3-sonnet-20240229")
+    model_name = model or (items[0].get("judge_model") if items and isinstance(items[0], dict) else DEFAULT_MODEL)
     pricing = get_pricing(model_name)
     input_cost = (total_input / 1_000_000) * pricing["input"]
     output_cost = (total_output / 1_000_000) * pricing["output"]
@@ -153,7 +159,7 @@ def interactive():
         num = int(input("Number of test cases: ").strip())
         avg_in = int(input("Average input tokens per case (e.g. 500): ").strip())
         avg_out = int(input("Average output tokens per case (e.g. 300): ").strip())
-        model = input("Model name (default: claude-3-sonnet-20240229): ").strip() or "claude-3-sonnet-20240229"
+        model = input(f"Model name (default: {DEFAULT_MODEL}): ").strip() or DEFAULT_MODEL
     except (ValueError, EOFError):
         print("Invalid input.")
         return
@@ -166,7 +172,7 @@ def main():
     parser.add_argument("--cases", "-n", type=int, help="Number of test cases")
     parser.add_argument("--avg-input", "-i", type=int, default=500, help="Avg input tokens per case")
     parser.add_argument("--avg-output", "-o", type=int, default=400, help="Avg output tokens per case")
-    parser.add_argument("--model", "-m", default="claude-3-sonnet-20240229", help="Model name")
+    parser.add_argument("--model", "-m", default=DEFAULT_MODEL, help="Model name")
     parser.add_argument("--results", "-r", help="Path to results JSON to compute actual cost")
     parser.add_argument("--interactive", action="store_true", help="Interactive mode")
     parser.add_argument("--list-models", action="store_true", help="List known models and pricing")

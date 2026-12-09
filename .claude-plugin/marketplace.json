@@ -1,0 +1,12 @@
+{
+  "name": "ai-pm-toolkit",
+  "description": "Skills that run the AI PM Toolkit's connectors and analysis scripts",
+  "owner": { "name": "Erik Holmberg" },
+  "plugins": [
+    {
+      "name": "pm-toolkit",
+      "source": "./plugin",
+      "description": "Sprint review, LLM cost review and eval gate over the toolkit's connectors and scripts"
+    }
+  ]
+}

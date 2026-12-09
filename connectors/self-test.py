@@ -18,7 +18,8 @@ red immediately, instead of six weeks later in a report nobody re-derived.
 Usage:
     python self-test.py
     python self-test.py --verbose
-    python self-test.py --only csvfile
+    python self-test.py --only csvfile      # by source
+    python self-test.py --only sprints      # or by dataset
     python self-test.py --output report.json
 
 Requirements:
@@ -48,26 +49,129 @@ FIXTURES = HERE / "fixtures"
 # like a contract failure but isn't one.
 CONSUMER_EXTRA_ARGS: Dict[str, List[str]] = {
     "sprint-scope-checker": ["--capacity", "30"],
+    # Single-file mode needs to be told which two runs to pair. These name runs
+    # in the fixture; they select rows, they do not map columns.
+    "eval-run-diff": ["--baseline-run", "prompt-v5", "--candidate-run", "prompt-v6"],
 }
 
-# How each connector is driven in the test. Adding a source means adding a line.
-CONNECTOR_CASES: Dict[str, Dict[str, Any]] = {
-    "csvfile": {
+# How each connector is driven in the test: one case per (source, dataset).
+# Adding a source, or a dataset to a source, means adding an entry.
+CONNECTOR_CASES: List[Dict[str, Any]] = [
+    {
+        "source": "csvfile",
         "dataset": "issues",
         "args": ["--input", str(FIXTURES / "sample-jira-export.csv")],
         "min_rows": 6,
     },
-    "jira": {
+    {
+        "source": "jira",
         "dataset": "issues",
         "args": ["--offline", "--with-started"],
         "min_rows": 42,
     },
-    "gateway": {
+    {
+        "source": "jira",
+        "dataset": "sprints",
+        "args": ["--offline"],
+        # Five closed sprints in the fixture; the open one is left out.
+        "min_rows": 5,
+        "check": "_check_sprints",
+    },
+    {
+        "source": "jira",
+        "dataset": "burndown",
+        "args": ["--offline", "--sprint", "Sprint 41"],
+        "min_rows": 5,
+    },
+    {
+        "source": "jira",
+        "dataset": "transitions",
+        "args": ["--offline"],
+        "min_rows": 100,
+    },
+    {
+        "source": "gateway",
         "dataset": "llm_usage",
         "args": ["--offline"],
         "min_rows": 30,
     },
-}
+    {
+        "source": "evals",
+        "dataset": "eval_runs",
+        "args": ["--offline"],
+        # 6 live experiments x 4 scores; the deleted experiment contributes none.
+        "min_rows": 24,
+        "check": "_check_eval_runs",
+    },
+    {
+        "source": "evals",
+        "dataset": "eval_cases",
+        "args": ["--offline", "--score", "Factuality"],
+        "min_rows": 118,
+        "check": "_check_eval_cases",
+    },
+]
+
+
+def _check_eval_runs(data: List[Dict[str, str]]) -> List[str]:
+    problems = []
+    runs = {row["run_id"] for row in data}
+    if any("abandoned" in run for run in runs):
+        problems.append("eval_runs: a deleted experiment was included")
+    if len(runs) != 6:
+        problems.append(f"eval_runs: expected 6 runs, got {len(runs)}")
+    return problems
+
+
+def _check_eval_cases(data: List[Dict[str, str]]) -> List[str]:
+    """One row per case, not per span, and the two runs must actually pair."""
+    problems = []
+    by_run: Dict[str, set] = {}
+    for row in data:
+        by_run.setdefault(row["run_id"], set()).add(row["case_id"])
+    if len(by_run) != 2:
+        return [f"eval_cases: expected the latest 2 runs, got {sorted(by_run)}"]
+    for run, ids in by_run.items():
+        if len(ids) > 60:
+            problems.append(
+                f"eval_cases: {run} has {len(ids)} cases but the fixture has 60 "
+                f"— scorer spans are being counted as cases"
+            )
+    shared = set.intersection(*by_run.values())
+    if len(shared) < 58:
+        problems.append(
+            f"eval_cases: only {len(shared)} cases pair across runs, expected 58 "
+            f"— case ids are not stable between experiments"
+        )
+    return problems
+
+
+def _check_sprints(data: List[Dict[str, str]]) -> List[str]:
+    """Scope has to balance: what went in equals what came out.
+
+    committed + added - removed is everything that was ever the sprint's to
+    do; completed + carry_over is where it all ended up. A replay bug (an issue
+    counted in two buckets, or dropped between them) breaks the equality long
+    before it produces a number anyone would question by eye.
+    """
+    problems = []
+    for row in data:
+        try:
+            scope = float(row["committed"]) + float(row["added"]) - float(row["removed"])
+            outcome = float(row["completed"]) + float(row["carry_over"])
+        except (KeyError, ValueError) as exc:
+            problems.append(f"sprints: unreadable row {row.get('sprint')!r}: {exc}")
+            continue
+        if abs(scope - outcome) > 1e-6:
+            problems.append(
+                f"sprints: {row['sprint']} does not balance — committed+added-removed "
+                f"= {scope:g} but completed+carry_over = {outcome:g}"
+            )
+    if not any(float(r.get("removed") or 0) for r in data):
+        problems.append("sprints: fixture has a mid-sprint removal but none was detected")
+    if not any(float(r.get("added") or 0) for r in data):
+        problems.append("sprints: fixture has mid-sprint additions but none was detected")
+    return problems
 
 
 def _run(cmd: List[str], cwd: Optional[Path] = None) -> Tuple[int, str]:
@@ -84,7 +188,7 @@ def _run(cmd: List[str], cwd: Optional[Path] = None) -> Tuple[int, str]:
 def _row_count(output: str) -> Optional[int]:
     """Largest integer a consumer reports, as a proxy for 'it saw the data'.
 
-    Deliberately loose: these 7 scripts each phrase their headline count
+    Deliberately loose: the consuming scripts each phrase their headline count
     differently ("Total items", "Tickets analyzed", "Completed"), and pinning
     an exact phrase per script would break every time one is reworded. All this
     needs to distinguish is 'found rows' from 'found nothing'.
@@ -93,7 +197,8 @@ def _row_count(output: str) -> Optional[int]:
     return max(numbers) if numbers else None
 
 
-def test_connector(name: str, case: Dict[str, Any], verbose: bool) -> Dict[str, Any]:
+def test_connector(case: Dict[str, Any], verbose: bool) -> Dict[str, Any]:
+    name = case["source"]
     result: Dict[str, Any] = {
         "connector": name,
         "dataset": case["dataset"],
@@ -131,6 +236,8 @@ def test_connector(name: str, case: Dict[str, Any], verbose: bool) -> Dict[str, 
             result["failures"].append(
                 f"fetch produced {rows} rows, expected >= {case.get('min_rows', 1)}"
             )
+        if case.get("check"):
+            result["failures"].extend(globals()[case["check"]](data))
 
         sidecar = Path(f"{out}.meta.json")
         if not sidecar.exists():
@@ -245,21 +352,33 @@ def main(argv: List[str]) -> int:
     parser.add_argument("--output", help="Write a JSON report")
     args = parser.parse_args(argv)
 
-    cases = {
-        name: case
-        for name, case in CONNECTOR_CASES.items()
-        if not args.only or args.only in name
-    }
-    untested = [n for n in registry.names() if n not in CONNECTOR_CASES]
+    cases = [
+        case
+        for case in CONNECTOR_CASES
+        if not args.only
+        or args.only in case["source"]
+        or args.only in case["dataset"]
+    ]
+    # Every (source, dataset) a connector claims to provide needs a case: a
+    # dataset added to `provides` without one would otherwise pass untested.
+    covered = {(c["source"], c["dataset"]) for c in CONNECTOR_CASES}
+    untested = []
+    for source, cls, error in registry.describe_all():
+        if cls is None:
+            untested.append(f"{source} (import failed: {error})")
+            continue
+        for dataset in sorted(cls.provides):
+            if (source, dataset) not in covered:
+                untested.append(f"{source}:{dataset}")
 
     print("=" * 70)
     print("CONNECTOR SELF-TEST")
     print("=" * 70)
 
     results = []
-    for name, case in cases.items():
-        print(f"\n  {name} -> {case['dataset']}")
-        result = test_connector(name, case, args.verbose)
+    for case in cases:
+        print(f"\n  {case['source']} -> {case['dataset']}")
+        result = test_connector(case, args.verbose)
         results.append(result)
         ok = sum(1 for c in result["consumers"] if c.get("status") == "ok")
         total = len(result["consumers"])

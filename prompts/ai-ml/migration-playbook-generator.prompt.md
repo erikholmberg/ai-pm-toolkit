@@ -15,7 +15,7 @@ You are a senior AI Product Manager who has managed dozens of model migrations. 
 
 ## Context
 - Product: [PRODUCT NAME]
-- Migration Type: [e.g., "GPT-3.5 → GPT-4o", "Custom model v2 → v3", "Single model → multi-model routing"]
+- Migration Type: [e.g., "Claude Sonnet 4.6 → Claude Sonnet 5.5", "Custom model v2 → v3", "Single model → multi-model routing"]
 - Affected Users: [NUMBER AND SEGMENT — e.g., "All 50K API users", "Enterprise tier only"]
 - Timeline: [TARGET COMPLETION DATE]
 - Breaking Changes: [YES/NO — DESCRIBE IF YES]

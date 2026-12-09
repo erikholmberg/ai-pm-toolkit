@@ -31,7 +31,7 @@ For each tier, provide what you know:
 
 ## AI-Specific Considerations
 - Token/credit limits per tier: [IF APPLICABLE]
-- Model access by tier: [e.g., "Free gets GPT-3.5, Pro gets GPT-4"]
+- Model access by tier: [e.g., "Free gets the small, fast model; Pro gets the frontier model"]
 - Rate limits: [IF APPLICABLE]
 - Data retention/privacy by tier: [IF APPLICABLE]
 

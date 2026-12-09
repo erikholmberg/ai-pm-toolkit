@@ -75,7 +75,18 @@ def write_multiplier(ttl: str) -> float:
     )
 
 
-def breakeven_reads_per_write(ttl: str) -> float:
+def read_multiplier(model: Optional[str] = None) -> float:
+    """Cache-read rate as a fraction of input price. Per-model: the newest
+    models read cheaper than the 0.1x default, which moves the break-even."""
+    if model:
+        try:
+            return model_pricing.cache_read_multiplier(model)
+        except Exception:
+            pass
+    return model_pricing.CACHE_READ_MULTIPLIER
+
+
+def breakeven_reads_per_write(ttl: str, model: Optional[str] = None) -> float:
     """Reads needed per write before caching is cheaper than not caching.
 
     A write costs (write_mult - 1) extra versus plain input; each read saves
@@ -84,7 +95,7 @@ def breakeven_reads_per_write(ttl: str) -> float:
     model_pricing.CACHE_BREAKEVEN_REQUESTS carries the rounded version.
     """
     extra = write_multiplier(ttl) - 1.0
-    saved = 1.0 - model_pricing.CACHE_READ_MULTIPLIER
+    saved = 1.0 - read_multiplier(model)
     return extra / saved
 
 
@@ -144,7 +155,7 @@ def economics(
     without = equivalent_input * rate
     with_cache = (
         uncached_input * rate
-        + cached_input * rate * model_pricing.CACHE_READ_MULTIPLIER
+        + cached_input * rate * read_multiplier(model)
         + cache_written * rate * write_multiplier(ttl)
     )
     cacheable = cached_input + cache_written
@@ -265,7 +276,7 @@ def analyze_measured(
 def _verdict(entry: Dict[str, Any], ttl: str, assumed_prefix: Optional[int]) -> str:
     if not entry["caching_on"]:
         return "off"
-    if entry["reads_per_write"] < breakeven_reads_per_write(ttl):
+    if entry["reads_per_write"] < breakeven_reads_per_write(ttl, entry.get("model")):
         # Paying the write premium more often than the reads repay it.
         return "losing"
     if entry["savings_pct"] < 5:
@@ -378,7 +389,7 @@ def analyze_projection(
         "predicted_hit_rate": hit,
         "daily": econ,
         "monthly_savings_usd": econ["savings_usd"] * 30,
-        "breakeven_reads_per_write": breakeven_reads_per_write(ttl),
+        "breakeven_reads_per_write": breakeven_reads_per_write(ttl, model),
         "breakeven_requests_per_day": _breakeven_rate(
             model, prefix_tokens, other_input_tokens, ttl, concurrency
         ),
@@ -688,7 +699,7 @@ def main() -> int:
         "(default: 1). Raising this lowers the hit rate.",
     )
     parser.add_argument(
-        "--model", default="claude-sonnet-5", help="Model for projection mode"
+        "--model", default="claude-sonnet-5-5", help="Model for projection mode"
     )
     parser.add_argument(
         "--ttl", default="5m", choices=["5m", "1h"], help="Cache TTL (default: 5m)"

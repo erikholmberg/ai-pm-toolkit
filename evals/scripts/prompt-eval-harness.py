@@ -40,6 +40,19 @@ except ImportError:
     PANDAS_AVAILABLE = False
 
 
+def _anthropic_text(response) -> str:
+    """Visible text of an Anthropic response.
+
+    Current Claude models think by default, so content[0] is often a thinking
+    block rather than the answer — join the text blocks instead. A refusal
+    comes back as HTTP 200 with stop_reason "refusal" and no usable text, so
+    surface it as an error instead of scoring an empty string.
+    """
+    if getattr(response, "stop_reason", None) == "refusal":
+        raise RuntimeError("model declined the request (stop_reason: refusal)")
+    return "".join(b.text for b in response.content if getattr(b, "type", "") == "text")
+
+
 @dataclass
 class TestCase:
     """A single test case for evaluation."""
@@ -67,7 +80,7 @@ class EvalResult:
 class PromptEvaluator:
     """Evaluate prompts against test cases."""
     
-    def __init__(self, model: str = "claude-3-haiku-20240307"):
+    def __init__(self, model: str = "claude-haiku-5-5"):
         self.model = model
         self.results: List[EvalResult] = []
         
@@ -92,11 +105,11 @@ class PromptEvaluator:
         if self.provider == "anthropic":
             response = self.client.messages.create(
                 model=self.model,
-                max_tokens=1024,
+                max_tokens=16000,
                 system=system_prompt,
                 messages=[{"role": "user", "content": user_input}]
             )
-            output = response.content[0].text
+            output = _anthropic_text(response)
             tokens = response.usage.input_tokens + response.usage.output_tokens
             
         elif self.provider == "openai":
@@ -345,19 +358,19 @@ def interactive_mode():
     
     # Get model selection
     print("\nAvailable models:")
-    print("1. claude-3-haiku-20240307 (fast, cheap)")
-    print("2. claude-3-sonnet-20240229 (balanced)")
-    print("3. gpt-3.5-turbo (fast)")
-    print("4. gpt-4 (quality)")
+    print("1. claude-haiku-5-5 (fast, cheap)")
+    print("2. claude-sonnet-5-5 (balanced)")
+    print("3. gpt-6-luna (fast)")
+    print("4. gpt-6.2-sol (quality)")
     
     choice = input("\nSelect model (1-4, default 1): ").strip() or "1"
     models = {
-        "1": "claude-3-haiku-20240307",
-        "2": "claude-3-sonnet-20240229",
-        "3": "gpt-3.5-turbo",
-        "4": "gpt-4"
+        "1": "claude-haiku-5-5",
+        "2": "claude-sonnet-5-5",
+        "3": "gpt-6-luna",
+        "4": "gpt-6.2-sol"
     }
-    model = models.get(choice, "claude-3-haiku-20240307")
+    model = models.get(choice, "claude-haiku-5-5")
     
     print(f"\nUsing model: {model}")
     

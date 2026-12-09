@@ -76,6 +76,19 @@ except ImportError:
     OPENAI_AVAILABLE = False
 
 
+def _anthropic_text(response) -> str:
+    """Visible text of an Anthropic response.
+
+    Current Claude models think by default, so content[0] is often a thinking
+    block rather than the answer — join the text blocks instead. A refusal
+    comes back as HTTP 200 with stop_reason "refusal" and no usable text, so
+    surface it as an error instead of scoring an empty string.
+    """
+    if getattr(response, "stop_reason", None) == "refusal":
+        raise RuntimeError("model declined the request (stop_reason: refusal)")
+    return "".join(b.text for b in response.content if getattr(b, "type", "") == "text")
+
+
 # ---------------------------------------------------------------------------
 # Theme / keyword dictionaries
 # ---------------------------------------------------------------------------
@@ -303,10 +316,10 @@ Be specific. Use actual quotes. Include participant identifiers. Format as clear
                 return "Error: pip install anthropic"
             client = anthropic.Anthropic()
             resp = client.messages.create(
-                model=model, max_tokens=4096, temperature=0.2,
+                model=model, max_tokens=16000,
                 messages=[{"role": "user", "content": prompt}],
             )
-            return resp.content[0].text
+            return _anthropic_text(resp)
         elif "gpt" in model.lower():
             if not OPENAI_AVAILABLE:
                 return "Error: pip install openai"
@@ -526,7 +539,7 @@ def main():
 Examples:
   %(prog)s --csv interviews.csv
   %(prog)s --dir ./interviews/
-  %(prog)s --csv interviews.csv --llm --model claude-3-5-sonnet-20241022
+  %(prog)s --csv interviews.csv --llm --model claude-sonnet-5-5
   %(prog)s --csv interviews.csv --output-opportunity needs.csv
         """,
     )
@@ -534,7 +547,7 @@ Examples:
     parser.add_argument("--json", "-j", type=str, help="JSON file with interview notes")
     parser.add_argument("--dir", "-d", type=str, help="Directory of .txt/.md interview files")
     parser.add_argument("--llm", action="store_true", help="Use LLM for deeper analysis")
-    parser.add_argument("--model", type=str, default="claude-3-5-sonnet-20241022", help="LLM model for analysis")
+    parser.add_argument("--model", type=str, default="claude-sonnet-5-5", help="LLM model for analysis")
     parser.add_argument("--output", "-o", type=str, help="Write full results to JSON file")
     parser.add_argument("--output-opportunity", type=str, help="Export themes as opportunity scorer CSV")
     args = parser.parse_args()

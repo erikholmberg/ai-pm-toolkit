@@ -48,6 +48,19 @@ except ImportError:
     TQDM_AVAILABLE = False
 
 
+def _anthropic_text(response) -> str:
+    """Visible text of an Anthropic response.
+
+    Current Claude models think by default, so content[0] is often a thinking
+    block rather than the answer — join the text blocks instead. A refusal
+    comes back as HTTP 200 with stop_reason "refusal" and no usable text, so
+    surface it as an error instead of scoring an empty string.
+    """
+    if getattr(response, "stop_reason", None) == "refusal":
+        raise RuntimeError("model declined the request (stop_reason: refusal)")
+    return "".join(b.text for b in response.content if getattr(b, "type", "") == "text")
+
+
 @dataclass
 class TestCase:
     """A test case with input and model output to evaluate."""
@@ -89,7 +102,7 @@ class LLMJudge:
     
     def __init__(
         self,
-        judge_model: str = "claude-3-sonnet-20240229",
+        judge_model: str = "claude-sonnet-5-5",
         dimensions: Optional[Dict[str, str]] = None,
         scale: int = 5,
         temperature: float = 0.0
@@ -98,10 +111,12 @@ class LLMJudge:
         Initialize the LLM judge.
         
         Args:
-            judge_model: Model to use as judge (e.g., "claude-3-sonnet-20240229", "gpt-4")
+            judge_model: Model to use as judge (e.g., "claude-sonnet-5-5", "gpt-6.2-sol")
             dimensions: Custom evaluation dimensions {name: description}
             scale: Scoring scale (1-5, 1-10, etc.)
-            temperature: Temperature for judge model (lower = more consistent)
+            temperature: Temperature for OpenAI judges (lower = more consistent).
+                Not sent to Claude: current Claude models reject sampling
+                parameters, so judge consistency there comes from the rubric.
         """
         self.judge_model = judge_model
         self.dimensions = dimensions or self.DEFAULT_DIMENSIONS
@@ -130,11 +145,10 @@ class LLMJudge:
             if self.provider == "anthropic":
                 response = self.client.messages.create(
                     model=self.judge_model,
-                    max_tokens=2048,
-                    temperature=self.temperature,
+                    max_tokens=16000,
                     messages=[{"role": "user", "content": prompt}]
                 )
-                output = response.content[0].text
+                output = _anthropic_text(response)
                 tokens = response.usage.input_tokens + response.usage.output_tokens
                 
             elif self.provider == "openai":
@@ -547,19 +561,19 @@ def interactive_mode():
     
     # Get judge model
     print("\nSelect judge model:")
-    print("1. claude-3-sonnet-20240229 (recommended)")
-    print("2. claude-3-opus-20240229 (highest quality)")
-    print("3. gpt-4 (OpenAI)")
-    print("4. gpt-4-turbo (OpenAI, faster)")
+    print("1. claude-sonnet-5-5 (recommended)")
+    print("2. claude-opus-5-5 (highest quality)")
+    print("3. gpt-6.2-sol (OpenAI)")
+    print("4. gpt-6.2-astra (OpenAI, highest quality)")
     
     choice = input("\nSelect (1-4, default 1): ").strip() or "1"
     models = {
-        "1": "claude-3-sonnet-20240229",
-        "2": "claude-3-opus-20240229",
-        "3": "gpt-4",
-        "4": "gpt-4-turbo"
+        "1": "claude-sonnet-5-5",
+        "2": "claude-opus-5-5",
+        "3": "gpt-6.2-sol",
+        "4": "gpt-6.2-astra"
     }
-    judge_model = models.get(choice, "claude-3-sonnet-20240229")
+    judge_model = models.get(choice, "claude-sonnet-5-5")
     
     # Get test case file
     test_file = input("\nPath to test cases JSON file: ").strip()
@@ -612,13 +626,13 @@ Examples:
   python llm-as-judge-evaluator.py --input test_cases.json --output results.json
   
   # Use specific judge model
-  python llm-as-judge-evaluator.py --input test.json --judge gpt-4
+  python llm-as-judge-evaluator.py --input test.json --judge claude-opus-5-5
         """
     )
     
     parser.add_argument("--input", "-i", help="Input test cases JSON file")
     parser.add_argument("--output", "-o", help="Output results file (JSON or CSV)")
-    parser.add_argument("--judge", "-j", default="claude-3-sonnet-20240229",
+    parser.add_argument("--judge", "-j", default="claude-sonnet-5-5",
                        help="Judge model to use")
     parser.add_argument("--interactive", action="store_true",
                        help="Run in interactive mode")

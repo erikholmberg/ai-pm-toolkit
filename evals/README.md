@@ -53,6 +53,13 @@ Use scripts in [scripts/](./scripts/) or your preferred eval framework.
 
 See [scripts/README.md](./scripts/README.md) for usage instructions (if present).
 
+**Already running evals in Braintrust (or exporting from another tool)?** Skip the hand-built CSV: [`connectors/`](../connectors/README.md#evals) pulls aggregate scores per run and per-case scores for two runs into the shapes `scripts/eval-score-trend.py` and `scripts/eval-run-diff.py` read.
+
+```bash
+python connectors/fetch.py evals eval_cases --project "Support Bot" --score Factuality --out eval-cases.csv
+python scripts/eval-run-diff.py --csv eval-cases.csv --baseline-run prompt-v5 --candidate-run prompt-v6 --by category
+```
+
 ### 5. Decide
 
 Eval results are an input to a decision, not the decision. Use [frameworks/ship-decision-framework.md](./frameworks/ship-decision-framework.md) to set the quality bar before you run, read the results past the average, and translate them into a ship/no-ship call and a rollout rung.

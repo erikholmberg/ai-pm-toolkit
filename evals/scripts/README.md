@@ -26,7 +26,7 @@ python llm-as-judge-evaluator.py --interactive
 python llm-as-judge-evaluator.py --input test_cases.json --output results.json
 
 # Use specific judge model
-python llm-as-judge-evaluator.py --input test.json --judge gpt-4 --output results.json
+python llm-as-judge-evaluator.py --input test.json --judge claude-opus-5-5 --output results.json
 
 # Custom scoring scale
 python llm-as-judge-evaluator.py --input test.json --scale 10
@@ -108,7 +108,7 @@ Estimate the cost of running evals (tokens × model price). Supports planning an
 **Usage:**
 
 ```bash
-python eval-cost-calculator.py --cases 500 --avg-input 200 --avg-output 300 --model claude-3-sonnet-20240229
+python eval-cost-calculator.py --cases 500 --avg-input 200 --avg-output 300 --model claude-sonnet-5-5
 python eval-cost-calculator.py --results results.json
 python eval-cost-calculator.py --interactive
 python eval-cost-calculator.py --list-models
@@ -164,8 +164,8 @@ export OPENAI_API_KEY=your-key-here
 ## Tips
 
 1. **Choose the right judge model:**
-   - For high-quality evaluation: `claude-3-opus-20240229` or `gpt-4`
-   - For faster/cheaper evaluation: `claude-3-sonnet-20240229` or `gpt-4-turbo`
+   - For high-quality evaluation: `claude-opus-5-5` or `gpt-6.2-astra`
+   - For faster/cheaper evaluation: `claude-sonnet-5-5` or `gpt-6.2-sol`
    - For large batches: Use faster models to reduce cost/time
 
 2. **Customize dimensions:**
