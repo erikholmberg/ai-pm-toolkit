@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 """
-jira connector — pull issues from Jira Cloud or Data Center.
+jira connector — pull issues and their history from Jira Cloud or Data Center.
+
+Provides four datasets from one JQL search:
+
+    issues        one row per ticket, as it stands now
+    sprints       committed / completed / carried-over points per sprint
+    burndown      daily remaining points for one sprint
+    transitions   every status each ticket entered, and when
+
+The last three are replayed from the changelog (see jira_history.py), which is
+why they need no board id and no Agile API permission — only the same search
+`issues` already makes, with the changelog expanded.
 
 Reads the same JIRA_HOST / JIRA_EMAIL / JIRA_API_TOKEN the MCP server in
 mcps/servers/jira-pm-assistant/ already documents, so one credential set serves
@@ -41,6 +52,10 @@ Usage:
     python fetch.py jira issues --project PLAT --points-field customfield_10024 --out issues.csv
     python fetch.py jira issues --offline --out issues.csv        # replay the fixture
 
+    python fetch.py jira sprints --project PLAT --out sprints.csv
+    python fetch.py jira burndown --project PLAT --sprint "Sprint 42" --out burndown.csv
+    python fetch.py jira transitions --project PLAT --updated-since 2026-01-01 --out transitions.csv
+
 Requirements:
     None (stdlib only).
 """
@@ -54,6 +69,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import datasets
 from base import Connector, ConnectorError, FetchResult
+from sources import jira_history
 
 PAGE_SIZE = 100
 
@@ -78,8 +94,11 @@ BASE_FIELDS = (
 
 class JiraConnector(Connector):
     name = "jira"
-    provides = frozenset({"issues"})
-    description = "Pull issues from Jira Cloud or Data Center via JQL."
+    provides = frozenset({"issues", "sprints", "burndown", "transitions"})
+    description = (
+        "Pull issues, sprint aggregates, burndown and status history from "
+        "Jira Cloud or Data Center via JQL."
+    )
 
     @classmethod
     def add_arguments(cls, parser) -> None:
@@ -122,6 +141,17 @@ class JiraConnector(Connector):
         )
         parser.add_argument(
             "--profile", help="JSON file mapping canonical column -> Jira field id"
+        )
+        parser.add_argument(
+            "--include-active",
+            action="store_true",
+            help="sprints: also emit sprints that are not closed yet",
+        )
+        parser.add_argument(
+            "--sprint",
+            metavar="NAME",
+            help="burndown: sprint name or id (default: the active sprint, "
+            "else the most recently closed)",
         )
 
     # -- config ------------------------------------------------------------
@@ -215,16 +245,13 @@ class JiraConnector(Connector):
 
     # -- status categories -------------------------------------------------
 
-    def _in_progress_statuses(self, args) -> set:
-        """Status names that count as in-progress, lowercased.
+    def _statuses_in_category(self, category: str) -> set:
+        """Lowercased status names in one Jira status category.
 
         Uses Jira's own status categories rather than a hardcoded list of
-        names: every team renames these ("Building", "In Dev", "Doing"), and a
-        name-matching heuristic would quietly miss all of them.
+        names: every team renames these ("Building", "In Dev", "Shipped"), and
+        a name-matching heuristic would quietly miss all of them.
         """
-        explicit = {s.strip().lower() for s in (args.in_progress_status or []) if s.strip()}
-        if explicit:
-            return explicit
         raw = (
             self.load_fixture("statuses")
             if self.offline
@@ -233,8 +260,15 @@ class JiraConnector(Connector):
         return {
             str(s.get("name", "")).lower()
             for s in raw
-            if (s.get("statusCategory") or {}).get("key") == "indeterminate"
+            if (s.get("statusCategory") or {}).get("key") == category
         }
+
+    def _in_progress_statuses(self, args) -> set:
+        """Status names that count as in-progress, lowercased."""
+        explicit = {s.strip().lower() for s in (args.in_progress_status or []) if s.strip()}
+        if explicit:
+            return explicit
+        return self._statuses_in_category("indeterminate")
 
     # -- fetching ----------------------------------------------------------
 
@@ -294,14 +328,37 @@ class JiraConnector(Connector):
             if canonical not in ("points", "sprint") and field_id not in fields:
                 fields.append(field_id)
 
-        pages = self._pages(jql, fields, expand=args.with_started)
+        # Everything but the plain snapshot is replayed from the changelog.
+        historical = dataset != "issues"
+        pages = self._pages(jql, fields, expand=args.with_started or historical)
 
         issues: List[Dict[str, Any]] = []
+        capped = False
         for page in pages:
             issues.extend(page.get("issues", []))
             if len(issues) >= args.max:
+                capped = len(issues) > args.max or not page.get("isLast", True)
                 issues = issues[: args.max]
                 break
+
+        query = {
+            "jql": jql,
+            "fields": fields,
+            "field_map": field_map,
+            "discovered": discovered,
+            "max": args.max,
+            "host": "(offline)" if self.offline else self.env("JIRA_HOST", required=False),
+        }
+        if historical:
+            if capped:
+                # A truncated issue set does not look truncated downstream: the
+                # sprint totals are just lower. Say so where it will be read.
+                warnings.append(
+                    f"stopped at --max {args.max} issues; sprint and burndown "
+                    f"totals only count the issues fetched. Raise --max or "
+                    f"narrow the JQL."
+                )
+            return self._fetch_history(dataset, args, issues, field_map, query, warnings)
 
         in_progress: set = set()
         if args.with_started:
@@ -328,16 +385,64 @@ class JiraConnector(Connector):
                     f"{missing}/{len(rows)} issues; `started` is blank for those"
                 )
 
-        query = {
-            "jql": jql,
-            "fields": fields,
-            "field_map": field_map,
-            "discovered": discovered,
-            "with_started": bool(args.with_started),
-            "max": args.max,
-            "host": "(offline)" if self.offline else self.env("JIRA_HOST", required=False),
-        }
+        query["with_started"] = bool(args.with_started)
         return FetchResult(rows, query, warnings)
+
+    def _fetch_history(
+        self,
+        dataset: str,
+        args,
+        issues: List[Dict[str, Any]],
+        field_map: Dict[str, str],
+        query: Dict[str, Any],
+        warnings: List[str],
+    ) -> FetchResult:
+        """sprints / burndown / transitions, replayed from the changelog."""
+        points_field = field_map.get("points")
+        sprint_field = field_map.get("sprint")
+        histories = jira_history.build_histories(issues, points_field, sprint_field)
+        query["issues_replayed"] = len(histories)
+
+        if dataset == "transitions":
+            rows, extra = jira_history.transition_rows(histories)
+            return FetchResult(rows, query, warnings + extra)
+
+        if not sprint_field:
+            raise ConnectorError(
+                f"{self.name}: no sprint field found on this instance, so "
+                f"'{dataset}' cannot be built. Pass --sprint-field customfield_NNNNN."
+            )
+        sprints = jira_history.collect_sprints(issues, sprint_field)
+        if not sprints:
+            raise ConnectorError(
+                f"{self.name}: none of the {len(issues)} issues fetched belongs "
+                f"to a sprint. Check the JQL, or --sprint-field."
+            )
+        done = self._statuses_in_category("done")
+        if not done:
+            warnings.append(
+                "no statuses resolved to Jira's 'Done' category, so nothing "
+                "counts as completed"
+            )
+        query["done_statuses"] = sorted(done)
+
+        if dataset == "sprints":
+            rows, extra = jira_history.sprint_rows(
+                sprints, histories, done, include_active=args.include_active
+            )
+            query["include_active"] = bool(args.include_active)
+            return FetchResult(rows, query, warnings + extra)
+
+        sprint = jira_history.pick_sprint(sprints, args.sprint)
+        if sprint is None:
+            known = ", ".join(s["name"] for s in sprints)
+            raise ConnectorError(
+                f"{self.name}: no sprint matching {args.sprint!r}. Sprints in "
+                f"this result: {known}"
+            )
+        rows, extra = jira_history.burndown_rows(sprint, histories, done)
+        query["sprint"] = sprint["name"]
+        return FetchResult(rows, query, warnings + extra)
 
     def _to_row(
         self,

@@ -28,6 +28,7 @@ Use this page when you know **what you want to do**, not which file or server to
 | Slack context, threads, summaries | MCP [slack-pm-assistant](../mcps/servers/slack-pm-assistant/) |
 | Velocity, burndown, backlog health, DORA | [scripts/README.md](../scripts/README.md) (Delivery, velocity & backlog) |
 | Run those scripts on real Jira data instead of a hand-built CSV | [connectors/README.md](../connectors/README.md) — `fetch.py jira issues` or `fetch.py csvfile issues` |
+| Velocity, commitment accuracy, burndown, time-in-status from Jira history | `fetch.py jira sprints` / `burndown` / `transitions` → `sprint-velocity-tracker.py`, `commitment-predictability-index.py`, `sprint-burndown-checker.py`, `status-duration-analyzer.py` ([connectors/README.md](../connectors/README.md#history-sprints-burndown-transitions)) |
 
 ---
 
