@@ -42,6 +42,7 @@ Use this page when you know **what you want to do**, not which file or server to
 | Define success when there is nothing to compare against | [metrics/defining-success-without-a-baseline.md](../metrics/defining-success-without-a-baseline.md) |
 | Incidents, SLOs, error budget | [scripts/README.md](../scripts/README.md) (Incidents, SLO & reliability) |
 | Product analytics (events, funnels, cohorts) | MCP [product-analytics-pm-tools](../mcps/servers/product-analytics-pm-tools/) |
+| One request that fetches, analyzes and interprets: a sprint review, an LLM cost review, or a ship/no-ship eval gate | Claude Code skills `/pm-toolkit:sprint-review`, `/pm-toolkit:llm-cost-review`, `/pm-toolkit:eval-gate` ([plugin/README.md](../plugin/README.md)) |
 | Eval score trend, or a case-by-case diff of two runs, from Braintrust or an export | `connectors/fetch.py evals eval_runs` → `eval-score-trend.py`; `fetch.py evals eval_cases` → `eval-run-diff.py` ([connectors/README.md](../connectors/README.md#evals)) |
 | LLM eval runs and experiments | MCP [braintrust-pm-tools](../mcps/servers/braintrust-pm-tools/), [langsmith-pm-tools](../mcps/servers/langsmith-pm-tools/); [evals/](../evals/) |
 

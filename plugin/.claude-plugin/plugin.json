@@ -1,0 +1,16 @@
+{
+  "name": "pm-toolkit",
+  "displayName": "AI PM Toolkit",
+  "version": "0.1.0",
+  "description": "Sprint review, LLM cost review and eval gate: each pulls real data through the toolkit's connectors, runs the analysis scripts, and reports what the numbers do and do not support.",
+  "author": { "name": "Erik Holmberg" },
+  "license": "MIT",
+  "keywords": ["product-management", "jira", "llm-cost", "evals"],
+  "userConfig": {
+    "toolkit_dir": {
+      "type": "directory",
+      "title": "AI PM Toolkit clone",
+      "description": "Path to your clone of the ai-pm-toolkit repository (the folder containing connectors/ and scripts/). Leave empty if you load this plugin straight from a clone."
+    }
+  }
+}

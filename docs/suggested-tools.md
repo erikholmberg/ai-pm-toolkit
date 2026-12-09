@@ -44,7 +44,8 @@ The manual-input pattern is the toolkit's real ceiling, not the script count. 11
 | 3 | **AI gateway → `llm_usage`** | ✅ Implemented — LiteLLM, OpenRouter, and file providers. Required a new consumer (`scripts/llm-usage-summary.py`): no existing script read a usage table |
 | 4 | **Jira → `sprints`, `burndown`, `transitions`** | ✅ Implemented — replayed from the changelog the `issues` search already returns, so no new auth or source. Feeds 5 more scripts (14 of 114 total). Cost one script edit: `velocity-trend-analyzer` now accepts its siblings' column names |
 | 5 | **Braintrust → `eval_runs`, `eval_cases`** | ✅ Implemented — `evals` source, with a `file` provider for exports from anything else. Feeds 3 more scripts (17 of 114 total); reuses `BRAINTRUST_API_KEY` from [braintrust-pm-tools](../mcps/servers/braintrust-pm-tools/). Needed no script changes |
-| 6 | **Linear → `issues`** | Open — the contract test: if this forces a change to `issues`, the contract was wrong. Feeds no new scripts, so only worth building for a team on Linear |
+| 6 | **Skills over the pipelines** | ✅ Implemented — [plugin/](../plugin/) ships `sprint-review`, `llm-cost-review` and `eval-gate`, each chaining fetch → scripts → interpretation |
+| 7 | **Linear → `issues`** | Open — the contract test: if this forces a change to `issues`, the contract was wrong. Feeds no new scripts, so only worth building for a team on Linear |
 
 Contracts still to define: `incidents` (and `events`, if a consumer for raw events ever exists — see the audit below). Derive each one's column names from the consuming scripts' existing `_col()` alias lists, as [connectors/datasets.py](../connectors/datasets.py) does for `issues` — designing names fresh produces a contract you then have to edit scripts to satisfy. Where no consumer exists yet (as with `llm_usage`), the contract has to be designed *and* a consumer built, or the connector delivers into a vacuum.
 
