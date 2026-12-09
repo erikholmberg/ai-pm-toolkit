@@ -49,6 +49,9 @@ FIXTURES = HERE / "fixtures"
 # like a contract failure but isn't one.
 CONSUMER_EXTRA_ARGS: Dict[str, List[str]] = {
     "sprint-scope-checker": ["--capacity", "30"],
+    # Single-file mode needs to be told which two runs to pair. These name runs
+    # in the fixture; they select rows, they do not map columns.
+    "eval-run-diff": ["--baseline-run", "prompt-v5", "--candidate-run", "prompt-v6"],
 }
 
 # How each connector is driven in the test: one case per (source, dataset).
@@ -92,7 +95,55 @@ CONNECTOR_CASES: List[Dict[str, Any]] = [
         "args": ["--offline"],
         "min_rows": 30,
     },
+    {
+        "source": "evals",
+        "dataset": "eval_runs",
+        "args": ["--offline"],
+        # 6 live experiments x 4 scores; the deleted experiment contributes none.
+        "min_rows": 24,
+        "check": "_check_eval_runs",
+    },
+    {
+        "source": "evals",
+        "dataset": "eval_cases",
+        "args": ["--offline", "--score", "Factuality"],
+        "min_rows": 118,
+        "check": "_check_eval_cases",
+    },
 ]
+
+
+def _check_eval_runs(data: List[Dict[str, str]]) -> List[str]:
+    problems = []
+    runs = {row["run_id"] for row in data}
+    if any("abandoned" in run for run in runs):
+        problems.append("eval_runs: a deleted experiment was included")
+    if len(runs) != 6:
+        problems.append(f"eval_runs: expected 6 runs, got {len(runs)}")
+    return problems
+
+
+def _check_eval_cases(data: List[Dict[str, str]]) -> List[str]:
+    """One row per case, not per span, and the two runs must actually pair."""
+    problems = []
+    by_run: Dict[str, set] = {}
+    for row in data:
+        by_run.setdefault(row["run_id"], set()).add(row["case_id"])
+    if len(by_run) != 2:
+        return [f"eval_cases: expected the latest 2 runs, got {sorted(by_run)}"]
+    for run, ids in by_run.items():
+        if len(ids) > 60:
+            problems.append(
+                f"eval_cases: {run} has {len(ids)} cases but the fixture has 60 "
+                f"— scorer spans are being counted as cases"
+            )
+    shared = set.intersection(*by_run.values())
+    if len(shared) < 58:
+        problems.append(
+            f"eval_cases: only {len(shared)} cases pair across runs, expected 58 "
+            f"— case ids are not stable between experiments"
+        )
+    return problems
 
 
 def _check_sprints(data: List[Dict[str, str]]) -> List[str]:

@@ -256,13 +256,44 @@ class Connector:
         stdlib-only, and keeping connectors dependency-free means the toolkit
         stays clone-and-run.
         """
+        return self._request_json(url, headers, None, retries, timeout)
+
+    def post_json(
+        self,
+        url: str,
+        body: Dict[str, Any],
+        headers: Optional[Dict[str, str]] = None,
+        *,
+        retries: int = 3,
+        timeout: int = 30,
+    ) -> Any:
+        """POST a JSON body and read JSON back, with the same retry policy.
+
+        For read endpoints that only paginate through a request body. Nothing
+        in the connector layer writes to a source system.
+        """
+        return self._request_json(url, headers, body, retries, timeout)
+
+    def _request_json(
+        self,
+        url: str,
+        headers: Optional[Dict[str, str]],
+        body: Optional[Dict[str, Any]],
+        retries: int,
+        timeout: int,
+    ) -> Any:
         if self.offline:
             raise ConnectorError(
                 f"{self.name}: --offline was requested but this call needs the network"
             )
+        data = None
+        headers = dict(headers or {})
+        if body is not None:
+            data = json.dumps(body).encode("utf-8")
+            headers.setdefault("Content-Type", "application/json")
         last: Optional[Exception] = None
         for attempt in range(retries):
-            request = urllib.request.Request(url, headers=headers or {})
+            request = urllib.request.Request(url, data=data, headers=headers)
             try:
                 with urllib.request.urlopen(request, timeout=timeout) as response:
                     return json.loads(response.read().decode("utf-8"))

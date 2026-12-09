@@ -43,9 +43,10 @@ The manual-input pattern is the toolkit's real ceiling, not the script count. 11
 | 2 | **Jira → `issues`** | ✅ Implemented — reuses `JIRA_*` env vars from [jira-pm-assistant](../mcps/servers/jira-pm-assistant/); needed no contract change |
 | 3 | **AI gateway → `llm_usage`** | ✅ Implemented — LiteLLM, OpenRouter, and file providers. Required a new consumer (`scripts/llm-usage-summary.py`): no existing script read a usage table |
 | 4 | **Jira → `sprints`, `burndown`, `transitions`** | ✅ Implemented — replayed from the changelog the `issues` search already returns, so no new auth or source. Feeds 5 more scripts (14 of 114 total). Cost one script edit: `velocity-trend-analyzer` now accepts its siblings' column names |
-| 5 | **Linear → `issues`** | Open — the contract test: if this forces a change to `issues`, the contract was wrong. Feeds no new scripts, so only worth building for a team on Linear |
+| 5 | **Braintrust → `eval_runs`, `eval_cases`** | ✅ Implemented — `evals` source, with a `file` provider for exports from anything else. Feeds 3 more scripts (17 of 114 total); reuses `BRAINTRUST_API_KEY` from [braintrust-pm-tools](../mcps/servers/braintrust-pm-tools/). Needed no script changes |
+| 6 | **Linear → `issues`** | Open — the contract test: if this forces a change to `issues`, the contract was wrong. Feeds no new scripts, so only worth building for a team on Linear |
 
-Contracts still to define: `incidents`, `eval_cases`, `events`. Derive each one's column names from the consuming scripts' existing `_col()` alias lists, as [connectors/datasets.py](../connectors/datasets.py) does for `issues` — designing names fresh produces a contract you then have to edit scripts to satisfy. Where no consumer exists yet (as with `llm_usage`), the contract has to be designed *and* a consumer built, or the connector delivers into a vacuum.
+Contracts still to define: `incidents` (and `events`, if a consumer for raw events ever exists — see the audit below). Derive each one's column names from the consuming scripts' existing `_col()` alias lists, as [connectors/datasets.py](../connectors/datasets.py) does for `issues` — designing names fresh produces a contract you then have to edit scripts to satisfy. Where no consumer exists yet (as with `llm_usage`), the contract has to be designed *and* a consumer built, or the connector delivers into a vacuum.
 
 ---
 
@@ -58,7 +59,8 @@ Re-ranked after building the connector layer, which changed what's feedable:
 | **prompt-cache-roi** | Hit rate as an *output*, not an input; prices the write premium `prompt-cost-optimizer` ignores | ✅ Implemented — second `llm_usage` consumer |
 | **eval-run-diff** | Case-level win/loss/tie + McNemar between two eval runs; `eval-score-trend` only compares aggregates | ✅ Implemented — stdlib stats, `--fail-on-regression` CI gate |
 | **rate-limit-headroom-planner** | TPM/RPM headroom vs forecast traffic — now feedable from `llm_usage` actuals | Next |
-| **eval_cases contract** | `eval-run-diff` now anchors the per-case shape (case_id, score, category); a Braintrust or LangSmith connector could feed it | Open |
+| **eval_cases contract** | `eval-run-diff` anchors the per-case shape (run_id, case_id, score, category) | ✅ Implemented — fed by the `evals` connector |
+| **LangSmith provider for `evals`** | Same two datasets from LangSmith experiments; today LangSmith results go through `--input` | Open |
 | **human-review-queue-sizer** | Reviewers needed for HITL escalations; `agent-task-success-tracker` reports the rate but nothing sizes the humans | Open |
 | **ai-governance-mapper** | Feature → AI Act risk tier → obligation checklist that `audit-checklist-summary` can score | Open |
 
@@ -67,9 +69,9 @@ Re-ranked after building the connector layer, which changed what's feedable:
 Checked against real `_col()` consumers before building anything:
 
 - **`incidents`** — build it. Three consumers: `incident-rate-trend`, `error-budget-burn-rate`, `dora-metrics-calculator`.
-- **`eval_runs`** — build it. `eval-score-trend` and `hallucination-safety-trend` read an identical (run_id, date, metric, value) shape.
+- **`eval_runs`** — ✅ built. `eval-score-trend` and `hallucination-safety-trend` read an identical (run_id, date, metric, value) shape.
 - **`events`** — **don't**. Nothing reads raw events; `retention-curve-analyzer`, `feature-adoption-trend`, and `adoption-funnel-analyzer` all consume pre-aggregated shapes. A raw event connector would deliver into a vacuum, the same trap `llm_usage` hit.
-- **`eval_cases`** — is really two contracts. `llm-judge-calibration-checker` (human_score, judge_score), `guardrail-effectiveness-analyzer` (actual_violation, flagged), and `groundedness-scorer` (response, reference) have incompatible columns.
+- **`eval_cases`** — ✅ built for the paired-score shape `eval-run-diff` reads. The name covers more than one shape, though: `llm-judge-calibration-checker` (human_score, judge_score), `guardrail-effectiveness-analyzer` (actual_violation, flagged), and `groundedness-scorer` (response, reference) have incompatible columns.
 
 ---
 
