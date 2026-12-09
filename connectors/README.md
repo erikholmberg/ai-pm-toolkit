@@ -146,6 +146,37 @@ One row per status an issue entered. Feeds `status-duration-analyzer` (transitio
 
 `id` rather than the script's first-choice `issue_id`: both are in its alias list, and `id` is what `issues` calls the same key.
 
+### `eval_runs`
+
+One row per (run, metric). Feeds 2 scripts: `eval-score-trend`, `hallucination-safety-trend`.
+
+| column | kind | required | notes |
+|---|---|---|---|
+| `run_id` | text | | run / experiment name |
+| `date` | date | yes | when the run happened |
+| `metric` | text | yes | score or metric name |
+| `value` | number | yes | aggregate for that metric on that run |
+| `unit` | text | | `score`, or the metric's unit |
+| `experiment_id` | text | | the source system's id |
+
+The cleanest derivation of any contract here: both consumers read an identical shape and all four names are each script's first-choice alias. It is long, not wide — a run with four scorers is four rows — because both scripts filter on `metric`, and a wide table would need a contract change every time someone adds a scorer.
+
+Direction is not in the data. Braintrust scores are 0–1, higher is better; for a rate or a latency, pass `--lower-is-better` to `eval-score-trend`.
+
+### `eval_cases`
+
+One row per (run, case). Feeds `eval-run-diff` in its single-file mode.
+
+| column | kind | required | notes |
+|---|---|---|---|
+| `run_id` | text | yes | run / experiment name |
+| `case_id` | text | yes | must mean the same case in every run |
+| `score` | number | yes | the case's score on one scorer |
+| `category` | text | | slice for `--by category` |
+| `metric` | text | | which scorer `score` came from |
+
+This is the *paired score* shape only. `llm-judge-calibration-checker`, `guardrail-effectiveness-analyzer`, and `groundedness-scorer` are also "per eval case" but share no columns with it or with each other; they are not consumers.
+
 ## Sources
 
 | source | provides | config |
@@ -153,6 +184,7 @@ One row per status an issue entered. Feeds `status-duration-analyzer` (transitio
 | `csvfile` | `issues` | none |
 | `jira` | `issues`, `sprints`, `burndown`, `transitions` | `JIRA_HOST`, `JIRA_EMAIL`, `JIRA_API_TOKEN` |
 | `gateway` | `llm_usage` | per provider — see below |
+| `evals` | `eval_runs`, `eval_cases` | `BRAINTRUST_API_KEY` (none for `--input`) |
 
 ### `csvfile`
 
@@ -300,6 +332,56 @@ Gateways return per-request logs; the contract wants daily rows. The connector r
 to one row per (date, model, feature) before writing — a month of traffic becomes a few
 hundred rows, not millions. `--no-rollup` keeps one row per source record.
 
+### `evals`
+
+Eval scores per run and per case, from Braintrust or from an export.
+
+```bash
+export BRAINTRUST_API_KEY=...        # same variable the braintrust-pm-tools MCP server reads
+
+# Is quality moving?
+python fetch.py evals eval_runs --project "Support Bot" --out eval-runs.csv
+python ../scripts/eval-score-trend.py --csv eval-runs.csv --regression-threshold 5
+
+# Is the candidate actually better, case by case?
+python fetch.py evals eval_cases --project "Support Bot" --score Factuality --out eval-cases.csv
+python ../scripts/eval-run-diff.py --csv eval-cases.csv \
+    --baseline-run prompt-v5 --candidate-run prompt-v6 --by category
+
+# From an export instead — LangSmith, promptfoo, a homegrown harness
+python fetch.py evals eval_runs  --input results.json --out eval-runs.csv
+python fetch.py evals eval_cases --input cases.csv    --out eval-cases.csv
+```
+
+`eval_runs` takes the most recent `--last` experiments (default 20), or the ones named
+with `--experiment`. `eval_cases` takes the latest two, which is the comparison you
+usually want; name two with `--experiment` to choose. Deleted experiments are skipped.
+
+Three things here are refusals or filters rather than conveniences:
+
+**One row per case, not per span.** An experiment's events include every span of every
+trace — the task call, each scorer, nested model calls. Only the root span carries the
+case's final scores, and counting the rest multiplies every case by its trace depth.
+
+**Which score, when there are several.** `eval-run-diff` compares one score per case.
+Averaging unlike scorers produces a number that means nothing and tests as significant
+anyway, so `eval_cases` stops and lists the names it found until you pass `--score`.
+
+**What makes two cases the same case.** Pairing is the whole point of the per-case
+diff. Cases pair on the dataset record they came from. An experiment run on inline
+data has none, so those fall back to a hash of the input and the fetch warns how many —
+reword an input and it becomes a different case. `--case-key FIELD` pairs on a
+metadata field instead.
+
+`--input` accepts a CSV, or JSON holding a list of records under any common envelope
+key. Records may be long (`run`, `date`, `metric`, `value`) or wide (one record per run
+with a `scores` / `feedback_stats` map, which is exploded to one row per score).
+
+The Braintrust calls follow the published API reference (`GET /v1/experiment`,
+`GET /v1/experiment/{id}/summarize`, `POST /v1/experiment/{id}/fetch`) and are tested
+against a recorded fixture, **not a live account**. `--raw PATH` dumps the untouched
+responses. There is no LangSmith API provider yet; use `--input` with an export.
+
 ## Provenance
 
 Every fetch writes `<out>.csv.meta.json` beside the CSV — source, resolved column mapping, row count, timestamp, warnings — using the same `toolkit_io` envelope the scripts write. `toolkit_io` could already trace a number back to the script that produced it; this extends that backwards to the query that fed the script.
@@ -359,4 +441,4 @@ No network and no credentials needed — fixtures only.
 
 ## Status
 
-Five contracts, three sources, 14 of 114 scripts fed (`issues` 7, `sprints` 3, `llm_usage` 2, `burndown` 1, `transitions` 1). See [`docs/suggested-tools.md`](../docs/suggested-tools.md) for what is next. **Linear → `issues`** remains the real test of that contract: if adding it forces a change to `issues`, the contract was wrong, and better to learn that at connector 4 than connector 9.
+Seven contracts, four sources, 17 of 114 scripts fed (`issues` 7, `sprints` 3, `llm_usage` 2, `eval_runs` 2, `burndown` 1, `transitions` 1, `eval_cases` 1). See [`docs/suggested-tools.md`](../docs/suggested-tools.md) for what is next. **Linear → `issues`** remains the real test of that contract: if adding it forces a change to `issues`, the contract was wrong, and better to learn that at connector 4 than connector 9.

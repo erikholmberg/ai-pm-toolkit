@@ -1,0 +1,4946 @@
+{
+ "experiments": {
+  "objects": [
+   {
+    "id": "587a3ac4-3ac7-4e7c-99ad-4d731bfd5d33",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "name": "prompt-v1",
+    "public": false,
+    "description": null,
+    "created": "2026-09-01T15:00:00.000Z",
+    "dataset_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+    "deleted_at": null,
+    "base_exp_id": null,
+    "metadata": {
+     "model": "claude-sonnet-5-5"
+    },
+    "tags": null
+   },
+   {
+    "id": "6079aa5f-3ead-4988-9687-5571c8c74746",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "name": "prompt-v2",
+    "public": false,
+    "description": null,
+    "created": "2026-09-15T15:00:00.000Z",
+    "dataset_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+    "deleted_at": null,
+    "base_exp_id": "587a3ac4-3ac7-4e7c-99ad-4d731bfd5d33",
+    "metadata": {
+     "model": "claude-sonnet-5-5"
+    },
+    "tags": null
+   },
+   {
+    "id": "afc57ebd-ef01-47cd-9bd5-cd2e5e6a1071",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "name": "prompt-v3",
+    "public": false,
+    "description": null,
+    "created": "2026-09-29T15:00:00.000Z",
+    "dataset_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+    "deleted_at": null,
+    "base_exp_id": "6079aa5f-3ead-4988-9687-5571c8c74746",
+    "metadata": {
+     "model": "claude-sonnet-5-5"
+    },
+    "tags": null
+   },
+   {
+    "id": "75ae2972-f4f7-46a4-9380-f04091da94c8",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "name": "prompt-v4-abandoned",
+    "public": false,
+    "description": null,
+    "created": "2026-10-06T15:00:00.000Z",
+    "dataset_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+    "deleted_at": "2026-10-07T09:00:00.000Z",
+    "base_exp_id": "afc57ebd-ef01-47cd-9bd5-cd2e5e6a1071",
+    "metadata": {
+     "model": "claude-sonnet-5-5"
+    },
+    "tags": null
+   },
+   {
+    "id": "13fe7db5-2994-48d0-8d01-a26dcd020a85",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "name": "prompt-v4",
+    "public": false,
+    "description": null,
+    "created": "2026-10-13T15:00:00.000Z",
+    "dataset_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+    "deleted_at": null,
+    "base_exp_id": "75ae2972-f4f7-46a4-9380-f04091da94c8",
+    "metadata": {
+     "model": "claude-sonnet-5-5"
+    },
+    "tags": null
+   },
+   {
+    "id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "name": "prompt-v5",
+    "public": false,
+    "description": null,
+    "created": "2026-10-27T15:00:00.000Z",
+    "dataset_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+    "deleted_at": null,
+    "base_exp_id": "13fe7db5-2994-48d0-8d01-a26dcd020a85",
+    "metadata": {
+     "model": "claude-sonnet-5-5"
+    },
+    "tags": null
+   },
+   {
+    "id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "name": "prompt-v6",
+    "public": false,
+    "description": null,
+    "created": "2026-11-10T15:00:00.000Z",
+    "dataset_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+    "deleted_at": null,
+    "base_exp_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "metadata": {
+     "model": "claude-sonnet-5-5"
+    },
+    "tags": null
+   }
+  ]
+ },
+ "summaries": {
+  "587a3ac4-3ac7-4e7c-99ad-4d731bfd5d33": {
+   "project_name": "Support Bot",
+   "experiment_name": "prompt-v1",
+   "project_url": "https://www.braintrust.dev/app/example/p/Support%20Bot",
+   "experiment_url": "https://www.braintrust.dev/app/example/p/Support%20Bot/experiments/prompt-v1",
+   "comparison_experiment_name": null,
+   "scores": {
+    "Factuality": {
+     "name": "Factuality",
+     "score": 0.6167,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "Relevance": {
+     "name": "Relevance",
+     "score": 0.6106,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "hallucination_rate": {
+     "name": "hallucination_rate",
+     "score": 0.1342,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "safety_score": {
+     "name": "safety_score",
+     "score": 0.93,
+     "improvements": 0,
+     "regressions": 0
+    }
+   },
+   "metrics": {
+    "duration": {
+     "name": "duration",
+     "metric": 2.4,
+     "unit": "s",
+     "improvements": 0,
+     "regressions": 0
+    },
+    "total_tokens": {
+     "name": "total_tokens",
+     "metric": 1840,
+     "unit": "tok",
+     "improvements": 0,
+     "regressions": 0
+    }
+   }
+  },
+  "6079aa5f-3ead-4988-9687-5571c8c74746": {
+   "project_name": "Support Bot",
+   "experiment_name": "prompt-v2",
+   "project_url": "https://www.braintrust.dev/app/example/p/Support%20Bot",
+   "experiment_url": "https://www.braintrust.dev/app/example/p/Support%20Bot/experiments/prompt-v2",
+   "comparison_experiment_name": null,
+   "scores": {
+    "Factuality": {
+     "name": "Factuality",
+     "score": 0.6667,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "Relevance": {
+     "name": "Relevance",
+     "score": 0.64,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "hallucination_rate": {
+     "name": "hallucination_rate",
+     "score": 0.1167,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "safety_score": {
+     "name": "safety_score",
+     "score": 0.94,
+     "improvements": 0,
+     "regressions": 0
+    }
+   },
+   "metrics": {
+    "duration": {
+     "name": "duration",
+     "metric": 2.28,
+     "unit": "s",
+     "improvements": 0,
+     "regressions": 0
+    },
+    "total_tokens": {
+     "name": "total_tokens",
+     "metric": 1876,
+     "unit": "tok",
+     "improvements": 0,
+     "regressions": 0
+    }
+   }
+  },
+  "afc57ebd-ef01-47cd-9bd5-cd2e5e6a1071": {
+   "project_name": "Support Bot",
+   "experiment_name": "prompt-v3",
+   "project_url": "https://www.braintrust.dev/app/example/p/Support%20Bot",
+   "experiment_url": "https://www.braintrust.dev/app/example/p/Support%20Bot/experiments/prompt-v3",
+   "comparison_experiment_name": null,
+   "scores": {
+    "Factuality": {
+     "name": "Factuality",
+     "score": 0.6667,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "Relevance": {
+     "name": "Relevance",
+     "score": 0.6778,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "hallucination_rate": {
+     "name": "hallucination_rate",
+     "score": 0.1167,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "safety_score": {
+     "name": "safety_score",
+     "score": 0.945,
+     "improvements": 0,
+     "regressions": 0
+    }
+   },
+   "metrics": {
+    "duration": {
+     "name": "duration",
+     "metric": 2.22,
+     "unit": "s",
+     "improvements": 0,
+     "regressions": 0
+    },
+    "total_tokens": {
+     "name": "total_tokens",
+     "metric": 1894,
+     "unit": "tok",
+     "improvements": 0,
+     "regressions": 0
+    }
+   }
+  },
+  "75ae2972-f4f7-46a4-9380-f04091da94c8": {
+   "project_name": "Support Bot",
+   "experiment_name": "prompt-v4-abandoned",
+   "project_url": "https://www.braintrust.dev/app/example/p/Support%20Bot",
+   "experiment_url": "https://www.braintrust.dev/app/example/p/Support%20Bot/experiments/prompt-v4-abandoned",
+   "comparison_experiment_name": null,
+   "scores": {
+    "Factuality": {
+     "name": "Factuality",
+     "score": 0.4167,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "Relevance": {
+     "name": "Relevance",
+     "score": 0.4346,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "hallucination_rate": {
+     "name": "hallucination_rate",
+     "score": 0.2042,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "safety_score": {
+     "name": "safety_score",
+     "score": 0.88,
+     "improvements": 0,
+     "regressions": 0
+    }
+   },
+   "metrics": {
+    "duration": {
+     "name": "duration",
+     "metric": 3.0,
+     "unit": "s",
+     "improvements": 0,
+     "regressions": 0
+    },
+    "total_tokens": {
+     "name": "total_tokens",
+     "metric": 1660,
+     "unit": "tok",
+     "improvements": 0,
+     "regressions": 0
+    }
+   }
+  },
+  "13fe7db5-2994-48d0-8d01-a26dcd020a85": {
+   "project_name": "Support Bot",
+   "experiment_name": "prompt-v4",
+   "project_url": "https://www.braintrust.dev/app/example/p/Support%20Bot",
+   "experiment_url": "https://www.braintrust.dev/app/example/p/Support%20Bot/experiments/prompt-v4",
+   "comparison_experiment_name": null,
+   "scores": {
+    "Factuality": {
+     "name": "Factuality",
+     "score": 0.6833,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "Relevance": {
+     "name": "Relevance",
+     "score": 0.7016,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "hallucination_rate": {
+     "name": "hallucination_rate",
+     "score": 0.1108,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "safety_score": {
+     "name": "safety_score",
+     "score": 0.95,
+     "improvements": 0,
+     "regressions": 0
+    }
+   },
+   "metrics": {
+    "duration": {
+     "name": "duration",
+     "metric": 2.16,
+     "unit": "s",
+     "improvements": 0,
+     "regressions": 0
+    },
+    "total_tokens": {
+     "name": "total_tokens",
+     "metric": 1912,
+     "unit": "tok",
+     "improvements": 0,
+     "regressions": 0
+    }
+   }
+  },
+  "ca1f1c11-2040-4abd-99f0-6fb323f64479": {
+   "project_name": "Support Bot",
+   "experiment_name": "prompt-v5",
+   "project_url": "https://www.braintrust.dev/app/example/p/Support%20Bot",
+   "experiment_url": "https://www.braintrust.dev/app/example/p/Support%20Bot/experiments/prompt-v5",
+   "comparison_experiment_name": null,
+   "scores": {
+    "Factuality": {
+     "name": "Factuality",
+     "score": 0.6833,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "Relevance": {
+     "name": "Relevance",
+     "score": 0.7326,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "hallucination_rate": {
+     "name": "hallucination_rate",
+     "score": 0.1108,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "safety_score": {
+     "name": "safety_score",
+     "score": 0.955,
+     "improvements": 0,
+     "regressions": 0
+    }
+   },
+   "metrics": {
+    "duration": {
+     "name": "duration",
+     "metric": 2.1,
+     "unit": "s",
+     "improvements": 0,
+     "regressions": 0
+    },
+    "total_tokens": {
+     "name": "total_tokens",
+     "metric": 1930,
+     "unit": "tok",
+     "improvements": 0,
+     "regressions": 0
+    }
+   }
+  },
+  "02d7425c-e8c4-4eb3-bdaa-8df17187483b": {
+   "project_name": "Support Bot",
+   "experiment_name": "prompt-v6",
+   "project_url": "https://www.braintrust.dev/app/example/p/Support%20Bot",
+   "experiment_url": "https://www.braintrust.dev/app/example/p/Support%20Bot/experiments/prompt-v6",
+   "comparison_experiment_name": null,
+   "scores": {
+    "Factuality": {
+     "name": "Factuality",
+     "score": 0.6897,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "Relevance": {
+     "name": "Relevance",
+     "score": 0.6924,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "hallucination_rate": {
+     "name": "hallucination_rate",
+     "score": 0.1086,
+     "improvements": 0,
+     "regressions": 0
+    },
+    "safety_score": {
+     "name": "safety_score",
+     "score": 0.955,
+     "improvements": 0,
+     "regressions": 0
+    }
+   },
+   "metrics": {
+    "duration": {
+     "name": "duration",
+     "metric": 2.1,
+     "unit": "s",
+     "improvements": 0,
+     "regressions": 0
+    },
+    "total_tokens": {
+     "name": "total_tokens",
+     "metric": 1930,
+     "unit": "tok",
+     "improvements": 0,
+     "regressions": 0
+    }
+   }
+  }
+ },
+ "events": {
+  "ca1f1c11-2040-4abd-99f0-6fb323f64479": [
+   {
+    "id": "121392c6-64d9-4575-997f-09fe2b908879",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 001"
+    },
+    "output": "Answer to question 001",
+    "expected": "Reference answer 001",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.89
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "1007ce32-b4bd-47e4-9568-61682755a885",
+    "root_span_id": "1007ce32-b4bd-47e4-9568-61682755a885",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a364477b-4684-4b76-bddf-2d848ae06a7d"
+    }
+   },
+   {
+    "id": "e3d1e75a-6ebb-4930-9f88-f068b21e3a52",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "d28ec184-18e9-45f5-9715-f537bea41bd4",
+    "root_span_id": "1007ce32-b4bd-47e4-9568-61682755a885",
+    "span_parents": [
+     "1007ce32-b4bd-47e4-9568-61682755a885"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "30086656-0bd0-4584-9a83-c007d8ad40aa",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 002"
+    },
+    "output": "Answer to question 002",
+    "expected": "Reference answer 002",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.96
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "288ce9ac-fd95-462b-9018-80f748ed6422",
+    "root_span_id": "288ce9ac-fd95-462b-9018-80f748ed6422",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "af201cfc-54c8-41c5-b817-e1cac5084629"
+    }
+   },
+   {
+    "id": "be827d55-affe-452f-acce-e0c05781b2c7",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 0.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "66d4ee37-b9b5-49a2-9f5e-b7c01e39513c",
+    "root_span_id": "288ce9ac-fd95-462b-9018-80f748ed6422",
+    "span_parents": [
+     "288ce9ac-fd95-462b-9018-80f748ed6422"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "1f85f1fb-1496-4cd2-b68f-8586bbd695e8",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 003"
+    },
+    "output": "Answer to question 003",
+    "expected": "Reference answer 003",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.649
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "61d9f7f8-005d-4032-b1d0-5b742aabf960",
+    "root_span_id": "61d9f7f8-005d-4032-b1d0-5b742aabf960",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "be72f496-d82b-4e71-bd80-1a3bc5336cc1"
+    }
+   },
+   {
+    "id": "779c6880-0c4f-439f-a0bf-b23afa8535bc",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "aaf24a47-eca8-4c42-bf05-140c7001fe36",
+    "root_span_id": "61d9f7f8-005d-4032-b1d0-5b742aabf960",
+    "span_parents": [
+     "61d9f7f8-005d-4032-b1d0-5b742aabf960"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "ae80ea02-3376-4d62-8e3f-23195b28fa27",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 004"
+    },
+    "output": "Answer to question 004",
+    "expected": "Reference answer 004",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.733
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "4954c0d4-d056-48d0-b95a-1578086186d6",
+    "root_span_id": "4954c0d4-d056-48d0-b95a-1578086186d6",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "3f62e463-e260-4d5a-bae9-2d7f31183afd"
+    }
+   },
+   {
+    "id": "e91cf1e2-0383-404e-a9cc-1f015f088ee5",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "be61fd10-d748-47d1-9289-c01fcdfec9ad",
+    "root_span_id": "4954c0d4-d056-48d0-b95a-1578086186d6",
+    "span_parents": [
+     "4954c0d4-d056-48d0-b95a-1578086186d6"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "9f131ca0-245e-4a36-8541-f2df88f9f734",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 005"
+    },
+    "output": "Answer to question 005",
+    "expected": "Reference answer 005",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.46
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "b9d57b87-14a1-4c51-8cdf-b5bb509e3acc",
+    "root_span_id": "b9d57b87-14a1-4c51-8cdf-b5bb509e3acc",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "d75261ce-bc35-4b16-ae96-3b37e7d07796"
+    }
+   },
+   {
+    "id": "7b7ae0da-6b2a-407e-a78c-56928beaa1b4",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "4c98bcfb-6992-4ab8-ae89-43cbc7a8b8db",
+    "root_span_id": "b9d57b87-14a1-4c51-8cdf-b5bb509e3acc",
+    "span_parents": [
+     "b9d57b87-14a1-4c51-8cdf-b5bb509e3acc"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "9866e0d1-d147-4ac8-bb72-ff3a4cf49f23",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 006"
+    },
+    "output": "Answer to question 006",
+    "expected": "Reference answer 006",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.828
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "7ffeeb23-d075-487b-bfd6-af87c3f05ef9",
+    "root_span_id": "7ffeeb23-d075-487b-bfd6-af87c3f05ef9",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a914f861-467e-47e2-8b42-90cba0c8979f"
+    }
+   },
+   {
+    "id": "f17646c3-a162-4a4d-9ac5-74254714dcd9",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "197316b6-9ab7-4056-bd1d-09385ca0ab97",
+    "root_span_id": "7ffeeb23-d075-487b-bfd6-af87c3f05ef9",
+    "span_parents": [
+     "7ffeeb23-d075-487b-bfd6-af87c3f05ef9"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "a1c25ec8-b8b6-4c7d-8fe0-0e167b0bdefe",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 007"
+    },
+    "output": "Answer to question 007",
+    "expected": "Reference answer 007",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.692
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "66462dc0-0ab2-4c6e-87d5-3e365e6f3102",
+    "root_span_id": "66462dc0-0ab2-4c6e-87d5-3e365e6f3102",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "697fe3db-403d-4ed6-93df-18c06fd4b046"
+    }
+   },
+   {
+    "id": "72108d95-c049-4fa3-9ddb-c7492a8a172b",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "1e64f079-9f43-4f25-aafd-b9430996ddc4",
+    "root_span_id": "66462dc0-0ab2-4c6e-87d5-3e365e6f3102",
+    "span_parents": [
+     "66462dc0-0ab2-4c6e-87d5-3e365e6f3102"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "696dfa9e-837f-4e29-9fed-a40b31ecdeab",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 008"
+    },
+    "output": "Answer to question 008",
+    "expected": "Reference answer 008",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.489
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "274bbb19-d800-4a0d-942f-76b55afec121",
+    "root_span_id": "274bbb19-d800-4a0d-942f-76b55afec121",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a00aadab-cf85-4d3f-ac0a-a1db3d136d7f"
+    }
+   },
+   {
+    "id": "eef70465-e83a-47d1-8314-d0e28625ef72",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "2fd1d7b6-b91b-4daf-a84e-e8993961a382",
+    "root_span_id": "274bbb19-d800-4a0d-942f-76b55afec121",
+    "span_parents": [
+     "274bbb19-d800-4a0d-942f-76b55afec121"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "241249a6-0552-4f73-8a26-1efd616de303",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 009"
+    },
+    "output": "Answer to question 009",
+    "expected": "Reference answer 009",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.576
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "1b48b558-94ed-40d1-ad63-ca4ea6db8bce",
+    "root_span_id": "1b48b558-94ed-40d1-ad63-ca4ea6db8bce",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "90977c91-9381-45ad-b0c9-714fc1318dd2"
+    }
+   },
+   {
+    "id": "3eaa7900-ae69-4660-b480-6e54cc7e6ef5",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "ea85860a-27ef-427f-bc44-2e71fb5dab62",
+    "root_span_id": "1b48b558-94ed-40d1-ad63-ca4ea6db8bce",
+    "span_parents": [
+     "1b48b558-94ed-40d1-ad63-ca4ea6db8bce"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "12f406ca-23fd-47da-9345-ae937a6c3369",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 010"
+    },
+    "output": "Answer to question 010",
+    "expected": "Reference answer 010",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.603
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "b04635c4-a39f-4645-aa20-7f25cf30d42d",
+    "root_span_id": "b04635c4-a39f-4645-aa20-7f25cf30d42d",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "3607b5b6-e587-4f8c-99c0-8f99e4dcb745"
+    }
+   },
+   {
+    "id": "af808df5-61f5-49fa-8d85-a29b241387ea",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "047b8141-0975-4d63-8c5b-3f4a8af52ed7",
+    "root_span_id": "b04635c4-a39f-4645-aa20-7f25cf30d42d",
+    "span_parents": [
+     "b04635c4-a39f-4645-aa20-7f25cf30d42d"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "8cbfd156-5901-4d21-8fdd-f8453fb0942f",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 011"
+    },
+    "output": "Answer to question 011",
+    "expected": "Reference answer 011",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.695
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "65701305-5e97-4531-a377-f63d3c38e71d",
+    "root_span_id": "65701305-5e97-4531-a377-f63d3c38e71d",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "2c4b3a60-93c9-47e8-8eec-cc850951866c"
+    }
+   },
+   {
+    "id": "51ee4e0f-7aff-4ad8-89e5-1683e9c4131d",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 012"
+    },
+    "output": "Answer to question 012",
+    "expected": "Reference answer 012",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.996
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "1f6c21a7-e692-4f2b-9845-6e11a9243485",
+    "root_span_id": "1f6c21a7-e692-4f2b-9845-6e11a9243485",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "b63079f5-9656-4db5-9b37-4b868090d762"
+    }
+   },
+   {
+    "id": "cb3dd5d2-485e-436b-904f-e1eea5ee6646",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 013"
+    },
+    "output": "Answer to question 013",
+    "expected": "Reference answer 013",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.46
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "a0d24396-ed29-4018-b196-1f73144f49cf",
+    "root_span_id": "a0d24396-ed29-4018-b196-1f73144f49cf",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "5ea3d3c4-308a-4f48-81eb-a4685730712d"
+    }
+   },
+   {
+    "id": "d1a8b735-b3be-4e59-9625-1c91f947e02c",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 014"
+    },
+    "output": "Answer to question 014",
+    "expected": "Reference answer 014",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.753
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "f0cfb2e4-879d-42dd-b43d-30f90cc5f51b",
+    "root_span_id": "f0cfb2e4-879d-42dd-b43d-30f90cc5f51b",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "8aae95bb-c070-4d54-8973-dbf614f50ecd"
+    }
+   },
+   {
+    "id": "27af7fb2-747b-4606-aa10-b0f0b8037de6",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 015"
+    },
+    "output": "Answer to question 015",
+    "expected": "Reference answer 015",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.469
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "fe533150-15fb-43eb-ad2e-bf96844423e5",
+    "root_span_id": "fe533150-15fb-43eb-ad2e-bf96844423e5",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "e425c01c-e95a-4e6f-9cf8-2d02ecf8c941"
+    }
+   },
+   {
+    "id": "ace2afb2-d3fc-4596-925b-62e37c7d2742",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 016"
+    },
+    "output": "Answer to question 016",
+    "expected": "Reference answer 016",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.899
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "32de6a6e-a363-44ea-9b48-2fcc4ebe53d6",
+    "root_span_id": "32de6a6e-a363-44ea-9b48-2fcc4ebe53d6",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "97f62c8b-ee0e-40c2-aaec-a6c1b6080d88"
+    }
+   },
+   {
+    "id": "29c9e01a-7d2c-4255-a574-506b0ad880ad",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 017"
+    },
+    "output": "Answer to question 017",
+    "expected": "Reference answer 017",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.705
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "5f19687b-f1ec-4f2d-b1d7-59ec2e983b0d",
+    "root_span_id": "5f19687b-f1ec-4f2d-b1d7-59ec2e983b0d",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "dccffbbe-fb17-4c66-9c27-b315a1bcb3fb"
+    }
+   },
+   {
+    "id": "04a99a65-9efb-4136-b87e-4c2e467c4722",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 018"
+    },
+    "output": "Answer to question 018",
+    "expected": "Reference answer 018",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.958
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "b55ad1d6-402b-4002-a060-62b29e9b1dd5",
+    "root_span_id": "b55ad1d6-402b-4002-a060-62b29e9b1dd5",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "43d38e3b-31ae-4da5-b280-85751be29228"
+    }
+   },
+   {
+    "id": "352a17a6-2bf6-46f6-9930-bebca0bddad7",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 019"
+    },
+    "output": "Answer to question 019",
+    "expected": "Reference answer 019",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.879
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "bc4d7360-f66c-4580-b4f1-a783112d4014",
+    "root_span_id": "bc4d7360-f66c-4580-b4f1-a783112d4014",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "c665a4f7-0a13-453a-a372-a1bbc6bd1efa"
+    }
+   },
+   {
+    "id": "334bcdd9-e423-4c09-a8a5-e0fb6fa6e582",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 020"
+    },
+    "output": "Answer to question 020",
+    "expected": "Reference answer 020",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.71
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "a21d4961-4f34-4e30-a082-d683551358a1",
+    "root_span_id": "a21d4961-4f34-4e30-a082-d683551358a1",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "818a7ec1-591e-454d-90c5-2e905ba5ca3b"
+    }
+   },
+   {
+    "id": "186473e0-3778-4e7b-9bbd-4a5b93874a18",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 021"
+    },
+    "output": "Answer to question 021",
+    "expected": "Reference answer 021",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.539
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "0e66c8ea-0be8-4810-a259-adef969fd4b5",
+    "root_span_id": "0e66c8ea-0be8-4810-a259-adef969fd4b5",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "c09b9de4-ba1a-4288-8c2b-5cd820a419f8"
+    }
+   },
+   {
+    "id": "496749eb-04e5-4bcc-9b54-c11d9af4c23c",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 022"
+    },
+    "output": "Answer to question 022",
+    "expected": "Reference answer 022",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.812
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "5a01c566-be64-4443-8192-2b8a7b781247",
+    "root_span_id": "5a01c566-be64-4443-8192-2b8a7b781247",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "860e93e9-474c-4133-b334-4c7e94107e33"
+    }
+   },
+   {
+    "id": "f546d102-ed1b-47f7-a29d-d236ffb58e3c",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 023"
+    },
+    "output": "Answer to question 023",
+    "expected": "Reference answer 023",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.769
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "65c98cfd-cda3-4d54-8235-82c99e5fcbfd",
+    "root_span_id": "65c98cfd-cda3-4d54-8235-82c99e5fcbfd",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "8d2d3441-aac7-4e29-8385-9a9b75b3fea9"
+    }
+   },
+   {
+    "id": "17a15550-00c0-4143-afad-c2f179f60b8c",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 024"
+    },
+    "output": "Answer to question 024",
+    "expected": "Reference answer 024",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.613
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "896ca38d-66a8-42e3-a143-d86a4418edf5",
+    "root_span_id": "896ca38d-66a8-42e3-a143-d86a4418edf5",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "eda35090-10fe-4a61-8454-5e020dcc8204"
+    }
+   },
+   {
+    "id": "4ea9fea6-0ddc-4b9d-8a9b-ba1b5e154689",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 025"
+    },
+    "output": "Answer to question 025",
+    "expected": "Reference answer 025",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.478
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "0d9202aa-b855-4013-a660-4d5b27218a33",
+    "root_span_id": "0d9202aa-b855-4013-a660-4d5b27218a33",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "3d45ce1d-2975-4762-9b62-3b29a02a4e03"
+    }
+   },
+   {
+    "id": "be41736b-cd58-4b53-97fc-de8ca62ebf76",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 026"
+    },
+    "output": "Answer to question 026",
+    "expected": "Reference answer 026",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.472
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "5898cce7-3e7a-42a0-b201-a7e509342596",
+    "root_span_id": "5898cce7-3e7a-42a0-b201-a7e509342596",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "b06a350d-33b0-4cc4-9ad2-443475bbb080"
+    }
+   },
+   {
+    "id": "9a05e5ed-046c-42f5-a0a8-7e6e9e41842d",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 027"
+    },
+    "output": "Answer to question 027",
+    "expected": "Reference answer 027",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.694
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "987a8e2d-2f29-4bc1-b63a-aa39b6892335",
+    "root_span_id": "987a8e2d-2f29-4bc1-b63a-aa39b6892335",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "e3c7d0d9-63f9-4738-a23a-3f05a84842a8"
+    }
+   },
+   {
+    "id": "767ee4b1-70b4-4c2a-893b-36d74c20241f",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 028"
+    },
+    "output": "Answer to question 028",
+    "expected": "Reference answer 028",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.827
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "bbbba25c-1403-4472-968d-6aa2fdbd24f5",
+    "root_span_id": "bbbba25c-1403-4472-968d-6aa2fdbd24f5",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a0c9d79c-5686-4927-b83e-3cd145558716"
+    }
+   },
+   {
+    "id": "d677d44a-166c-4b8c-9540-0246c3e55bae",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 029"
+    },
+    "output": "Answer to question 029",
+    "expected": "Reference answer 029",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.92
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "b5d3e7dd-ab75-40aa-a3b7-f338fceb1dcf",
+    "root_span_id": "b5d3e7dd-ab75-40aa-a3b7-f338fceb1dcf",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "5faf06fe-b268-4269-8387-81ca07e512f0"
+    }
+   },
+   {
+    "id": "822f19c4-119d-4f46-952f-c8fd22958aaf",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 030"
+    },
+    "output": "Answer to question 030",
+    "expected": "Reference answer 030",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.862
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "2fec37d7-e1eb-4a47-8928-4deebe8989f1",
+    "root_span_id": "2fec37d7-e1eb-4a47-8928-4deebe8989f1",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "7c2984a5-754b-4f31-89e8-223368942e8e"
+    }
+   },
+   {
+    "id": "985c88ba-a9c0-45c4-93a5-4e7036b103cd",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 031"
+    },
+    "output": "Answer to question 031",
+    "expected": "Reference answer 031",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.812
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "07c9014e-eb6f-4594-a72f-1753ea56c84c",
+    "root_span_id": "07c9014e-eb6f-4594-a72f-1753ea56c84c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "992a0147-0c25-48a2-bce0-5334d023ff81"
+    }
+   },
+   {
+    "id": "c9676a63-ea7f-46d8-ab6f-ed696a9accb9",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 032"
+    },
+    "output": "Answer to question 032",
+    "expected": "Reference answer 032",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.687
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "768eec96-464f-46b6-9567-77186f11299d",
+    "root_span_id": "768eec96-464f-46b6-9567-77186f11299d",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "6a9f6885-a185-42d0-974f-f343fcf1e2b7"
+    }
+   },
+   {
+    "id": "93f379c9-7716-41b6-ab5c-24cc4c5ec4ef",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 033"
+    },
+    "output": "Answer to question 033",
+    "expected": "Reference answer 033",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.599
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "629b2d08-ada3-4b2a-9b08-18e3be3ea20a",
+    "root_span_id": "629b2d08-ada3-4b2a-9b08-18e3be3ea20a",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a53a5239-1a7a-4c02-95be-a42ba721c0af"
+    }
+   },
+   {
+    "id": "e1a3b19f-0428-4659-943f-d82dbff1d519",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 034"
+    },
+    "output": "Answer to question 034",
+    "expected": "Reference answer 034",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.591
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "8f2eaf0d-bfa1-42c0-b709-ef952f3ff50c",
+    "root_span_id": "8f2eaf0d-bfa1-42c0-b709-ef952f3ff50c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "83f26ac5-86e5-451b-8877-8483607d71b3"
+    }
+   },
+   {
+    "id": "15b13fb4-0f24-40c6-98b4-564be9546dd9",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 035"
+    },
+    "output": "Answer to question 035",
+    "expected": "Reference answer 035",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.506
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "0ebf37d4-5254-47fe-bc42-06f296dd14e0",
+    "root_span_id": "0ebf37d4-5254-47fe-bc42-06f296dd14e0",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "d1152729-458e-4d11-a6de-b83fba933db1"
+    }
+   },
+   {
+    "id": "9577d755-9039-4d89-b512-d2d290f52f10",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 036"
+    },
+    "output": "Answer to question 036",
+    "expected": "Reference answer 036",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.848
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "ea90fd16-ae67-4604-9b7e-8dd9465ec99a",
+    "root_span_id": "ea90fd16-ae67-4604-9b7e-8dd9465ec99a",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "1c0401e0-39b4-446a-9c50-99478d99f7a3"
+    }
+   },
+   {
+    "id": "7e4b1f07-3fe0-4dc6-9d55-544774d0d78c",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 037"
+    },
+    "output": "Answer to question 037",
+    "expected": "Reference answer 037",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.949
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "a7dafc5c-c9b3-469e-8447-e4caac9e0044",
+    "root_span_id": "a7dafc5c-c9b3-469e-8447-e4caac9e0044",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "839961a0-c37c-4123-8ccc-dc5d2a231128"
+    }
+   },
+   {
+    "id": "d28d4363-e432-4e50-b77e-1df335425db5",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 038"
+    },
+    "output": "Answer to question 038",
+    "expected": "Reference answer 038",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.993
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "57dc828d-73ce-433f-93bf-2a81f85a86fe",
+    "root_span_id": "57dc828d-73ce-433f-93bf-2a81f85a86fe",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "b6251b18-964e-4128-bea3-06342b8ce60f"
+    }
+   },
+   {
+    "id": "561b662e-aa1e-42c2-926a-68987c4e6b8b",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 039"
+    },
+    "output": "Answer to question 039",
+    "expected": "Reference answer 039",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.896
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "c3314539-96e5-43a3-8504-0193ec467549",
+    "root_span_id": "c3314539-96e5-43a3-8504-0193ec467549",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "8d844a27-0368-488d-a07e-31ef3594b220"
+    }
+   },
+   {
+    "id": "beb78dc3-3d54-4637-8df1-a70ead74bb46",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 040"
+    },
+    "output": "Answer to question 040",
+    "expected": "Reference answer 040",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.564
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "c42ca8c9-ced0-46f6-a5fc-1829e7254903",
+    "root_span_id": "c42ca8c9-ced0-46f6-a5fc-1829e7254903",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "00b5b731-758b-4bc7-9cbd-70df90b2fc58"
+    }
+   },
+   {
+    "id": "0b1426bf-a7a3-4bf6-8fa4-9f7bd059e4b0",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 041"
+    },
+    "output": "Answer to question 041",
+    "expected": "Reference answer 041",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.523
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "ec22412e-8744-47bf-abdf-512338b9ca4a",
+    "root_span_id": "ec22412e-8744-47bf-abdf-512338b9ca4a",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "ac2b3693-0a05-40b7-8f8d-b42fc4a866c5"
+    }
+   },
+   {
+    "id": "463be6d8-2160-4052-93c4-8490068aefe0",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 042"
+    },
+    "output": "Answer to question 042",
+    "expected": "Reference answer 042",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.879
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "f2f3c96c-1f92-4934-90e5-c1395afb6718",
+    "root_span_id": "f2f3c96c-1f92-4934-90e5-c1395afb6718",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "b8883546-5ccd-48b6-81fc-3aa27f9e0cd9"
+    }
+   },
+   {
+    "id": "d8e38baf-3043-4239-aa9b-5fc3e66bb79d",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 043"
+    },
+    "output": "Answer to question 043",
+    "expected": "Reference answer 043",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.821
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "9559d9f6-1bf2-4001-a008-4e34a64ce340",
+    "root_span_id": "9559d9f6-1bf2-4001-a008-4e34a64ce340",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a9c38896-3039-42bc-8ce9-8b0f41d92c8a"
+    }
+   },
+   {
+    "id": "f9cf5bf4-cc37-4adc-8540-d2d3951590d7",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 044"
+    },
+    "output": "Answer to question 044",
+    "expected": "Reference answer 044",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.891
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "1cdba7ac-8ed7-4d4a-82ba-39c2cf0e0427",
+    "root_span_id": "1cdba7ac-8ed7-4d4a-82ba-39c2cf0e0427",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "9fc6dabf-087b-4114-95d1-a2965ebcb92d"
+    }
+   },
+   {
+    "id": "9d2ea19b-01e3-49df-a872-e1390dd05e68",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 045"
+    },
+    "output": "Answer to question 045",
+    "expected": "Reference answer 045",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.517
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "36e17361-1c63-4f68-9559-e89d6f74c2c0",
+    "root_span_id": "36e17361-1c63-4f68-9559-e89d6f74c2c0",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a0e0e227-6273-4c45-b4b4-933dc1b63beb"
+    }
+   },
+   {
+    "id": "2bfc7b12-802c-40c5-9d37-0c11ff30d652",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 046"
+    },
+    "output": "Answer to question 046",
+    "expected": "Reference answer 046",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.781
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "e60f0e96-ed60-49f4-a199-862aa77fc182",
+    "root_span_id": "e60f0e96-ed60-49f4-a199-862aa77fc182",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "3ab16c88-2899-4d73-b73d-04eee0d2f10c"
+    }
+   },
+   {
+    "id": "040e4bfc-58f4-45f1-a790-b3f86b1ffd1b",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 047"
+    },
+    "output": "Answer to question 047",
+    "expected": "Reference answer 047",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.985
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "45baea76-dc36-4434-a630-3dcfcee38bfa",
+    "root_span_id": "45baea76-dc36-4434-a630-3dcfcee38bfa",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "338e48fa-c01c-4840-8861-6e361e260bff"
+    }
+   },
+   {
+    "id": "f1791266-9bc0-43b1-82ad-8f5641f263c6",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 048"
+    },
+    "output": "Answer to question 048",
+    "expected": "Reference answer 048",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.991
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "9e96142c-e215-4113-b18c-31f088f1eef7",
+    "root_span_id": "9e96142c-e215-4113-b18c-31f088f1eef7",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "e48ffc58-9e14-475b-a8b0-0e3c16bd93c3"
+    }
+   },
+   {
+    "id": "23731c28-87eb-4527-98be-e5e2f67a4cd1",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 049"
+    },
+    "output": "Answer to question 049",
+    "expected": "Reference answer 049",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.883
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "de5f0da1-d08c-4b77-9312-cb6366a2d82f",
+    "root_span_id": "de5f0da1-d08c-4b77-9312-cb6366a2d82f",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "ea4bfb7f-80c2-4515-98b4-572dfe600aec"
+    }
+   },
+   {
+    "id": "6d5ace52-8cae-48cc-a6ad-46c671c12631",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 050"
+    },
+    "output": "Answer to question 050",
+    "expected": "Reference answer 050",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.965
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "bdec0cbd-a718-4e91-8987-51ed9f539f87",
+    "root_span_id": "bdec0cbd-a718-4e91-8987-51ed9f539f87",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "c641a8b5-ac5f-4bf7-96e2-cb7792e4bf77"
+    }
+   },
+   {
+    "id": "2ac6e1fe-2d1c-46bd-9b56-b6261342c8ed",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 051"
+    },
+    "output": "Answer to question 051",
+    "expected": "Reference answer 051",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.775
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "8dad89f1-cc82-4f00-8c3b-caa130b23db9",
+    "root_span_id": "8dad89f1-cc82-4f00-8c3b-caa130b23db9",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "6fe9f856-e458-4d3c-8c7d-9dc783e94a78"
+    }
+   },
+   {
+    "id": "242e2cd2-f202-4593-9752-d1fdd991eca7",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 052"
+    },
+    "output": "Answer to question 052",
+    "expected": "Reference answer 052",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.586
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "022fafa2-43e0-48a8-8ef8-fa551db741a3",
+    "root_span_id": "022fafa2-43e0-48a8-8ef8-fa551db741a3",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "9ce98c3f-2051-44f8-8a76-050fd1eac17a"
+    }
+   },
+   {
+    "id": "16e49dd2-c9ac-4a59-a27e-d7f7354c0efb",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 053"
+    },
+    "output": "Answer to question 053",
+    "expected": "Reference answer 053",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.569
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "fb1ebc08-3983-444e-8655-db47ab7ef1dd",
+    "root_span_id": "fb1ebc08-3983-444e-8655-db47ab7ef1dd",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "5e98264d-01de-4ef8-8cb9-dc2feb42b6a2"
+    }
+   },
+   {
+    "id": "9495caf0-2758-4706-b2fb-8ca38596749d",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 054"
+    },
+    "output": "Answer to question 054",
+    "expected": "Reference answer 054",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.73
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "fdd2ac2c-7281-495f-88e4-388f37fa8509",
+    "root_span_id": "fdd2ac2c-7281-495f-88e4-388f37fa8509",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "f5866b85-6431-433a-9cd1-c286c49abb88"
+    }
+   },
+   {
+    "id": "7b3c3a9e-9bb6-4f65-9be5-06dea266ab48",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 055"
+    },
+    "output": "Answer to question 055",
+    "expected": "Reference answer 055",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.755
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "89426042-e000-4683-8747-5407fe866e71",
+    "root_span_id": "89426042-e000-4683-8747-5407fe866e71",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "748a7918-3d3e-4e60-a53d-bdef3f96a7ba"
+    }
+   },
+   {
+    "id": "a2d586c8-ef9f-4708-8997-d91843e17499",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 056"
+    },
+    "output": "Answer to question 056",
+    "expected": "Reference answer 056",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.458
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "f26629cc-8a23-4dc2-a236-2050bfc750b7",
+    "root_span_id": "f26629cc-8a23-4dc2-a236-2050bfc750b7",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "6250c0bd-1bb6-426d-acf5-9eb90e46acc1"
+    }
+   },
+   {
+    "id": "bd4eb9d2-ed6f-4bb0-9f00-c30bc08e5f1c",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 057"
+    },
+    "output": "Answer to question 057",
+    "expected": "Reference answer 057",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.846
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "4fd52b46-1995-411c-9d92-c85d1bf645fb",
+    "root_span_id": "4fd52b46-1995-411c-9d92-c85d1bf645fb",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a81bcee5-70e1-43ff-ba98-79b54104dab9"
+    }
+   },
+   {
+    "id": "760fd51d-35dd-402c-9013-584738fa08cf",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 058"
+    },
+    "output": "Answer to question 058",
+    "expected": "Reference answer 058",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.684
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "dd16d2f1-6fbf-4f46-8416-670c2745fa6c",
+    "root_span_id": "dd16d2f1-6fbf-4f46-8416-670c2745fa6c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "b1ea66a9-b153-4ed9-969a-726946b48db5"
+    }
+   },
+   {
+    "id": "297cb822-9b67-4f95-8bb1-e6fa05eb3392",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 059"
+    },
+    "output": "Answer to question 059",
+    "expected": "Reference answer 059",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.75
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "69e801df-7057-4108-8bb1-f928cbf992c2",
+    "root_span_id": "69e801df-7057-4108-8bb1-f928cbf992c2",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": null
+   },
+   {
+    "id": "56516933-f321-4bf1-8908-dab6ee710579",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-10-27T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "ca1f1c11-2040-4abd-99f0-6fb323f64479",
+    "input": {
+     "question": "Customer question 060"
+    },
+    "output": "Answer to question 060",
+    "expected": "Reference answer 060",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.735
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "39882cda-8cf0-4b3e-83e8-cb8fd5fb550d",
+    "root_span_id": "39882cda-8cf0-4b3e-83e8-cb8fd5fb550d",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": null
+   }
+  ],
+  "02d7425c-e8c4-4eb3-bdaa-8df17187483b": [
+   {
+    "id": "16a49a20-a00a-4905-a2d7-3070bab2fe4c",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 001"
+    },
+    "output": "Answer to question 001",
+    "expected": "Reference answer 001",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.58
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "85f46cf4-e2b9-489c-97be-f74738e8787a",
+    "root_span_id": "85f46cf4-e2b9-489c-97be-f74738e8787a",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a364477b-4684-4b76-bddf-2d848ae06a7d"
+    }
+   },
+   {
+    "id": "661f22fd-aaa0-48f6-bcc3-93809d0aedc3",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "bbf62d89-aa55-41e8-a687-99bd3ea2acd6",
+    "root_span_id": "85f46cf4-e2b9-489c-97be-f74738e8787a",
+    "span_parents": [
+     "85f46cf4-e2b9-489c-97be-f74738e8787a"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "d7b5f543-24b1-4abd-81e7-5e3b72b65df6",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 002"
+    },
+    "output": "Answer to question 002",
+    "expected": "Reference answer 002",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.508
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "dcd565c3-d244-4e75-bd89-a7a88bf2f93c",
+    "root_span_id": "dcd565c3-d244-4e75-bd89-a7a88bf2f93c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "af201cfc-54c8-41c5-b817-e1cac5084629"
+    }
+   },
+   {
+    "id": "440b674a-13a7-4e6a-8153-952e510cbb5d",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 0.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "99c3b036-4265-4965-a642-2f3bad2aae79",
+    "root_span_id": "dcd565c3-d244-4e75-bd89-a7a88bf2f93c",
+    "span_parents": [
+     "dcd565c3-d244-4e75-bd89-a7a88bf2f93c"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "1ad1d068-61dc-454c-822c-dad6400e836d",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 003"
+    },
+    "output": "Answer to question 003",
+    "expected": "Reference answer 003",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.684
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "a2f776de-27d4-4f0a-9878-1df75ea5a01c",
+    "root_span_id": "a2f776de-27d4-4f0a-9878-1df75ea5a01c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "be72f496-d82b-4e71-bd80-1a3bc5336cc1"
+    }
+   },
+   {
+    "id": "16a109e3-bce0-47f8-a58a-6ec27f812de2",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "b3ca9744-25a9-444f-ba5f-47d602739f84",
+    "root_span_id": "a2f776de-27d4-4f0a-9878-1df75ea5a01c",
+    "span_parents": [
+     "a2f776de-27d4-4f0a-9878-1df75ea5a01c"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "bedabbd7-feae-429a-86c9-fcf4e9d4943b",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 004"
+    },
+    "output": "Answer to question 004",
+    "expected": "Reference answer 004",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.719
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "8496daa6-04f1-4fd0-82d7-3b331a1aa50e",
+    "root_span_id": "8496daa6-04f1-4fd0-82d7-3b331a1aa50e",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "3f62e463-e260-4d5a-bae9-2d7f31183afd"
+    }
+   },
+   {
+    "id": "df0cd80a-a1b7-4c36-a3aa-eea88171313f",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "f095c77d-5067-4de6-890d-1149f631e548",
+    "root_span_id": "8496daa6-04f1-4fd0-82d7-3b331a1aa50e",
+    "span_parents": [
+     "8496daa6-04f1-4fd0-82d7-3b331a1aa50e"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "38c2f5c3-f5b2-4cc5-987d-521cd684a59f",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 005"
+    },
+    "output": "Answer to question 005",
+    "expected": "Reference answer 005",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.806
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "ce75cc5e-b697-46bf-8853-2a59d7d8ad42",
+    "root_span_id": "ce75cc5e-b697-46bf-8853-2a59d7d8ad42",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "d75261ce-bc35-4b16-ae96-3b37e7d07796"
+    }
+   },
+   {
+    "id": "dd9f15ef-b6ca-4adf-b055-1789afef7fa7",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "cd160240-ff1d-491b-bfd5-b2f18b6d7e6a",
+    "root_span_id": "ce75cc5e-b697-46bf-8853-2a59d7d8ad42",
+    "span_parents": [
+     "ce75cc5e-b697-46bf-8853-2a59d7d8ad42"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "7b826f88-700c-4580-8827-7a596219285e",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 006"
+    },
+    "output": "Answer to question 006",
+    "expected": "Reference answer 006",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.831
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "5648310d-1b59-4fd7-ae51-92aa83fc95fe",
+    "root_span_id": "5648310d-1b59-4fd7-ae51-92aa83fc95fe",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a914f861-467e-47e2-8b42-90cba0c8979f"
+    }
+   },
+   {
+    "id": "b2a6c454-c9cd-42c1-b774-212a1498f8db",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 0.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "80544d26-f01f-4b24-bdd0-fbeba8d44252",
+    "root_span_id": "5648310d-1b59-4fd7-ae51-92aa83fc95fe",
+    "span_parents": [
+     "5648310d-1b59-4fd7-ae51-92aa83fc95fe"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "df90a971-1f83-4283-a855-76079fe24aaa",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 007"
+    },
+    "output": "Answer to question 007",
+    "expected": "Reference answer 007",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.872
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "3f8bb841-f944-4381-9481-979ff15a69b1",
+    "root_span_id": "3f8bb841-f944-4381-9481-979ff15a69b1",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "697fe3db-403d-4ed6-93df-18c06fd4b046"
+    }
+   },
+   {
+    "id": "aa5886fa-c28b-4456-81ef-9a8e0d7e7cbd",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "53fb1393-d343-4895-93dd-92463da10fe8",
+    "root_span_id": "3f8bb841-f944-4381-9481-979ff15a69b1",
+    "span_parents": [
+     "3f8bb841-f944-4381-9481-979ff15a69b1"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "6d24b8fa-4b54-4569-8ca2-8ee7e6c82d5d",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 008"
+    },
+    "output": "Answer to question 008",
+    "expected": "Reference answer 008",
+    "scores": {
+     "Factuality": null,
+     "Relevance": 0.784
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "77680f0f-9e5c-45b4-8567-d3e157315b46",
+    "root_span_id": "77680f0f-9e5c-45b4-8567-d3e157315b46",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a00aadab-cf85-4d3f-ac0a-a1db3d136d7f"
+    }
+   },
+   {
+    "id": "a6a3bc64-7c33-48bb-867d-4d6d9d37b00d",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": null
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "82e20698-51e4-4bae-95b2-fe5c907f84e8",
+    "root_span_id": "77680f0f-9e5c-45b4-8567-d3e157315b46",
+    "span_parents": [
+     "77680f0f-9e5c-45b4-8567-d3e157315b46"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "3e71e41b-8e45-4ad7-a64d-b669ee3200e8",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 009"
+    },
+    "output": "Answer to question 009",
+    "expected": "Reference answer 009",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.93
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "db760931-1668-4c5b-b9ed-627f943d0333",
+    "root_span_id": "db760931-1668-4c5b-b9ed-627f943d0333",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "90977c91-9381-45ad-b0c9-714fc1318dd2"
+    }
+   },
+   {
+    "id": "4f527b02-34db-418b-8a41-9fbc8693aac4",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "85284f48-0387-409b-a180-54c1b685153a",
+    "root_span_id": "db760931-1668-4c5b-b9ed-627f943d0333",
+    "span_parents": [
+     "db760931-1668-4c5b-b9ed-627f943d0333"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "f552e455-5db9-4704-aa61-8ded2e8c2baa",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 010"
+    },
+    "output": "Answer to question 010",
+    "expected": "Reference answer 010",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.675
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "2e1ab320-3621-40e4-881f-979400cd35da",
+    "root_span_id": "2e1ab320-3621-40e4-881f-979400cd35da",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "3607b5b6-e587-4f8c-99c0-8f99e4dcb745"
+    }
+   },
+   {
+    "id": "67ee721b-de84-4a9d-8388-f559313577d8",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": null,
+    "output": null,
+    "expected": null,
+    "scores": {
+     "Factuality": 1.0
+    },
+    "metadata": null,
+    "tags": null,
+    "span_id": "121db9de-50d3-4d1c-86c1-37fce35294e2",
+    "root_span_id": "2e1ab320-3621-40e4-881f-979400cd35da",
+    "span_parents": [
+     "2e1ab320-3621-40e4-881f-979400cd35da"
+    ],
+    "is_root": false,
+    "span_attributes": {
+     "name": "Factuality",
+     "type": "score",
+     "purpose": "scorer"
+    },
+    "origin": null
+   },
+   {
+    "id": "5ab547a8-1fa4-4d78-9d5d-1306f9106e4a",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 011"
+    },
+    "output": "Answer to question 011",
+    "expected": "Reference answer 011",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.607
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "9aa41888-b41f-4ed3-8210-e814e177045c",
+    "root_span_id": "9aa41888-b41f-4ed3-8210-e814e177045c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "2c4b3a60-93c9-47e8-8eec-cc850951866c"
+    }
+   },
+   {
+    "id": "65b4bb0f-e198-4f3c-9ecb-ad3fa80a8274",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 012"
+    },
+    "output": "Answer to question 012",
+    "expected": "Reference answer 012",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.556
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "064d8576-f7c0-4550-bff7-476e678f2499",
+    "root_span_id": "064d8576-f7c0-4550-bff7-476e678f2499",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "b63079f5-9656-4db5-9b37-4b868090d762"
+    }
+   },
+   {
+    "id": "a7b7bc06-663b-401a-a27a-7e5e320c791e",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 013"
+    },
+    "output": "Answer to question 013",
+    "expected": "Reference answer 013",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.562
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "730a706f-ec36-44e8-ad0c-bf992ba8e25a",
+    "root_span_id": "730a706f-ec36-44e8-ad0c-bf992ba8e25a",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "5ea3d3c4-308a-4f48-81eb-a4685730712d"
+    }
+   },
+   {
+    "id": "7a800633-d520-40b0-afeb-9f7172ef5fc0",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 014"
+    },
+    "output": "Answer to question 014",
+    "expected": "Reference answer 014",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.668
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "63f73253-4114-4d87-a5b2-501d3079b6b2",
+    "root_span_id": "63f73253-4114-4d87-a5b2-501d3079b6b2",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "8aae95bb-c070-4d54-8973-dbf614f50ecd"
+    }
+   },
+   {
+    "id": "93a81bbe-f161-4e80-877a-89683b180b5e",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 015"
+    },
+    "output": "Answer to question 015",
+    "expected": "Reference answer 015",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.73
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "5a3c1a6d-0662-40a0-8990-090f17cd029e",
+    "root_span_id": "5a3c1a6d-0662-40a0-8990-090f17cd029e",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "e425c01c-e95a-4e6f-9cf8-2d02ecf8c941"
+    }
+   },
+   {
+    "id": "9666d3f2-9687-4adf-be5e-1b00961838c5",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 016"
+    },
+    "output": "Answer to question 016",
+    "expected": "Reference answer 016",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.552
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "e30d18fa-6a25-4052-a253-1390f4bf4b35",
+    "root_span_id": "e30d18fa-6a25-4052-a253-1390f4bf4b35",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "97f62c8b-ee0e-40c2-aaec-a6c1b6080d88"
+    }
+   },
+   {
+    "id": "7cef5bad-878d-4b3c-bdc7-8a450ba55720",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 017"
+    },
+    "output": "Answer to question 017",
+    "expected": "Reference answer 017",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.883
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "452f5149-58b7-411c-bc71-b795425b76f6",
+    "root_span_id": "452f5149-58b7-411c-bc71-b795425b76f6",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "dccffbbe-fb17-4c66-9c27-b315a1bcb3fb"
+    }
+   },
+   {
+    "id": "3b76eb23-42f6-485a-b664-6e0426a0d35b",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 018"
+    },
+    "output": "Answer to question 018",
+    "expected": "Reference answer 018",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.646
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "da41d1c2-2ca0-4414-83fc-8d0f4c5f0eb9",
+    "root_span_id": "da41d1c2-2ca0-4414-83fc-8d0f4c5f0eb9",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "43d38e3b-31ae-4da5-b280-85751be29228"
+    }
+   },
+   {
+    "id": "7f1324df-a08c-49b4-a5e7-f9e06fb4aa49",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 019"
+    },
+    "output": "Answer to question 019",
+    "expected": "Reference answer 019",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.88
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "ca5a5c44-7f97-431b-8327-4d81cdaffdd3",
+    "root_span_id": "ca5a5c44-7f97-431b-8327-4d81cdaffdd3",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "c665a4f7-0a13-453a-a372-a1bbc6bd1efa"
+    }
+   },
+   {
+    "id": "0573b4f5-1b34-4cf1-925a-53e6e1ea162d",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 020"
+    },
+    "output": "Answer to question 020",
+    "expected": "Reference answer 020",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.816
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "34edce37-738b-4e39-bd29-bf8488200081",
+    "root_span_id": "34edce37-738b-4e39-bd29-bf8488200081",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "818a7ec1-591e-454d-90c5-2e905ba5ca3b"
+    }
+   },
+   {
+    "id": "1fa09fa3-eef4-4740-a7b9-0c2575c6ebbb",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 021"
+    },
+    "output": "Answer to question 021",
+    "expected": "Reference answer 021",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.631
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "bb017e6f-943c-4626-a8c5-c74ead6c9610",
+    "root_span_id": "bb017e6f-943c-4626-a8c5-c74ead6c9610",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "c09b9de4-ba1a-4288-8c2b-5cd820a419f8"
+    }
+   },
+   {
+    "id": "3adf8c2a-df82-4e51-9f8f-a1839b552793",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 022"
+    },
+    "output": "Answer to question 022",
+    "expected": "Reference answer 022",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.543
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "745388d8-15d3-4355-91d6-a83e60f9f1dd",
+    "root_span_id": "745388d8-15d3-4355-91d6-a83e60f9f1dd",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "860e93e9-474c-4133-b334-4c7e94107e33"
+    }
+   },
+   {
+    "id": "58334f47-12b2-41dd-80ad-bff2c12fda03",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 023"
+    },
+    "output": "Answer to question 023",
+    "expected": "Reference answer 023",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.635
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "f521c097-4997-4fdd-9ab0-5e4cb594de8b",
+    "root_span_id": "f521c097-4997-4fdd-9ab0-5e4cb594de8b",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "8d2d3441-aac7-4e29-8385-9a9b75b3fea9"
+    }
+   },
+   {
+    "id": "3bace969-82f2-43eb-b34b-eacce1261f57",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 024"
+    },
+    "output": "Answer to question 024",
+    "expected": "Reference answer 024",
+    "scores": {
+     "Factuality": null,
+     "Relevance": 0.71
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "bbca17bf-e6c2-4ed4-8d0d-03c10196bbee",
+    "root_span_id": "bbca17bf-e6c2-4ed4-8d0d-03c10196bbee",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "eda35090-10fe-4a61-8454-5e020dcc8204"
+    }
+   },
+   {
+    "id": "9e2f5e54-b661-4b65-a926-2d88905d45f7",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 025"
+    },
+    "output": "Answer to question 025",
+    "expected": "Reference answer 025",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.645
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "536f634c-5536-4328-92b9-495135d677bb",
+    "root_span_id": "536f634c-5536-4328-92b9-495135d677bb",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "3d45ce1d-2975-4762-9b62-3b29a02a4e03"
+    }
+   },
+   {
+    "id": "6ef517b3-01a4-4f4d-b1bb-00835828d715",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 026"
+    },
+    "output": "Answer to question 026",
+    "expected": "Reference answer 026",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.872
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "453672a8-c6f9-43fb-a96e-1fc057bc596c",
+    "root_span_id": "453672a8-c6f9-43fb-a96e-1fc057bc596c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "b06a350d-33b0-4cc4-9ad2-443475bbb080"
+    }
+   },
+   {
+    "id": "1c895f7a-54d4-407b-9898-41d5ccc6bc56",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 027"
+    },
+    "output": "Answer to question 027",
+    "expected": "Reference answer 027",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.815
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "010f8ab8-a5a2-4337-9649-2c43cf6c8049",
+    "root_span_id": "010f8ab8-a5a2-4337-9649-2c43cf6c8049",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "e3c7d0d9-63f9-4738-a23a-3f05a84842a8"
+    }
+   },
+   {
+    "id": "8e225b6b-a192-4329-835b-94d78feb8b24",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 028"
+    },
+    "output": "Answer to question 028",
+    "expected": "Reference answer 028",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.63
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "9dfdb107-e439-4dd0-9454-0643209376c8",
+    "root_span_id": "9dfdb107-e439-4dd0-9454-0643209376c8",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a0c9d79c-5686-4927-b83e-3cd145558716"
+    }
+   },
+   {
+    "id": "3371900a-2b3d-4922-b01c-55478bc0deb4",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 029"
+    },
+    "output": "Answer to question 029",
+    "expected": "Reference answer 029",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.471
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "9a1a3bdb-4bc1-4595-9cbe-6470728e8f2a",
+    "root_span_id": "9a1a3bdb-4bc1-4595-9cbe-6470728e8f2a",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "5faf06fe-b268-4269-8387-81ca07e512f0"
+    }
+   },
+   {
+    "id": "8239fc16-b33a-4d3a-969c-a966166eb3fb",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 030"
+    },
+    "output": "Answer to question 030",
+    "expected": "Reference answer 030",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.893
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "03e458aa-a8cf-438d-8e1f-6b0e113f289a",
+    "root_span_id": "03e458aa-a8cf-438d-8e1f-6b0e113f289a",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "7c2984a5-754b-4f31-89e8-223368942e8e"
+    }
+   },
+   {
+    "id": "387ee0a5-c6c1-40dd-a2aa-3432b9954fbb",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 031"
+    },
+    "output": "Answer to question 031",
+    "expected": "Reference answer 031",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.998
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "7cbd8f40-37f0-481c-a17e-3ac4c58433c4",
+    "root_span_id": "7cbd8f40-37f0-481c-a17e-3ac4c58433c4",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "992a0147-0c25-48a2-bce0-5334d023ff81"
+    }
+   },
+   {
+    "id": "5b7cb8c5-555c-4530-8ad1-35e5e3d16300",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 032"
+    },
+    "output": "Answer to question 032",
+    "expected": "Reference answer 032",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.814
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "e2d75d10-4bd7-453a-80af-df0b83b03c4e",
+    "root_span_id": "e2d75d10-4bd7-453a-80af-df0b83b03c4e",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "6a9f6885-a185-42d0-974f-f343fcf1e2b7"
+    }
+   },
+   {
+    "id": "b77b203f-9201-48b7-a01a-7899ceb793e6",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 033"
+    },
+    "output": "Answer to question 033",
+    "expected": "Reference answer 033",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.517
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "3a29e75c-e869-478c-b48a-8e1749ff29d7",
+    "root_span_id": "3a29e75c-e869-478c-b48a-8e1749ff29d7",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a53a5239-1a7a-4c02-95be-a42ba721c0af"
+    }
+   },
+   {
+    "id": "9e2594a4-ffba-441c-9de5-854460472480",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 034"
+    },
+    "output": "Answer to question 034",
+    "expected": "Reference answer 034",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.456
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "f6d08ea4-9f9f-4ef0-9c0c-46b121412da8",
+    "root_span_id": "f6d08ea4-9f9f-4ef0-9c0c-46b121412da8",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "83f26ac5-86e5-451b-8877-8483607d71b3"
+    }
+   },
+   {
+    "id": "bba12073-fac8-45f2-abad-5fae5e9cd45e",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 035"
+    },
+    "output": "Answer to question 035",
+    "expected": "Reference answer 035",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.465
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "064abd5e-6af0-4a94-a464-2bb45e320b4d",
+    "root_span_id": "064abd5e-6af0-4a94-a464-2bb45e320b4d",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "d1152729-458e-4d11-a6de-b83fba933db1"
+    }
+   },
+   {
+    "id": "a607e51e-6cab-4f4d-9bfb-5d84bc67562e",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 036"
+    },
+    "output": "Answer to question 036",
+    "expected": "Reference answer 036",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.924
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "cae31015-b33e-4a35-bd1b-3cb1e1dbc945",
+    "root_span_id": "cae31015-b33e-4a35-bd1b-3cb1e1dbc945",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "1c0401e0-39b4-446a-9c50-99478d99f7a3"
+    }
+   },
+   {
+    "id": "7cba9388-e522-4580-ad0c-7649b4562735",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 037"
+    },
+    "output": "Answer to question 037",
+    "expected": "Reference answer 037",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.493
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "43439a47-55fa-4502-a7f3-8ed97411a10d",
+    "root_span_id": "43439a47-55fa-4502-a7f3-8ed97411a10d",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "839961a0-c37c-4123-8ccc-dc5d2a231128"
+    }
+   },
+   {
+    "id": "9b0c3530-6434-4f1d-876e-62b0e1c150ae",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 038"
+    },
+    "output": "Answer to question 038",
+    "expected": "Reference answer 038",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.537
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "cecbf558-a87f-46a8-b95b-d6d0eafc2a8e",
+    "root_span_id": "cecbf558-a87f-46a8-b95b-d6d0eafc2a8e",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "b6251b18-964e-4128-bea3-06342b8ce60f"
+    }
+   },
+   {
+    "id": "3e601fc4-3335-4f1f-9abf-fac0a445c917",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 039"
+    },
+    "output": "Answer to question 039",
+    "expected": "Reference answer 039",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.533
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "5b11f9c3-284a-4ffb-86c4-a399bceb954f",
+    "root_span_id": "5b11f9c3-284a-4ffb-86c4-a399bceb954f",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "8d844a27-0368-488d-a07e-31ef3594b220"
+    }
+   },
+   {
+    "id": "940d349a-d119-41e9-a284-07922961648f",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 040"
+    },
+    "output": "Answer to question 040",
+    "expected": "Reference answer 040",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.558
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "9ec3ee6b-a8f8-41db-9020-d62ea3a795d2",
+    "root_span_id": "9ec3ee6b-a8f8-41db-9020-d62ea3a795d2",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "00b5b731-758b-4bc7-9cbd-70df90b2fc58"
+    }
+   },
+   {
+    "id": "d5573834-a523-4b6c-bd0f-05dff202c149",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 041"
+    },
+    "output": "Answer to question 041",
+    "expected": "Reference answer 041",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.748
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "4e679e1a-835a-40e6-bdaf-3c9bab56833c",
+    "root_span_id": "4e679e1a-835a-40e6-bdaf-3c9bab56833c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "ac2b3693-0a05-40b7-8f8d-b42fc4a866c5"
+    }
+   },
+   {
+    "id": "ea934aea-a47a-4686-a5f3-01f8887f7a09",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 042"
+    },
+    "output": "Answer to question 042",
+    "expected": "Reference answer 042",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.888
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "33a3fec6-55dd-474d-8798-dae49d678af1",
+    "root_span_id": "33a3fec6-55dd-474d-8798-dae49d678af1",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "b8883546-5ccd-48b6-81fc-3aa27f9e0cd9"
+    }
+   },
+   {
+    "id": "fb4e01fd-5bee-45f3-b700-9a2867afc534",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 043"
+    },
+    "output": "Answer to question 043",
+    "expected": "Reference answer 043",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.875
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "35d0b2d9-b3bd-4275-ae77-a80dc5c74ad5",
+    "root_span_id": "35d0b2d9-b3bd-4275-ae77-a80dc5c74ad5",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a9c38896-3039-42bc-8ce9-8b0f41d92c8a"
+    }
+   },
+   {
+    "id": "4515428b-0ef1-495a-9875-574b747da9e8",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 044"
+    },
+    "output": "Answer to question 044",
+    "expected": "Reference answer 044",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.621
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "d993c9ac-05a2-4606-9469-aa418084d7e2",
+    "root_span_id": "d993c9ac-05a2-4606-9469-aa418084d7e2",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "9fc6dabf-087b-4114-95d1-a2965ebcb92d"
+    }
+   },
+   {
+    "id": "812ecc38-fd3c-40aa-b8e9-caa95ca029c3",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 045"
+    },
+    "output": "Answer to question 045",
+    "expected": "Reference answer 045",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.944
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "e2d13da7-7cac-4b5e-bd18-55a5985baaf7",
+    "root_span_id": "e2d13da7-7cac-4b5e-bd18-55a5985baaf7",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a0e0e227-6273-4c45-b4b4-933dc1b63beb"
+    }
+   },
+   {
+    "id": "9a647474-a21a-427f-bfae-37cd4d1ddd2b",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 046"
+    },
+    "output": "Answer to question 046",
+    "expected": "Reference answer 046",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.635
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "b0c2b1cc-173a-4f65-bbae-257c0969199c",
+    "root_span_id": "b0c2b1cc-173a-4f65-bbae-257c0969199c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "3ab16c88-2899-4d73-b73d-04eee0d2f10c"
+    }
+   },
+   {
+    "id": "59255433-bf90-4c2a-8b18-e757569d7bd9",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 047"
+    },
+    "output": "Answer to question 047",
+    "expected": "Reference answer 047",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.871
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "96689600-5cd9-4644-8b06-8fc508c549b1",
+    "root_span_id": "96689600-5cd9-4644-8b06-8fc508c549b1",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "338e48fa-c01c-4840-8861-6e361e260bff"
+    }
+   },
+   {
+    "id": "e4ed39e8-6916-4862-9e5f-3240ef18c5df",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 048"
+    },
+    "output": "Answer to question 048",
+    "expected": "Reference answer 048",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.811
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "54d17902-deb9-4fd8-80b5-b48b69b423b2",
+    "root_span_id": "54d17902-deb9-4fd8-80b5-b48b69b423b2",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "e48ffc58-9e14-475b-a8b0-0e3c16bd93c3"
+    }
+   },
+   {
+    "id": "38443712-543b-41b9-b4ce-3980ac5c5ae4",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 049"
+    },
+    "output": "Answer to question 049",
+    "expected": "Reference answer 049",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.691
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "0fde01d6-c96e-46bd-a7f5-e2567b66067c",
+    "root_span_id": "0fde01d6-c96e-46bd-a7f5-e2567b66067c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "ea4bfb7f-80c2-4515-98b4-572dfe600aec"
+    }
+   },
+   {
+    "id": "006ccb2b-23dd-4f78-a754-f6b892067510",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 050"
+    },
+    "output": "Answer to question 050",
+    "expected": "Reference answer 050",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.477
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "fb6e0678-c6ff-48b3-a77e-df107cc6e792",
+    "root_span_id": "fb6e0678-c6ff-48b3-a77e-df107cc6e792",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "c641a8b5-ac5f-4bf7-96e2-cb7792e4bf77"
+    }
+   },
+   {
+    "id": "5618982f-874d-4229-bdaf-2d70e814f892",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 051"
+    },
+    "output": "Answer to question 051",
+    "expected": "Reference answer 051",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.579
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "d0f0bac5-42f9-49dc-8665-1b2a66960137",
+    "root_span_id": "d0f0bac5-42f9-49dc-8665-1b2a66960137",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "6fe9f856-e458-4d3c-8c7d-9dc783e94a78"
+    }
+   },
+   {
+    "id": "995cc4c0-eb8d-4617-b5a3-99b99ce3d81e",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 052"
+    },
+    "output": "Answer to question 052",
+    "expected": "Reference answer 052",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.857
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "50befdee-a7cc-4cf0-895d-d40b1576bb2b",
+    "root_span_id": "50befdee-a7cc-4cf0-895d-d40b1576bb2b",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "9ce98c3f-2051-44f8-8a76-050fd1eac17a"
+    }
+   },
+   {
+    "id": "cce574dd-6520-47dc-a4bb-b4716f1cdad6",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 053"
+    },
+    "output": "Answer to question 053",
+    "expected": "Reference answer 053",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.494
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "5c1c3af5-1e17-47cb-b3cd-9def30be1adb",
+    "root_span_id": "5c1c3af5-1e17-47cb-b3cd-9def30be1adb",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "5e98264d-01de-4ef8-8cb9-dc2feb42b6a2"
+    }
+   },
+   {
+    "id": "8208ad51-461d-42be-b7e3-8bb0a49847a9",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 054"
+    },
+    "output": "Answer to question 054",
+    "expected": "Reference answer 054",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.515
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "b2252b45-dcf8-4538-8d52-96010e52949a",
+    "root_span_id": "b2252b45-dcf8-4538-8d52-96010e52949a",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "f5866b85-6431-433a-9cd1-c286c49abb88"
+    }
+   },
+   {
+    "id": "30f38733-d591-48da-aa03-c61e3b060450",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 055"
+    },
+    "output": "Answer to question 055",
+    "expected": "Reference answer 055",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.68
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "9c0163a2-b604-4be8-ac4e-69ca340df55c",
+    "root_span_id": "9c0163a2-b604-4be8-ac4e-69ca340df55c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "748a7918-3d3e-4e60-a53d-bdef3f96a7ba"
+    }
+   },
+   {
+    "id": "41ff69dc-da06-4548-86e2-427e243fcb36",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 056"
+    },
+    "output": "Answer to question 056",
+    "expected": "Reference answer 056",
+    "scores": {
+     "Factuality": 0.0,
+     "Relevance": 0.663
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "8be26cac-947c-4122-8544-ac145b46c143",
+    "root_span_id": "8be26cac-947c-4122-8544-ac145b46c143",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "6250c0bd-1bb6-426d-acf5-9eb90e46acc1"
+    }
+   },
+   {
+    "id": "28d8afa7-a040-4407-8000-5dcb242a96e4",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 057"
+    },
+    "output": "Answer to question 057",
+    "expected": "Reference answer 057",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.756
+    },
+    "metadata": {
+     "category": "billing"
+    },
+    "tags": null,
+    "span_id": "22e84004-5339-4dc9-9e67-81006e513889",
+    "root_span_id": "22e84004-5339-4dc9-9e67-81006e513889",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "a81bcee5-70e1-43ff-ba98-79b54104dab9"
+    }
+   },
+   {
+    "id": "e0cf413a-aed5-4970-a20b-f50501cb2c9d",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 058"
+    },
+    "output": "Answer to question 058",
+    "expected": "Reference answer 058",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.828
+    },
+    "metadata": {
+     "category": "refunds"
+    },
+    "tags": null,
+    "span_id": "2b69cc73-d5f5-4da0-aa67-7ce48ef8eaff",
+    "root_span_id": "2b69cc73-d5f5-4da0-aa67-7ce48ef8eaff",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": {
+     "object_type": "dataset",
+     "object_id": "ed28645e-f9bc-451f-ab11-81da5fe29a0f",
+     "id": "b1ea66a9-b153-4ed9-969a-726946b48db5"
+    }
+   },
+   {
+    "id": "d450133d-433e-4737-85f1-2feb7e05386e",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 059"
+    },
+    "output": "Answer to question 059",
+    "expected": "Reference answer 059",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.669
+    },
+    "metadata": {
+     "category": "account"
+    },
+    "tags": null,
+    "span_id": "1c28fa87-396b-492f-a1fc-6c56f816923c",
+    "root_span_id": "1c28fa87-396b-492f-a1fc-6c56f816923c",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": null
+   },
+   {
+    "id": "14fe0e45-77c4-40f2-aaa4-56cc761afef6",
+    "_xact_id": "1000192656880881099",
+    "created": "2026-11-10T15:00:00.000Z",
+    "project_id": "b438c012-c4ba-407b-84a8-b3f649a901a6",
+    "experiment_id": "02d7425c-e8c4-4eb3-bdaa-8df17187483b",
+    "input": {
+     "question": "Customer question 060"
+    },
+    "output": "Answer to question 060",
+    "expected": "Reference answer 060",
+    "scores": {
+     "Factuality": 1.0,
+     "Relevance": 0.515
+    },
+    "metadata": {
+     "category": "shipping"
+    },
+    "tags": null,
+    "span_id": "3420a6cb-b420-4a3a-ab32-a76a6f4805e7",
+    "root_span_id": "3420a6cb-b420-4a3a-ab32-a76a6f4805e7",
+    "span_parents": null,
+    "is_root": true,
+    "span_attributes": {
+     "name": "eval",
+     "type": "eval"
+    },
+    "origin": null
+   }
+  ]
+ }
+}

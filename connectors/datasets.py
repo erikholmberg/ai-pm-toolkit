@@ -689,8 +689,125 @@ TRANSITIONS = Dataset(
 )
 
 
+# --------------------------------------------------------------------------
+# eval_runs — one row per (run, metric)
+#
+# Derived. eval-score-trend and hallucination-safety-trend read an identical
+# long shape, and all four names are each script's first-choice alias — the
+# cleanest intersection of any contract here.
+#
+# Long, not wide: a run scored by four scorers is four rows. Both consumers
+# filter on the metric column, and a wide table would need a new column (and a
+# contract change) every time someone adds a scorer.
+# --------------------------------------------------------------------------
+
+_EVAL_RUN_CONSUMERS = ("eval-score-trend", "hallucination-safety-trend")
+
+EVAL_RUNS = Dataset(
+    name="eval_runs",
+    description="Aggregate eval scores over time, one row per run + metric.",
+    consumers=_EVAL_RUN_CONSUMERS,
+    notes=(
+        "Scores are whatever scale the source uses (Braintrust: 0-1, higher is "
+        "better). Direction is not in the data: pass --lower-is-better to "
+        "eval-score-trend for rates and latencies."
+    ),
+    columns=(
+        Column(
+            name="run_id",
+            description="Run / experiment name.",
+            aliases=("run", "id", "version"),
+            consumers=_EVAL_RUN_CONSUMERS,
+        ),
+        Column(
+            name="date",
+            description="When the run happened (ISO 8601).",
+            kind="date",
+            required=True,
+            aliases=("timestamp", "time"),
+            consumers=_EVAL_RUN_CONSUMERS,
+        ),
+        Column(
+            name="metric",
+            description="Score or metric name.",
+            required=True,
+            aliases=("metric_name", "name"),
+            consumers=_EVAL_RUN_CONSUMERS,
+        ),
+        Column(
+            name="value",
+            description="The aggregate value for that metric on that run.",
+            kind="number",
+            required=True,
+            aliases=("score",),
+            consumers=_EVAL_RUN_CONSUMERS,
+        ),
+        Column(name="unit", description="'score', or the metric's unit (s, tok...)."),
+        Column(name="experiment_id", description="Source system's id for the run."),
+    ),
+)
+
+
+# --------------------------------------------------------------------------
+# eval_cases — one row per (run, case)
+#
+# One consumer: eval-run-diff, in its single-file mode (--csv with
+# --baseline-run / --candidate-run). The names are its first-choice aliases.
+#
+# This is the *paired score* shape only. llm-judge-calibration-checker
+# (human_score, judge_score), guardrail-effectiveness-analyzer
+# (actual_violation, flagged) and groundedness-scorer (response, reference)
+# are also "per eval case" but share no columns with it or each other; they
+# are not consumers and would each need their own contract.
+# --------------------------------------------------------------------------
+
+_EVAL_CASE_CONSUMERS = ("eval-run-diff",)
+
+EVAL_CASES = Dataset(
+    name="eval_cases",
+    description="Per-case eval scores, one row per run + case, for paired comparison.",
+    consumers=_EVAL_CASE_CONSUMERS,
+    notes=(
+        "`case_id` must mean the same case in every run — that pairing is what "
+        "the diff tests. One score per file; `metric` records which one."
+    ),
+    columns=(
+        Column(
+            name="run_id",
+            description="Run / experiment name.",
+            required=True,
+            aliases=("run", "version", "experiment"),
+            consumers=_EVAL_CASE_CONSUMERS,
+        ),
+        Column(
+            name="case_id",
+            description="Stable case identifier, shared across runs.",
+            required=True,
+            aliases=("id", "case", "test_id", "name"),
+            consumers=_EVAL_CASE_CONSUMERS,
+        ),
+        Column(
+            name="score",
+            description="The case's score on the chosen scorer.",
+            kind="number",
+            required=True,
+            aliases=("value", "result", "judge_score", "rating", "passed"),
+            consumers=_EVAL_CASE_CONSUMERS,
+        ),
+        Column(
+            name="category",
+            description="Slice for the per-category breakdown.",
+            aliases=("type", "class", "group", "tag"),
+            consumers=_EVAL_CASE_CONSUMERS,
+        ),
+        Column(name="metric", description="Which scorer `score` came from."),
+    ),
+)
+
+
 DATASETS: Dict[str, Dataset] = {
-    d.name: d for d in (ISSUES, LLM_USAGE, SPRINTS, BURNDOWN, TRANSITIONS)
+    d.name: d
+    for d in (ISSUES, LLM_USAGE, SPRINTS, BURNDOWN, TRANSITIONS, EVAL_RUNS, EVAL_CASES)
 }
 
 
