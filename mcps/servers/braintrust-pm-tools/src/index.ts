@@ -12,7 +12,14 @@
  * 
  * Environment Variables:
  * - BRAINTRUST_API_KEY: Your Braintrust API key
- * - BRAINTRUST_ORG_ID: (Optional) Default organization ID
+ * - BRAINTRUST_ORG_NAME: (Optional) Default organization name, for keys that
+ *   span several organizations
+ * - BRAINTRUST_API_URL: (Optional) API base, for self-hosted or EU deployments
+ *
+ * Endpoints follow the published API reference (docs.braintrust.dev):
+ *   GET /v1/project, /v1/experiment, /v1/dataset        -> { objects: [...] }
+ *   GET /v1/experiment/{id}/summarize?summarize_scores=true
+ *   GET /v1/project_logs/{project_id}/fetch             -> { events, cursor }
  */
 
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -23,14 +30,61 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 
 const BRAINTRUST_API_KEY = process.env.BRAINTRUST_API_KEY;
-const BRAINTRUST_ORG_ID = process.env.BRAINTRUST_ORG_ID;
+const BRAINTRUST_ORG_NAME = process.env.BRAINTRUST_ORG_NAME;
 
 if (!BRAINTRUST_API_KEY) {
   console.error("Missing required environment variable: BRAINTRUST_API_KEY");
   process.exit(1);
 }
 
-const BASE_URL = "https://api.braintrust.dev";
+const BASE_URL = (process.env.BRAINTRUST_API_URL || "https://api.braintrust.dev").replace(/\/+$/, "");
+
+/** Build a query string, dropping unset values. */
+function query(params: Record<string, string | number | boolean | undefined>): string {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== "") search.set(key, String(value));
+  }
+  const text = search.toString();
+  return text ? `?${text}` : "";
+}
+
+/** List endpoints return { objects: [...] }. */
+function objects(result: any): any[] {
+  return Array.isArray(result?.objects) ? result.objects : [];
+}
+
+/**
+ * Aggregate scores and metrics for an experiment. With a comparison
+ * experiment, each score also carries diff / improvements / regressions.
+ */
+async function summarizeExperiment(experimentId: string, comparisonExperimentId?: string) {
+  const summary = await braintrustRequest(
+    `/v1/experiment/${encodeURIComponent(experimentId)}/summarize` +
+      query({ summarize_scores: true, comparison_experiment_id: comparisonExperimentId })
+  );
+  const scores: Record<string, any> = {};
+  for (const [key, value] of Object.entries<any>(summary.scores || {})) {
+    scores[value?.name || key] = {
+      score: value?.score,
+      diff: value?.diff,
+      improvements: value?.improvements,
+      regressions: value?.regressions,
+    };
+  }
+  const metrics: Record<string, any> = {};
+  for (const [key, value] of Object.entries<any>(summary.metrics || {})) {
+    metrics[value?.name || key] = { value: value?.metric, unit: value?.unit, diff: value?.diff };
+  }
+  return {
+    experimentName: summary.experiment_name,
+    projectName: summary.project_name,
+    experimentUrl: summary.experiment_url,
+    comparisonExperimentName: summary.comparison_experiment_name ?? null,
+    scores,
+    metrics,
+  };
+}
 
 async function braintrustRequest(endpoint: string, options: RequestInit = {}) {
   const response = await fetch(`${BASE_URL}${endpoint}`, {
@@ -71,9 +125,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
       inputSchema: {
         type: "object",
         properties: {
-          orgId: {
+          orgName: {
             type: "string",
-            description: "Organization ID (optional, uses BRAINTRUST_ORG_ID if not provided)",
+            description: "Organization name (optional, uses BRAINTRUST_ORG_NAME if not provided)",
           },
           limit: {
             type: "number",
@@ -116,7 +170,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "get_experiment",
-      description: "Use when: loading full details and results for one experiment.",
+      description: "Use when: loading details and aggregate scores for one experiment.",
       inputSchema: {
         type: "object",
         properties: {
@@ -156,9 +210,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
             type: "string",
             description: "Project ID (optional, lists all if not provided)",
           },
-          orgId: {
+          orgName: {
             type: "string",
-            description: "Organization ID (optional)",
+            description: "Organization name (optional)",
           },
           limit: {
             type: "number",
@@ -183,7 +237,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "query_logs",
-      description: "Use when: querying Braintrust logs or traces in a time window.",
+      description: "Use when: reading recent Braintrust project logs. Returns the most recent traces (root spans); startTime/endTime narrow that fetched page, they do not search further back.",
       inputSchema: {
         type: "object",
         properties: {
@@ -201,7 +255,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           },
           limit: {
             type: "number",
-            description: "Maximum number of results (default 100)",
+            description: "Maximum number of log events to fetch (default 100)",
           },
         },
         required: ["projectId"],
@@ -209,7 +263,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "compare_experiments",
-      description: "Use when: comparing metrics across multiple experiments.",
+      description: "Use when: comparing scores across experiments. The first ID is the baseline; each later experiment reports its diff, improvements and regressions against it.",
       inputSchema: {
         type: "object",
         properties: {
@@ -227,288 +281,210 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
 
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
+  const json = (value: unknown) => ({
+    content: [{ type: "text", text: JSON.stringify(value, null, 2) }],
+  });
 
   try {
-    const orgId = (args?.orgId as string) || BRAINTRUST_ORG_ID;
+    const orgName = (args?.orgName as string) || BRAINTRUST_ORG_NAME;
 
     switch (name) {
       case "list_projects": {
         const limit = (args?.limit as number) || 50;
-        const endpoint = orgId 
-          ? `/v1/project?org_id=${orgId}&limit=${limit}`
-          : `/v1/project?limit=${limit}`;
-        
-        const result = await braintrustRequest(endpoint);
-        
-        const projects = (result.projects || result || []).map((p: any) => ({
+        const result = await braintrustRequest(`/v1/project${query({ limit, org_name: orgName })}`);
+        const projects = objects(result).map((p: any) => ({
           id: p.id,
           name: p.name,
-          orgId: p.org_id || p.orgId,
-          createdAt: p.created_at || p.createdAt,
+          orgId: p.org_id,
+          createdAt: p.created,
           description: p.description || "",
         }));
-        
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify({ count: projects.length, projects }, null, 2),
-            },
-          ],
-        };
+        return json({ count: projects.length, projects });
       }
 
       case "get_project": {
         const projectId = args?.projectId as string;
-        const project = await braintrustRequest(`/v1/project/${projectId}`);
-        
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify({
-                id: project.id,
-                name: project.name,
-                orgId: project.org_id || project.orgId,
-                description: project.description || "",
-                createdAt: project.created_at || project.createdAt,
-                updatedAt: project.updated_at || project.updatedAt,
-              }, null, 2),
-            },
-          ],
-        };
+        const project = await braintrustRequest(`/v1/project/${encodeURIComponent(projectId)}`);
+        return json({
+          id: project.id,
+          name: project.name,
+          orgId: project.org_id,
+          description: project.description || "",
+          createdAt: project.created,
+        });
       }
 
       case "list_experiments": {
         const projectId = args?.projectId as string;
         const limit = (args?.limit as number) || 50;
-        
         const result = await braintrustRequest(
-          `/v1/experiment?project_id=${projectId}&limit=${limit}`
+          `/v1/experiment${query({ project_id: projectId, limit })}`
         );
-        
-        const experiments = (result.experiments || result || []).map((e: any) => ({
-          id: e.id,
-          name: e.name,
-          projectId: e.project_id || e.projectId,
-          createdAt: e.created_at || e.createdAt,
-          status: e.status || "unknown",
-        }));
-        
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify({ count: experiments.length, experiments }, null, 2),
-            },
-          ],
-        };
+        const experiments = objects(result)
+          .filter((e: any) => !e.deleted_at)
+          .map((e: any) => ({
+            id: e.id,
+            name: e.name,
+            projectId: e.project_id,
+            createdAt: e.created,
+            datasetId: e.dataset_id ?? null,
+            baseExperimentId: e.base_exp_id ?? null,
+            tags: e.tags || [],
+          }));
+        return json({ count: experiments.length, experiments });
       }
 
       case "get_experiment": {
         const experimentId = args?.experimentId as string;
         const includeResults = args?.includeResults !== false;
-        
-        const experiment = await braintrustRequest(`/v1/experiment/${experimentId}`);
-        
+        const experiment = await braintrustRequest(
+          `/v1/experiment/${encodeURIComponent(experimentId)}`
+        );
+
         let results = null;
+        let resultsError: string | undefined;
         if (includeResults) {
           try {
-            const resultsData = await braintrustRequest(
-              `/v1/experiment/${experimentId}/results`
-            );
-            results = resultsData;
-          } catch {
-            // Results may not be available
+            const summary = await summarizeExperiment(experimentId);
+            results = { scores: summary.scores, metrics: summary.metrics, url: summary.experimentUrl };
+          } catch (error) {
+            // Say so: a missing summary must not read as "no scores".
+            resultsError = error instanceof Error ? error.message : String(error);
           }
         }
-        
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify({
-                id: experiment.id,
-                name: experiment.name,
-                projectId: experiment.project_id || experiment.projectId,
-                createdAt: experiment.created_at || experiment.createdAt,
-                status: experiment.status || "unknown",
-                results,
-              }, null, 2),
-            },
-          ],
-        };
+
+        return json({
+          id: experiment.id,
+          name: experiment.name,
+          projectId: experiment.project_id,
+          createdAt: experiment.created,
+          description: experiment.description || "",
+          datasetId: experiment.dataset_id ?? null,
+          baseExperimentId: experiment.base_exp_id ?? null,
+          metadata: experiment.metadata || {},
+          tags: experiment.tags || [],
+          results,
+          ...(resultsError ? { resultsError } : {}),
+        });
       }
 
       case "get_experiment_summary": {
         const experimentId = args?.experimentId as string;
-        
-        const experiment = await braintrustRequest(`/v1/experiment/${experimentId}`);
-        
-        // Calculate summary statistics
-        let summary: any = {
-          experimentId: experiment.id,
-          experimentName: experiment.name,
-          status: experiment.status || "unknown",
-        };
-        
-        try {
-          const results = await braintrustRequest(
-            `/v1/experiment/${experimentId}/results`
-          );
-          
-          if (results && Array.isArray(results)) {
-            const totalRuns = results.length;
-            const scores = results
-              .map((r: any) => r.scores || {})
-              .filter((s: any) => Object.keys(s).length > 0);
-            
-            summary.totalRuns = totalRuns;
-            summary.completedRuns = results.filter((r: any) => r.status === "completed").length;
-            
-            // Aggregate scores if available
-            if (scores.length > 0) {
-              const scoreKeys = Object.keys(scores[0]);
-              summary.averageScores = {};
-              for (const key of scoreKeys) {
-                const values = scores.map((s: any) => s[key]).filter((v: any) => typeof v === "number");
-                if (values.length > 0) {
-                  summary.averageScores[key] = 
-                    values.reduce((a: number, b: number) => a + b, 0) / values.length;
-                }
-              }
-            }
-          }
-        } catch {
-          // Results may not be available
-        }
-        
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(summary, null, 2),
-            },
-          ],
-        };
+        const summary = await summarizeExperiment(experimentId);
+        return json({ experimentId, ...summary });
       }
 
       case "list_datasets": {
         const projectId = args?.projectId as string;
         const limit = (args?.limit as number) || 50;
-        
-        let endpoint = `/v1/dataset?limit=${limit}`;
-        if (projectId) {
-          endpoint += `&project_id=${projectId}`;
-        } else if (orgId) {
-          endpoint += `&org_id=${orgId}`;
-        }
-        
-        const result = await braintrustRequest(endpoint);
-        
-        const datasets = (result.datasets || result || []).map((d: any) => ({
-          id: d.id,
-          name: d.name,
-          projectId: d.project_id || d.projectId,
-          orgId: d.org_id || d.orgId,
-          createdAt: d.created_at || d.createdAt,
-          exampleCount: d.example_count || d.exampleCount || 0,
-        }));
-        
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify({ count: datasets.length, datasets }, null, 2),
-            },
-          ],
-        };
+        const result = await braintrustRequest(
+          `/v1/dataset${query({
+            limit,
+            project_id: projectId,
+            org_name: projectId ? undefined : orgName,
+          })}`
+        );
+        const datasets = objects(result)
+          .filter((d: any) => !d.deleted_at)
+          .map((d: any) => ({
+            id: d.id,
+            name: d.name,
+            projectId: d.project_id,
+            createdAt: d.created,
+            description: d.description || "",
+          }));
+        return json({ count: datasets.length, datasets });
       }
 
       case "get_dataset": {
         const datasetId = args?.datasetId as string;
-        const dataset = await braintrustRequest(`/v1/dataset/${datasetId}`);
-        
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify({
-                id: dataset.id,
-                name: dataset.name,
-                projectId: dataset.project_id || dataset.projectId,
-                orgId: dataset.org_id || dataset.orgId,
-                createdAt: dataset.created_at || dataset.createdAt,
-                exampleCount: dataset.example_count || dataset.exampleCount || 0,
-                description: dataset.description || "",
-              }, null, 2),
-            },
-          ],
-        };
+        const dataset = await braintrustRequest(`/v1/dataset/${encodeURIComponent(datasetId)}`);
+        return json({
+          id: dataset.id,
+          name: dataset.name,
+          projectId: dataset.project_id,
+          createdAt: dataset.created,
+          description: dataset.description || "",
+          metadata: dataset.metadata || {},
+        });
       }
 
       case "query_logs": {
         const projectId = args?.projectId as string;
-        const startTime = args?.startTime as string;
-        const endTime = args?.endTime as string;
+        const startTime = args?.startTime as string | undefined;
+        const endTime = args?.endTime as string | undefined;
         const limit = (args?.limit as number) || 100;
-        
-        let endpoint = `/v1/log?project_id=${projectId}&limit=${limit}`;
-        if (startTime) endpoint += `&start_time=${encodeURIComponent(startTime)}`;
-        if (endTime) endpoint += `&end_time=${encodeURIComponent(endTime)}`;
-        
-        const result = await braintrustRequest(endpoint);
-        
-        const logs = (result.logs || result || []).map((log: any) => ({
-          id: log.id,
-          projectId: log.project_id || log.projectId,
-          timestamp: log.timestamp || log.created_at || log.createdAt,
-          input: log.input,
-          output: log.output,
-          scores: log.scores || {},
-          metadata: log.metadata || {},
-        }));
-        
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify({ count: logs.length, logs }, null, 2),
-            },
-          ],
-        };
+
+        const result = await braintrustRequest(
+          `/v1/project_logs/${encodeURIComponent(projectId)}/fetch${query({ limit })}`
+        );
+        const events: any[] = Array.isArray(result?.events) ? result.events : [];
+
+        // One entry per trace: child spans (scorers, nested calls) repeat the
+        // case. The API takes no time range, so the window is applied here.
+        const from = startTime ? Date.parse(startTime) : NaN;
+        const to = endTime ? Date.parse(endTime) : NaN;
+        const logs = events
+          .filter((e: any) =>
+            e.is_root === true || (e.is_root == null && e.span_id === e.root_span_id)
+          )
+          .filter((e: any) => {
+            const at = Date.parse(e.created);
+            if (!Number.isNaN(from) && !(at >= from)) return false;
+            if (!Number.isNaN(to) && !(at <= to)) return false;
+            return true;
+          })
+          .map((e: any) => ({
+            id: e.id,
+            timestamp: e.created,
+            input: e.input,
+            output: e.output,
+            expected: e.expected,
+            scores: e.scores || {},
+            metadata: e.metadata || {},
+            tags: e.tags || [],
+            error: e.error ?? null,
+          }));
+
+        return json({
+          count: logs.length,
+          eventsFetched: events.length,
+          note:
+            startTime || endTime
+              ? "The time window was applied to the most recent events fetched; raise limit to reach further back."
+              : undefined,
+          logs,
+        });
       }
 
       case "compare_experiments": {
-        const experimentIds = args?.experimentIds as string[];
-        
+        const experimentIds = (args?.experimentIds as string[]) || [];
+        const baselineId = experimentIds[0];
+
         const experiments = await Promise.all(
-          experimentIds.map(async (id) => {
+          experimentIds.map(async (id, index) => {
             try {
-              const exp = await braintrustRequest(`/v1/experiment/${id}`);
-              const summary = await braintrustRequest(`/v1/experiment/${id}/results`).catch(() => null);
-              
+              const summary = await summarizeExperiment(id, index > 0 ? baselineId : undefined);
               return {
-                id: exp.id,
-                name: exp.name,
-                status: exp.status || "unknown",
-                runCount: Array.isArray(summary) ? summary.length : 0,
-                createdAt: exp.created_at || exp.createdAt,
+                id,
+                name: summary.experimentName,
+                role: index === 0 ? "baseline" : "candidate",
+                scores: summary.scores,
+                metrics: summary.metrics,
+                url: summary.experimentUrl,
               };
-            } catch {
-              return { id, error: "Failed to fetch" };
+            } catch (error) {
+              return { id, error: error instanceof Error ? error.message : String(error) };
             }
           })
         );
-        
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify({ experiments }, null, 2),
-            },
-          ],
-        };
+
+        return json({
+          baselineExperimentId: baselineId,
+          note:
+            "Scores are aggregates. A flat average can hide a slice that regressed; compare case by case before a ship decision.",
+          experiments,
+        });
       }
 
       default:
