@@ -34,11 +34,23 @@ if (!JIRA_HOST || !JIRA_EMAIL || !JIRA_API_TOKEN) {
 }
 
 const BASE_URL = `https://${JIRA_HOST}/rest/api/3`;
+// Boards and sprints live in Jira Software's Agile API, not the platform API.
+const AGILE_BASE_URL = `https://${JIRA_HOST}/rest/agile/1.0`;
 const AUTH_HEADER = `Basic ${Buffer.from(`${JIRA_EMAIL}:${JIRA_API_TOKEN}`).toString("base64")}`;
 
+class JiraApiError extends Error {
+  constructor(public status: number, body: string) {
+    super(`Jira API error: ${status} - ${body}`);
+  }
+}
+
 // Jira API helper
-async function jiraRequest(endpoint: string, options: RequestInit = {}) {
-  const response = await fetch(`${BASE_URL}${endpoint}`, {
+async function jiraRequest(
+  endpoint: string,
+  options: RequestInit = {},
+  baseUrl: string = BASE_URL
+) {
+  const response = await fetch(`${baseUrl}${endpoint}`, {
     ...options,
     headers: {
       "Authorization": AUTH_HEADER,
@@ -50,10 +62,34 @@ async function jiraRequest(endpoint: string, options: RequestInit = {}) {
 
   if (!response.ok) {
     const error = await response.text();
-    throw new Error(`Jira API error: ${response.status} - ${error}`);
+    throw new JiraApiError(response.status, error);
   }
 
   return response.json();
+}
+
+const SEARCH_FIELDS = "summary,status,priority,assignee,issuetype";
+
+/**
+ * Run a JQL search.
+ *
+ * Jira Cloud retired `/rest/api/3/search` in favour of `/rest/api/3/search/jql`,
+ * which returns only issue ids unless `fields` is given and has no `total`.
+ * Data Center still serves the old endpoint, so fall back on 404/410 — the
+ * same order connectors/sources/jira.py uses.
+ */
+async function searchIssues(jql: string, maxResults: number) {
+  const query =
+    `jql=${encodeURIComponent(jql)}&maxResults=${maxResults}` +
+    `&fields=${SEARCH_FIELDS}`;
+  try {
+    return await jiraRequest(`/search/jql?${query}`);
+  } catch (error) {
+    if (error instanceof JiraApiError && (error.status === 404 || error.status === 410)) {
+      return await jiraRequest(`/search?${query}`);
+    }
+    throw error;
+  }
 }
 
 // Create MCP server
@@ -194,11 +230,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         const jql = args?.jql as string;
         const maxResults = (args?.maxResults as number) || 20;
         
-        const result = await jiraRequest(
-          `/search?jql=${encodeURIComponent(jql)}&maxResults=${maxResults}`
-        );
+        const result = await searchIssues(jql, maxResults);
         
-        const issues = result.issues.map((issue: any) => ({
+        const issues = (result.issues ?? []).map((issue: any) => ({
           key: issue.key,
           summary: issue.fields.summary,
           status: issue.fields.status?.name,
@@ -211,7 +245,20 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
           content: [
             {
               type: "text",
-              text: JSON.stringify({ total: result.total, issues }, null, 2),
+              // The Cloud endpoint reports no total; `hasMore` says whether
+              // maxResults cut the list short.
+              text: JSON.stringify(
+                {
+                  returned: issues.length,
+                  total: result.total,
+                  hasMore: result.total !== undefined
+                    ? result.total > issues.length
+                    : Boolean(result.nextPageToken),
+                  issues,
+                },
+                null,
+                2
+              ),
             },
           ],
         };
@@ -287,7 +334,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         const boardId = args?.boardId as number;
         const result = await jiraRequest(
           `/board/${boardId}/sprint?state=active`,
-          // Note: This uses the Agile API, adjust BASE_URL if needed
+          {},
+          AGILE_BASE_URL
         );
         
         return {
@@ -300,15 +348,46 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         };
       }
 
+      case "get_sprint_issues": {
+        // Declared in the tool list but previously had no handler, so every
+        // call fell through to "Unknown tool".
+        const sprintId = args?.sprintId as number;
+        const result = await jiraRequest(
+          `/sprint/${sprintId}/issue?maxResults=100&fields=${SEARCH_FIELDS}`,
+          {},
+          AGILE_BASE_URL
+        );
+
+        const issues = (result.issues ?? []).map((issue: any) => ({
+          key: issue.key,
+          summary: issue.fields.summary,
+          status: issue.fields.status?.name,
+          priority: issue.fields.priority?.name,
+          assignee: issue.fields.assignee?.displayName,
+          issueType: issue.fields.issuetype?.name,
+        }));
+
+        return {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(
+                { returned: issues.length, total: result.total, issues },
+                null,
+                2
+              ),
+            },
+          ],
+        };
+      }
+
       case "generate_release_notes": {
         const jql = args?.jql as string;
-        const result = await jiraRequest(
-          `/search?jql=${encodeURIComponent(jql)}&maxResults=100`
-        );
+        const result = await searchIssues(jql, 100);
         
         // Group issues by type
         const grouped: Record<string, any[]> = {};
-        for (const issue of result.issues) {
+        for (const issue of result.issues ?? []) {
           const type = issue.fields.issuetype?.name || "Other";
           if (!grouped[type]) grouped[type] = [];
           grouped[type].push({

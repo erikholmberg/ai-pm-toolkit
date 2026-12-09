@@ -33,7 +33,7 @@ Ideas for new **scripts** and **MCP servers** that would complement the existing
 
 ## Connector layer
 
-The manual-input pattern is the toolkit's real ceiling, not the script count. 115 tools that each need a hand-built CSV get used once; the same tools reading from a real system get used weekly.
+The manual-input pattern is the toolkit's real ceiling, not the script count. 114 tools that each need a hand-built CSV get used once; the same tools reading from a real system get used weekly.
 
 **Steps 1–2 implemented:** [connectors/](../connectors/) — canonical dataset contracts, the `fetch.py` CLI, the shared `base.py`, the no-auth `csvfile` connector, and the `jira` connector (custom-field discovery, ADF flattening, changelog-derived `started`, Cloud + Data Center pagination). Verified end to end: `connectors/self-test.py` runs both connectors' output through all 7 `issues` consumers and prints a per-source column coverage matrix.
 

@@ -49,13 +49,18 @@ TOOL = "model-migration-estimator"
 
 # name -> (latency_ms_per_1k_tokens, context_window)
 _MODEL_META: Dict[str, Tuple[int, int]] = {
+    "claude-fable-5-2": (70, 1_000_000),
+    "claude-fable-5-1": (70, 1_000_000),
     "claude-fable-5": (70, 1_000_000),
+    "claude-opus-5-5": (55, 1_000_000),
     "claude-opus-5": (55, 1_000_000),
     "claude-opus-4-8": (55, 1_000_000),
     "claude-opus-4-7": (55, 1_000_000),
     "claude-opus-4-6": (55, 1_000_000),
+    "claude-sonnet-5-5": (30, 1_000_000),
     "claude-sonnet-5": (30, 1_000_000),
     "claude-sonnet-4-6": (30, 1_000_000),
+    "claude-haiku-5-5": (12, 1_000_000),
     "claude-haiku-4-5": (12, 200_000),
     "gpt-4o": (30, 128_000),
     "gpt-4o-mini": (12, 128_000),

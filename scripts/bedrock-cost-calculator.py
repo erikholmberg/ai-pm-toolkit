@@ -8,7 +8,7 @@ Update from: https://aws.amazon.com/bedrock/pricing/
 
 Usage:
     python bedrock-cost-calculator.py --input-tokens 1000 --output-tokens 500 --model claude
-    python bedrock-cost-calculator.py --input-tokens 1000 --output-tokens 500 --model anthropic.claude-3-5-sonnet-v2
+    python bedrock-cost-calculator.py --input-tokens 1000 --output-tokens 500 --model anthropic.claude-sonnet-5-5
     python bedrock-cost-calculator.py --list-models
 """
 
@@ -51,7 +51,7 @@ def main():
     parser.add_argument("--input-tokens", "-i", type=int, default=0, help="Input token count")
     parser.add_argument("--output-tokens", "-o", type=int, default=0, help="Output token count")
     parser.add_argument("--model", "-m", default="claude",
-                        help="Model ID or substring (e.g. anthropic.claude-3-5-sonnet-v2, mistral-large)")
+                        help="Model ID or substring (e.g. anthropic.claude-sonnet-5-5, mistral-large)")
     parser.add_argument("--list-models", action="store_true", help="List known models and pricing")
     args = parser.parse_args()
 
