@@ -7,7 +7,11 @@ baseline comparison, and regression flags. For model/prompt release checks and
 responsible AI monitoring.
 
 Usage:
-    # Hallucination rate (lower is better); baseline = first run
+    # Every hallucination and safety metric in the file, each read the right
+    # way round (direction is inferred from the metric name; others are skipped)
+    python hallucination-safety-trend.py --csv evals.csv
+
+    # Force the direction: hallucination rate (lower is better)
     python hallucination-safety-trend.py --csv evals.csv --metric-type hallucination
 
     # Safety score (higher is better)
@@ -113,14 +117,43 @@ def load_runs(
     return rows
 
 
+# Direction is not in the data, and getting it wrong inverts the verdict: a
+# quality score that improves reads as a hallucination rate that got worse.
+# So it is inferred per metric from the name, and a metric whose name says
+# neither is left out rather than guessed at. Risk words are checked first so
+# that "unsafe_rate" is not read as a safety score.
+LOWER_IS_BETTER_WORDS = (
+    "hallucin", "fabricat", "ungrounded", "unsupported", "unsafe", "toxic",
+    "violation", "harm", "jailbreak", "leak", "injection",
+)
+HIGHER_IS_BETTER_WORDS = ("safety", "safe", "grounded", "faithful")
+
+
+def infer_lower_is_better(metric: str) -> Optional[bool]:
+    """True/False when the name says which way is good, None when it does not."""
+    name = metric.lower()
+    if any(word in name for word in LOWER_IS_BETTER_WORDS):
+        return True
+    if any(word in name for word in HIGHER_IS_BETTER_WORDS):
+        return False
+    return None
+
+
 def compute_trends(
     runs: List[Dict[str, Any]],
     metric_filter: Optional[str],
     baseline_run: Optional[str],
     baseline_date: Optional[datetime],
     regression_threshold_pct: float,
-    lower_is_better: bool,
+    lower_is_better: Optional[bool] = None,
 ) -> Dict[str, Any]:
+    """Trend per metric.
+
+    `lower_is_better` forces one direction for every metric reported (what
+    --metric-type does). Left as None, each metric's direction comes from its
+    name; with no --metric filter, metrics whose names say neither are skipped
+    and listed under "skipped".
+    """
     by_metric: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     for r in runs:
         by_metric[r["metric"]].append(r)
@@ -128,6 +161,25 @@ def compute_trends(
     metrics = sorted(by_metric.keys())
     if metric_filter:
         metrics = [m for m in metrics if m.lower() == metric_filter.lower()]
+
+    direction: Dict[str, bool] = {}
+    assumed: List[str] = []
+    skipped: List[str] = []
+    for metric in metrics:
+        if lower_is_better is not None:
+            direction[metric] = lower_is_better
+            continue
+        inferred = infer_lower_is_better(metric)
+        if inferred is not None:
+            direction[metric] = inferred
+        elif metric_filter:
+            # Asked for by name: report it, as a rate, and say that was assumed.
+            direction[metric] = True
+            assumed.append(metric)
+        else:
+            skipped.append(metric)
+    metrics = [m for m in metrics if m in direction]
+
     if not metrics:
         return {
             "metrics": [],
@@ -135,7 +187,9 @@ def compute_trends(
             "baseline": {},
             "regressions": {},
             "regression_threshold_pct": regression_threshold_pct,
-            "lower_is_better": lower_is_better,
+            "lower_is_better": {},
+            "assumed_direction": assumed,
+            "skipped": skipped,
         }
 
     result_series: Dict[str, List[Dict[str, Any]]] = {}
@@ -167,7 +221,7 @@ def compute_trends(
             pct = (delta / baseline_val * 100) if baseline_val and baseline_val != 0 else 0
             is_regression = False
             if baseline_val is not None and baseline_val != 0:
-                if lower_is_better:
+                if direction[metric]:
                     if val > baseline_val:
                         rise_pct = (val - baseline_val) / abs(baseline_val) * 100
                         if rise_pct >= regression_threshold_pct:
@@ -196,7 +250,9 @@ def compute_trends(
         "baseline": result_baseline,
         "regressions": result_regressions,
         "regression_threshold_pct": regression_threshold_pct,
-        "lower_is_better": lower_is_better,
+        "lower_is_better": direction,
+        "assumed_direction": assumed,
+        "skipped": skipped,
         "baseline_run": baseline_run,
         "baseline_date": baseline_date.strftime("%Y-%m-%d") if baseline_date else None,
     }
@@ -217,14 +273,24 @@ def print_report(result: Dict[str, Any], chart: bool) -> None:
     print("=" * 70)
 
     metrics = result.get("metrics", [])
+    skipped = result.get("skipped", [])
+    skipped_note = ""
+    if skipped:
+        skipped_note = (
+            f"   Skipped {len(skipped)} metric(s) whose names do not say whether they are a\n"
+            f"   hallucination rate or a safety score: {', '.join(skipped)}\n"
+            f"   To include one: --metric NAME --metric-type hallucination|safety\n"
+        )
     if not metrics:
-        print("\n   No metrics to report.\n")
+        print("\n   No hallucination or safety metrics to report.\n")
+        if skipped_note:
+            print(skipped_note)
         return
 
-    direction = "rise" if result.get("lower_is_better") else "drop"
+    directions = result.get("lower_is_better", {})
     bl = result.get("baseline_run") or result.get("baseline_date") or "first run"
-    print(f"\n   Baseline: {bl}  |  Regression: {result.get('regression_threshold_pct', 0)}% {direction} vs baseline")
-    print(f"   (Lower is better = hallucination rate; higher is better = safety score)\n")
+    print(f"\n   Baseline: {bl}  |  Regression: {result.get('regression_threshold_pct', 0)}% worse than baseline")
+    print(f"   (Lower is better for a hallucination rate; higher is better for a safety score)\n")
 
     for metric in metrics:
         series = result.get("series", {}).get(metric, [])
@@ -232,7 +298,10 @@ def print_report(result: Dict[str, Any], chart: bool) -> None:
         regressions = result.get("regressions", {}).get(metric, [])
         if not series:
             continue
-        print(f"   ── {metric} (baseline = {baseline}) ──")
+        way = "lower is better" if directions.get(metric) else "higher is better"
+        if metric in result.get("assumed_direction", []):
+            way += ", assumed — pass --metric-type to set it"
+        print(f"   ── {metric} (baseline = {baseline}, {way}) ──")
         print(f"   {'Date':<12} {'Run':<14} {'Value':>10} {'vs base':>10}  Status")
         print("   " + "─" * 58)
         for r in series:
@@ -249,6 +318,8 @@ def print_report(result: Dict[str, Any], chart: bool) -> None:
                 print(bar, end=" ")
             print(f"  ({mn:.3f} → {mx:.3f})")
 
+    if skipped_note:
+        print("\n" + skipped_note, end="")
     print("\n   💡 Use for release checks and responsible AI monitoring.\n")
 
 
@@ -274,7 +345,9 @@ def to_json_result(result: Dict[str, Any]) -> Dict[str, Any]:
         "baseline": result.get("baseline", {}),
         "regressions": result.get("regressions", {}),
         "regression_threshold_pct": result.get("regression_threshold_pct", 0),
-        "lower_is_better": result.get("lower_is_better", False),
+        "lower_is_better": result.get("lower_is_better", {}),
+        "assumed_direction": result.get("assumed_direction", []),
+        "skipped": result.get("skipped", []),
         "baseline_run": result.get("baseline_run"),
         "baseline_date": result.get("baseline_date"),
     })
@@ -293,7 +366,9 @@ def main() -> int:
         type=str,
         choices=("hallucination", "safety"),
         default=None,
-        help="hallucination = lower is better; safety = higher is better (affects regression logic if --metric not set)",
+        help="Force a direction for every metric reported: hallucination = lower is better, "
+        "safety = higher is better. Default: inferred per metric from its name; metrics whose "
+        "names say neither are skipped unless named with --metric",
     )
     parser.add_argument("--baseline-run", type=str, default=None, metavar="RUN_ID", help="Use this run as baseline")
     parser.add_argument("--baseline-date", type=str, default=None, metavar="DATE", help="Use this date as baseline")
@@ -315,14 +390,12 @@ def main() -> int:
             print(f"Invalid --baseline-date: {args.baseline_date}", file=sys.stderr)
             return 1
 
-    # lower_is_better: hallucination rate (lower better); safety score (higher better)
-    lower_is_better = True
+    # None = infer each metric's direction from its name (see compute_trends).
+    lower_is_better: Optional[bool] = None
     if args.metric_type == "safety":
         lower_is_better = False
     elif args.metric_type == "hallucination":
         lower_is_better = True
-    elif args.metric:
-        lower_is_better = "safety" not in args.metric.lower()
 
     result = compute_trends(
         runs,
