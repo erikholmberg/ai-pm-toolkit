@@ -46,14 +46,31 @@
      "customfield_10024": 13,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-23T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "39",
+         "toString": "Sprint 39"
+        }
+       ]
+      },
       {
        "created": "2026-01-25T09:30:00.000-0500",
        "items": [
@@ -120,9 +137,13 @@
      "customfield_10024": 3,
      "customfield_10020": [
       {
-       "id": 42,
-       "name": "Sprint 42",
-       "state": "active"
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
       }
      ]
     },
@@ -135,6 +156,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-30T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "40",
+         "toString": "Sprint 40"
         }
        ]
       },
@@ -194,9 +228,13 @@
      "customfield_10024": 13,
      "customfield_10020": [
       {
-       "id": 42,
-       "name": "Sprint 42",
-       "state": "active"
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
       }
      ]
     },
@@ -209,6 +247,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "41",
+         "toString": "Sprint 41"
         }
        ]
       },
@@ -268,14 +319,48 @@
      "customfield_10024": 3,
      "customfield_10020": [
       {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40",
+         "fromString": "Sprint 40",
+         "to": "40, 41",
+         "toString": "Sprint 40, Sprint 41"
+        }
+       ]
+      },
       {
        "created": "2026-02-07T09:30:00.000-0500",
        "items": [
@@ -283,6 +368,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40, 41",
+         "fromString": "Sprint 40, Sprint 41",
+         "to": "40, 41, 42",
+         "toString": "Sprint 40, Sprint 41, Sprint 42"
         }
        ]
       }
@@ -314,14 +412,61 @@
      "customfield_10024": 3,
      "customfield_10020": [
       {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-30T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "40",
+         "toString": "Sprint 40"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40",
+         "fromString": "Sprint 40",
+         "to": "40, 41",
+         "toString": "Sprint 40, Sprint 41"
+        }
+       ]
+      },
       {
        "created": "2026-02-07T09:30:00.000-0500",
        "items": [
@@ -329,6 +474,29 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40, 41",
+         "fromString": "Sprint 40, Sprint 41",
+         "to": "40, 41, 42",
+         "toString": "Sprint 40, Sprint 41, Sprint 42"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-18T13:15:00.000-0500",
+       "items": [
+        {
+         "field": "status",
+         "fromString": "In Progress",
+         "toString": "In Review"
         }
        ]
       }
@@ -377,11 +545,24 @@
      },
      "customfield_10024": 13,
      "customfield_10020": [
-      "com.atlassian.greenhopper.service.sprint.Sprint@1a2b[id=41,name=Sprint 41,state=CLOSED]"
+      "com.atlassian.greenhopper.service.sprint.Sprint@1a2b[id=41,rapidViewId=7,state=CLOSED,name=Sprint 41,startDate=2026-02-09T09:00:00.000-0500,endDate=2026-02-13T17:00:00.000-0500,completeDate=2026-02-13T17:30:00.000-0500,sequence=41]"
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-02-06T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "41",
+         "toString": "Sprint 41"
+        }
+       ]
+      },
       {
        "created": "2026-02-08T09:30:00.000-0500",
        "items": [
@@ -448,14 +629,49 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
+      },
+      {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-23T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38",
+         "fromString": "Sprint 38",
+         "to": "38, 39",
+         "toString": "Sprint 38, Sprint 39"
+        }
+       ]
+      },
       {
        "created": "2026-01-27T09:30:00.000-0500",
        "items": [
@@ -463,6 +679,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39",
+         "fromString": "Sprint 38, Sprint 39",
+         "to": "38, 39, 40",
+         "toString": "Sprint 38, Sprint 39, Sprint 40"
         }
        ]
       },
@@ -522,14 +751,31 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-23T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "39",
+         "toString": "Sprint 39"
+        }
+       ]
+      },
       {
        "created": "2026-01-26T09:30:00.000-0500",
        "items": [
@@ -596,9 +842,22 @@
      "customfield_10024": 3,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
+      },
+      {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
       }
      ]
     },
@@ -611,6 +870,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-23T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38",
+         "fromString": "Sprint 38",
+         "to": "38, 39",
+         "toString": "Sprint 38, Sprint 39"
         }
        ]
       },
@@ -670,14 +942,63 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
-       "id": 42,
-       "name": "Sprint 42",
-       "state": "active"
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
-     "histories": []
+     "histories": [
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "39",
+         "fromString": "Sprint 39",
+         "to": "39, 40",
+         "toString": "Sprint 39, Sprint 40"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "39, 40",
+         "fromString": "Sprint 39, Sprint 40",
+         "to": "39, 40, 41",
+         "toString": "Sprint 39, Sprint 40, Sprint 41"
+        }
+       ]
+      }
+     ]
     }
    },
    {
@@ -723,9 +1044,57 @@
      "customfield_10024": 3,
      "customfield_10020": [
       {
+       "id": 37,
+       "name": "Sprint 37",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-12T09:00:00.000-0500",
+       "endDate": "2026-01-16T17:00:00.000-0500",
+       "completeDate": "2026-01-16T17:30:00.000-0500"
+      },
+      {
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
+      },
+      {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
        "id": 41,
        "name": "Sprint 41",
-       "state": "closed"
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
+       "id": 42,
+       "name": "Sprint 42",
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
@@ -738,6 +1107,94 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-09T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "37",
+         "toString": "Sprint 37"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-16T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "37",
+         "fromString": "Sprint 37",
+         "to": "37, 38",
+         "toString": "Sprint 37, Sprint 38"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-23T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "37, 38",
+         "fromString": "Sprint 37, Sprint 38",
+         "to": "37, 38, 39",
+         "toString": "Sprint 37, Sprint 38, Sprint 39"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "37, 38, 39",
+         "fromString": "Sprint 37, Sprint 38, Sprint 39",
+         "to": "37, 38, 39, 40",
+         "toString": "Sprint 37, Sprint 38, Sprint 39, Sprint 40"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "37, 38, 39, 40",
+         "fromString": "Sprint 37, Sprint 38, Sprint 39, Sprint 40",
+         "to": "37, 38, 39, 40, 41",
+         "toString": "Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "37, 38, 39, 40, 41",
+         "fromString": "Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41",
+         "to": "37, 38, 39, 40, 41, 42",
+         "toString": "Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-18T13:15:00.000-0500",
+       "items": [
+        {
+         "field": "status",
+         "fromString": "In Progress",
+         "toString": "In Review"
         }
        ]
       }
@@ -787,14 +1244,31 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 37,
+       "name": "Sprint 37",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-12T09:00:00.000-0500",
+       "endDate": "2026-01-16T17:00:00.000-0500",
+       "completeDate": "2026-01-16T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-09T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "37",
+         "toString": "Sprint 37"
+        }
+       ]
+      },
       {
        "created": "2026-01-12T09:30:00.000-0500",
        "items": [
@@ -857,9 +1331,13 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
       }
      ]
     },
@@ -931,14 +1409,31 @@
      "customfield_10024": 13,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-23T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "39",
+         "toString": "Sprint 39"
+        }
+       ]
+      },
       {
        "created": "2026-01-24T09:30:00.000-0500",
        "items": [
@@ -1005,14 +1500,49 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
+      },
+      {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-23T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38",
+         "fromString": "Sprint 38",
+         "to": "38, 39",
+         "toString": "Sprint 38, Sprint 39"
+        }
+       ]
+      },
       {
        "created": "2026-01-25T09:30:00.000-0500",
        "items": [
@@ -1020,6 +1550,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39",
+         "fromString": "Sprint 38, Sprint 39",
+         "to": "38, 39, 40",
+         "toString": "Sprint 38, Sprint 39, Sprint 40"
         }
        ]
       },
@@ -1079,9 +1622,30 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
@@ -1094,6 +1658,32 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40",
+         "fromString": "Sprint 40",
+         "to": "40, 41",
+         "toString": "Sprint 40, Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40, 41",
+         "fromString": "Sprint 40, Sprint 41",
+         "to": "40, 41, 42",
+         "toString": "Sprint 40, Sprint 41, Sprint 42"
         }
        ]
       },
@@ -1153,9 +1743,30 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
@@ -1168,6 +1779,32 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40",
+         "fromString": "Sprint 40",
+         "to": "40, 41",
+         "toString": "Sprint 40, Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40, 41",
+         "fromString": "Sprint 40, Sprint 41",
+         "to": "40, 41, 42",
+         "toString": "Sprint 40, Sprint 41, Sprint 42"
         }
        ]
       }
@@ -1217,9 +1854,30 @@
      "customfield_10024": 3,
      "customfield_10020": [
       {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
@@ -1232,6 +1890,32 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40",
+         "fromString": "Sprint 40",
+         "to": "40, 41",
+         "toString": "Sprint 40, Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40, 41",
+         "fromString": "Sprint 40, Sprint 41",
+         "to": "40, 41, 42",
+         "toString": "Sprint 40, Sprint 41, Sprint 42"
         }
        ]
       }
@@ -1281,14 +1965,39 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-02-06T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "41",
+         "toString": "Sprint 41"
+        }
+       ]
+      },
       {
        "created": "2026-02-12T09:30:00.000-0500",
        "items": [
@@ -1296,6 +2005,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "41",
+         "fromString": "Sprint 41",
+         "to": "41, 42",
+         "toString": "Sprint 41, Sprint 42"
         }
        ]
       }
@@ -1345,9 +2067,13 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
       }
      ]
     },
@@ -1419,14 +2145,52 @@
      "customfield_10024": 2,
      "customfield_10020": [
       {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-02-06T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "41",
+         "toString": "Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "41",
+         "fromString": "Sprint 41",
+         "to": "41, 42",
+         "toString": "Sprint 41, Sprint 42"
+        }
+       ]
+      },
       {
        "created": "2026-02-14T09:30:00.000-0500",
        "items": [
@@ -1483,9 +2247,40 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
+      },
+      {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
        "id": 41,
        "name": "Sprint 41",
-       "state": "closed"
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
       }
      ]
     },
@@ -1498,6 +2293,45 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-23T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38",
+         "fromString": "Sprint 38",
+         "to": "38, 39",
+         "toString": "Sprint 38, Sprint 39"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39",
+         "fromString": "Sprint 38, Sprint 39",
+         "to": "38, 39, 40",
+         "toString": "Sprint 38, Sprint 39, Sprint 40"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39, 40",
+         "fromString": "Sprint 38, Sprint 39, Sprint 40",
+         "to": "38, 39, 40, 41",
+         "toString": "Sprint 38, Sprint 39, Sprint 40, Sprint 41"
         }
        ]
       },
@@ -1557,14 +2391,57 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
        "id": 41,
        "name": "Sprint 41",
-       "state": "closed"
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
+       "id": 42,
+       "name": "Sprint 42",
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "39",
+         "fromString": "Sprint 39",
+         "to": "39, 40",
+         "toString": "Sprint 39, Sprint 40"
+        }
+       ]
+      },
       {
        "created": "2026-02-01T09:30:00.000-0500",
        "items": [
@@ -1572,6 +2449,32 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "39, 40",
+         "fromString": "Sprint 39, Sprint 40",
+         "to": "39, 40, 41",
+         "toString": "Sprint 39, Sprint 40, Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "39, 40, 41",
+         "fromString": "Sprint 39, Sprint 40, Sprint 41",
+         "to": "39, 40, 41, 42",
+         "toString": "Sprint 39, Sprint 40, Sprint 41, Sprint 42"
         }
        ]
       },
@@ -1631,14 +2534,31 @@
      "customfield_10024": 2,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 37,
+       "name": "Sprint 37",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-12T09:00:00.000-0500",
+       "endDate": "2026-01-16T17:00:00.000-0500",
+       "completeDate": "2026-01-16T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-09T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "37",
+         "toString": "Sprint 37"
+        }
+       ]
+      },
       {
        "created": "2026-01-10T09:30:00.000-0500",
        "items": [
@@ -1705,14 +2625,48 @@
      "customfield_10024": 2,
      "customfield_10020": [
       {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-30T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "40",
+         "toString": "Sprint 40"
+        }
+       ]
+      },
       {
        "created": "2026-02-02T09:30:00.000-0500",
        "items": [
@@ -1720,6 +2674,32 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40",
+         "fromString": "Sprint 40",
+         "to": "40, 41",
+         "toString": "Sprint 40, Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40, 41",
+         "fromString": "Sprint 40, Sprint 41",
+         "to": "40, 41, 42",
+         "toString": "Sprint 40, Sprint 41, Sprint 42"
         }
        ]
       }
@@ -1774,14 +2754,31 @@
      "customfield_10024": 3,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-23T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "39",
+         "toString": "Sprint 39"
+        }
+       ]
+      },
       {
        "created": "2026-01-26T09:30:00.000-0500",
        "items": [
@@ -1848,9 +2845,21 @@
      "customfield_10024": 2,
      "customfield_10020": [
       {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
@@ -1863,6 +2872,32 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "41",
+         "toString": "Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "41",
+         "fromString": "Sprint 41",
+         "to": "41, 42",
+         "toString": "Sprint 41, Sprint 42"
         }
        ]
       }
@@ -1912,14 +2947,79 @@
      "customfield_10024": 2,
      "customfield_10020": [
       {
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
+      },
+      {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
        "id": 41,
        "name": "Sprint 41",
-       "state": "closed"
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
+       "id": 42,
+       "name": "Sprint 42",
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-16T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "38",
+         "toString": "Sprint 38"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-23T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38",
+         "fromString": "Sprint 38",
+         "to": "38, 39",
+         "toString": "Sprint 38, Sprint 39"
+        }
+       ]
+      },
       {
        "created": "2026-01-28T09:30:00.000-0500",
        "items": [
@@ -1927,6 +3027,45 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39",
+         "fromString": "Sprint 38, Sprint 39",
+         "to": "38, 39, 40",
+         "toString": "Sprint 38, Sprint 39, Sprint 40"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39, 40",
+         "fromString": "Sprint 38, Sprint 39, Sprint 40",
+         "to": "38, 39, 40, 41",
+         "toString": "Sprint 38, Sprint 39, Sprint 40, Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39, 40, 41",
+         "fromString": "Sprint 38, Sprint 39, Sprint 40, Sprint 41",
+         "to": "38, 39, 40, 41, 42",
+         "toString": "Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42"
         }
        ]
       },
@@ -1986,14 +3125,31 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-16T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "38",
+         "toString": "Sprint 38"
+        }
+       ]
+      },
       {
        "created": "2026-01-16T09:30:00.000-0500",
        "items": [
@@ -2060,14 +3216,31 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
-       "id": 42,
-       "name": "Sprint 42",
-       "state": "active"
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-02-06T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "41",
+         "toString": "Sprint 41"
+        }
+       ]
+      },
       {
        "created": "2026-02-06T09:30:00.000-0500",
        "items": [
@@ -2134,14 +3307,40 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 37,
+       "name": "Sprint 37",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-12T09:00:00.000-0500",
+       "endDate": "2026-01-16T17:00:00.000-0500",
+       "completeDate": "2026-01-16T17:30:00.000-0500"
+      },
+      {
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-09T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "37",
+         "toString": "Sprint 37"
+        }
+       ]
+      },
       {
        "created": "2026-01-09T09:30:00.000-0500",
        "items": [
@@ -2149,6 +3348,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-16T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "37",
+         "fromString": "Sprint 37",
+         "to": "37, 38",
+         "toString": "Sprint 37, Sprint 38"
         }
        ]
       },
@@ -2208,9 +3420,39 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
        "id": 41,
        "name": "Sprint 41",
-       "state": "closed"
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
+       "id": 42,
+       "name": "Sprint 42",
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
@@ -2223,6 +3465,55 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "39",
+         "fromString": "Sprint 39",
+         "to": "39, 40",
+         "toString": "Sprint 39, Sprint 40"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "39, 40",
+         "fromString": "Sprint 39, Sprint 40",
+         "to": "39, 40, 41",
+         "toString": "Sprint 39, Sprint 40, Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "39, 40, 41",
+         "fromString": "Sprint 39, Sprint 40, Sprint 41",
+         "to": "39, 40, 41, 42",
+         "toString": "Sprint 39, Sprint 40, Sprint 41, Sprint 42"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-18T13:15:00.000-0500",
+       "items": [
+        {
+         "field": "status",
+         "fromString": "In Progress",
+         "toString": "In Review"
         }
        ]
       }
@@ -2272,14 +3563,49 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
+      },
+      {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-16T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "38",
+         "toString": "Sprint 38"
+        }
+       ]
+      },
       {
        "created": "2026-01-19T09:30:00.000-0500",
        "items": [
@@ -2287,6 +3613,32 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-23T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38",
+         "fromString": "Sprint 38",
+         "to": "38, 39",
+         "toString": "Sprint 38, Sprint 39"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39",
+         "fromString": "Sprint 38, Sprint 39",
+         "to": "38, 39, 40",
+         "toString": "Sprint 38, Sprint 39, Sprint 40"
         }
        ]
       },
@@ -2346,14 +3698,66 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
+      },
+      {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
        "id": 41,
        "name": "Sprint 41",
-       "state": "closed"
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
+       "id": 42,
+       "name": "Sprint 42",
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-23T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38",
+         "fromString": "Sprint 38",
+         "to": "38, 39",
+         "toString": "Sprint 38, Sprint 39"
+        }
+       ]
+      },
       {
        "created": "2026-01-29T09:30:00.000-0500",
        "items": [
@@ -2361,6 +3765,45 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39",
+         "fromString": "Sprint 38, Sprint 39",
+         "to": "38, 39, 40",
+         "toString": "Sprint 38, Sprint 39, Sprint 40"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39, 40",
+         "fromString": "Sprint 38, Sprint 39, Sprint 40",
+         "to": "38, 39, 40, 41",
+         "toString": "Sprint 38, Sprint 39, Sprint 40, Sprint 41"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "38, 39, 40, 41",
+         "fromString": "Sprint 38, Sprint 39, Sprint 40, Sprint 41",
+         "to": "38, 39, 40, 41, 42",
+         "toString": "Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42"
         }
        ]
       },
@@ -2420,14 +3863,40 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 37,
+       "name": "Sprint 37",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-12T09:00:00.000-0500",
+       "endDate": "2026-01-16T17:00:00.000-0500",
+       "completeDate": "2026-01-16T17:30:00.000-0500"
+      },
+      {
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-09T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "37",
+         "toString": "Sprint 37"
+        }
+       ]
+      },
       {
        "created": "2026-01-09T09:30:00.000-0500",
        "items": [
@@ -2435,6 +3904,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-16T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "37",
+         "fromString": "Sprint 37",
+         "to": "37, 38",
+         "toString": "Sprint 37, Sprint 38"
         }
        ]
       },
@@ -2494,14 +3976,31 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-20T11:45:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "38",
+         "toString": "Sprint 38"
+        }
+       ]
+      },
       {
        "created": "2026-01-22T09:30:00.000-0500",
        "items": [
@@ -2568,14 +4067,39 @@
      "customfield_10024": 8,
      "customfield_10020": [
       {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-02-06T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "41",
+         "toString": "Sprint 41"
+        }
+       ]
+      },
       {
        "created": "2026-02-06T09:30:00.000-0500",
        "items": [
@@ -2583,6 +4107,29 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "41",
+         "fromString": "Sprint 41",
+         "to": "41, 42",
+         "toString": "Sprint 41, Sprint 42"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-18T13:15:00.000-0500",
+       "items": [
+        {
+         "field": "status",
+         "fromString": "In Progress",
+         "toString": "In Review"
         }
        ]
       }
@@ -2632,14 +4179,31 @@
      "customfield_10024": 1,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 37,
+       "name": "Sprint 37",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-12T09:00:00.000-0500",
+       "endDate": "2026-01-16T17:00:00.000-0500",
+       "completeDate": "2026-01-16T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-09T09:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "37",
+         "toString": "Sprint 37"
+        }
+       ]
+      },
       {
        "created": "2026-01-12T09:30:00.000-0500",
        "items": [
@@ -2706,14 +4270,48 @@
      "customfield_10024": 13,
      "customfield_10020": [
       {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
+      },
+      {
+       "id": 41,
+       "name": "Sprint 41",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-09T09:00:00.000-0500",
+       "endDate": "2026-02-13T17:00:00.000-0500",
+       "completeDate": "2026-02-13T17:30:00.000-0500"
+      },
+      {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-02-06T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40",
+         "fromString": "Sprint 40",
+         "to": "40, 41",
+         "toString": "Sprint 40, Sprint 41"
+        }
+       ]
+      },
       {
        "created": "2026-02-07T09:30:00.000-0500",
        "items": [
@@ -2721,6 +4319,29 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "40, 41",
+         "fromString": "Sprint 40, Sprint 41",
+         "to": "40, 41, 42",
+         "toString": "Sprint 40, Sprint 41, Sprint 42"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-18T13:15:00.000-0500",
+       "items": [
+        {
+         "field": "status",
+         "fromString": "In Progress",
+         "toString": "In Review"
         }
        ]
       }
@@ -2772,12 +4393,28 @@
       {
        "id": 42,
        "name": "Sprint 42",
-       "state": "active"
+       "state": "active",
+       "boardId": 7,
+       "startDate": "2026-02-16T09:00:00.000-0500",
+       "endDate": "2026-02-20T17:00:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-02-10T11:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "41",
+         "fromString": "Sprint 41",
+         "to": "",
+         "toString": ""
+        }
+       ]
+      },
       {
        "created": "2026-02-12T09:30:00.000-0500",
        "items": [
@@ -2785,6 +4422,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-02-13T10:00:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "",
+         "fromString": "",
+         "to": "42",
+         "toString": "Sprint 42"
         }
        ]
       },
@@ -2844,14 +4494,49 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 37,
+       "name": "Sprint 37",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-12T09:00:00.000-0500",
+       "endDate": "2026-01-16T17:00:00.000-0500",
+       "completeDate": "2026-01-16T17:30:00.000-0500"
+      },
+      {
+       "id": 38,
+       "name": "Sprint 38",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-19T09:00:00.000-0500",
+       "endDate": "2026-01-23T17:00:00.000-0500",
+       "completeDate": "2026-01-23T17:30:00.000-0500"
+      },
+      {
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
       }
      ]
     },
     "changelog": {
      "histories": [
+      {
+       "created": "2026-01-16T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "37",
+         "fromString": "Sprint 37",
+         "to": "37, 38",
+         "toString": "Sprint 37, Sprint 38"
+        }
+       ]
+      },
       {
        "created": "2026-01-22T09:30:00.000-0500",
        "items": [
@@ -2859,6 +4544,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-23T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "37, 38",
+         "fromString": "Sprint 37, Sprint 38",
+         "to": "37, 38, 39",
+         "toString": "Sprint 37, Sprint 38, Sprint 39"
         }
        ]
       },
@@ -2918,9 +4616,22 @@
      "customfield_10024": 5,
      "customfield_10020": [
       {
-       "id": 41,
-       "name": "Sprint 41",
-       "state": "closed"
+       "id": 39,
+       "name": "Sprint 39",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-01-26T09:00:00.000-0500",
+       "endDate": "2026-01-30T17:00:00.000-0500",
+       "completeDate": "2026-01-30T17:30:00.000-0500"
+      },
+      {
+       "id": 40,
+       "name": "Sprint 40",
+       "state": "closed",
+       "boardId": 7,
+       "startDate": "2026-02-02T09:00:00.000-0500",
+       "endDate": "2026-02-06T17:00:00.000-0500",
+       "completeDate": "2026-02-06T17:30:00.000-0500"
       }
      ]
     },
@@ -2933,6 +4644,19 @@
          "field": "status",
          "fromString": "To Do",
          "toString": "In Progress"
+        }
+       ]
+      },
+      {
+       "created": "2026-01-30T17:30:00.000-0500",
+       "items": [
+        {
+         "field": "Sprint",
+         "fieldtype": "custom",
+         "from": "39",
+         "fromString": "Sprint 39",
+         "to": "39, 40",
+         "toString": "Sprint 39, Sprint 40"
         }
        ]
       },

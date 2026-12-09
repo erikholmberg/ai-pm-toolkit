@@ -38,6 +38,9 @@ import toolkit_io
 
 TOOL = "velocity-trend-analyzer"
 
+# Same list, same order, as the `completed` aliases in sprint-velocity-tracker.
+POINTS_ALIASES = ("completed", "done", "velocity", "points_done", "actual")
+
 
 def load_from_csv(
     path: str,
@@ -48,9 +51,13 @@ def load_from_csv(
     rows: List[Tuple[Optional[str], float]] = []
     with open(path, newline="") as f:
         reader = csv_columns.DictReader(f)
+        # The named column first, then the spellings sprint-velocity-tracker and
+        # commitment-predictability-index already accept — so one sprint CSV
+        # (including connectors' `sprints` dataset) feeds all three unflagged.
+        column = reader.resolve(points_column, *POINTS_ALIASES) or points_column
         for row in reader:
             try:
-                pts = float(row[points_column])
+                pts = float(row[column])
             except (KeyError, ValueError):
                 continue
             sid = row.get("sprint") or row.get("sprint_id") or row.get("date") or row.get(date_column or "date")

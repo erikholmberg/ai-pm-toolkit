@@ -98,14 +98,60 @@ needed no changes to accept it. That is the same check Linear will apply to `iss
 contract with one consumer and one producer is unfalsified, because nothing has yet tried
 to disagree with it.
 
-> Not this contract: `sprint-velocity-tracker`, `commitment-predictability-index`, and `sprint-burndown-checker` read *sprint-level aggregates*, and `status-duration-analyzer` reads a *transition log*. Those are separate shapes and get their own contracts when a connector needs them.
+### `sprints`
+
+One row per sprint, oldest first. Feeds 3 scripts: `sprint-velocity-tracker`, `commitment-predictability-index`, `velocity-trend-analyzer`.
+
+| column | kind | required | notes |
+|---|---|---|---|
+| `sprint` | text | yes | sprint name |
+| `completed` | number | yes | not done at start, done at close |
+| `committed` | number | | in the sprint the moment it started |
+| `carry_over` | number | | still in the sprint and not done at close |
+| `added` | number | | joined after the start |
+| `removed` | number | | committed, then pulled out |
+| `issues` | number | | in the sprint at its start or its close |
+| `state` | text | | closed, active, future |
+| `start_date` | date | | |
+| `end_date` | date | | when it was completed, else its planned end |
+
+Every row balances: `committed + added - removed = completed + carry_over`. The self-test asserts it, because a replay bug breaks that equality long before it produces a number anyone would question by eye.
+
+**The derivation rule cost one script edit here, and it is worth saying which.** The first two consumers share an alias list, so `sprint` / `completed` / `committed` / `carry_over` are the intersection outright. `velocity-trend-analyzer` read a single hardcoded `points` column that neither sibling accepts, so no name satisfied all three. Its lookup was widened to the alias list the other two already use — `points` still wins when present, so existing files behave as before.
+
+### `burndown`
+
+One row per day of one sprint. Feeds `sprint-burndown-checker`.
+
+| column | kind | required | notes |
+|---|---|---|---|
+| `date` | date | yes | calendar day |
+| `remaining_points` | number | yes | in the sprint and not done at end of day |
+| `total` | number | | committed at sprint start; same on every row |
+| `sprint` | text | | which sprint the file holds |
+
+`total` is deliberately the day-one commitment, not the moving scope: the ideal line the checker draws is then the plan, and scope added mid-sprint shows up as `remaining_points` rising above it.
+
+### `transitions`
+
+One row per status an issue entered. Feeds `status-duration-analyzer` (transition-log mode).
+
+| column | kind | required | notes |
+|---|---|---|---|
+| `id` | text | yes | ticket key — joins to `issues.id` |
+| `status` | text | yes | status entered |
+| `changed_at` | date | yes | when |
+| `from_status` | text | | blank on the creation row |
+| `type` | text | | for `--group-by type` |
+
+`id` rather than the script's first-choice `issue_id`: both are in its alias list, and `id` is what `issues` calls the same key.
 
 ## Sources
 
 | source | provides | config |
 |---|---|---|
 | `csvfile` | `issues` | none |
-| `jira` | `issues` | `JIRA_HOST`, `JIRA_EMAIL`, `JIRA_API_TOKEN` |
+| `jira` | `issues`, `sprints`, `burndown`, `transitions` | `JIRA_HOST`, `JIRA_EMAIL`, `JIRA_API_TOKEN` |
 | `gateway` | `llm_usage` | per provider — see below |
 
 ### `csvfile`
@@ -166,6 +212,62 @@ saying how many.
 Endpoint note: Jira Cloud retired `/rest/api/3/search` for `/rest/api/3/search/jql` with
 token pagination; Data Center still serves the old one with `startAt`. The connector
 tries the new endpoint and falls back on 404/410, so both deployments work.
+
+#### History: `sprints`, `burndown`, `transitions`
+
+`issues` is a snapshot. These three answer what the board looked like *then*, and Jira
+answers none of them from current field values — the answers are in each issue's
+changelog, which is replayed by [`sources/jira_history.py`](sources/jira_history.py).
+
+```bash
+python fetch.py jira sprints --project PLAT --out sprints.csv
+python ../scripts/sprint-velocity-tracker.py --csv sprints.csv --forecast 3
+python ../scripts/commitment-predictability-index.py --csv sprints.csv
+python ../scripts/velocity-trend-analyzer.py --csv sprints.csv
+
+python fetch.py jira burndown --project PLAT --sprint "Sprint 42" --out burndown.csv
+python ../scripts/sprint-burndown-checker.py --csv burndown.csv --chart
+
+python fetch.py jira transitions --project PLAT --updated-since 2026-01-01 --out transitions.csv
+python ../scripts/status-duration-analyzer.py --csv transitions.csv --group-by type
+```
+
+Same JQL flags as `issues`, and the same single search with the changelog expanded —
+no board id, no Agile API permission, no request per sprint. Sprint names and dates
+are read off the sprint field of the issues themselves.
+
+Three replay rules do the work, each replacing a shortcut that returns a plausible
+wrong number:
+
+**Sprint membership is a timeline, not a field.** An issue's sprint field lists every
+sprint it is associated with today. *Committed* means it was there when the sprint
+started, so an issue added on day four is scope added, not commitment. Membership at
+any instant is rebuilt from the `Sprint` changelog entries.
+
+**"Done in the sprint" is status at the close, not a resolution date.** An issue
+reopened later has no resolution date any more; one closed before the sprint began was
+never the sprint's work (it is left out of that sprint entirely, and counted in a
+warning). Done-ness uses Jira's status *categories*, since teams rename statuses.
+
+**Points are today's estimate.** Replaying estimate changes per day is a different
+order of cost. A re-estimated issue is counted at its current value throughout, and
+the sidecar says how many issues that affects.
+
+Limits worth knowing before quoting a number:
+
+- `sprints` omits sprints that are not closed unless you pass `--include-active` — a
+  half-finished sprint reads as a velocity collapse.
+- A sprint appears only if the JQL reaches an issue still associated with it. Filter
+  by project, not by a recent `updated` window, when you want sprint history.
+- Hitting `--max` truncates silently everywhere downstream (totals are just lower), so
+  the fetch warns when it happens.
+- Jira returns at most 100 changelog entries per issue through search. Issues past
+  that are named in a warning; their earliest history is missing.
+- `burndown --sprint` defaults to the active sprint, else the most recently closed.
+
+None of this has been run against a live Jira instance — only the fixture, which
+includes carry-overs, mid-sprint additions, one mid-sprint removal, a legacy
+Greenhopper sprint blob, and an issue with no changelog at all.
 
 ### `gateway`
 
@@ -234,7 +336,7 @@ You write the API call and the field mapping. `base.py` handles config, retries,
 
 **2. Register it** — one line in `registry.py`.
 
-**3. Add a test case** — one entry in `self-test.py`'s `CONNECTOR_CASES`, plus a fixture in `fixtures/`. A registered connector with no case is reported as untested rather than silently passing.
+**3. Add a test case** — one entry in `self-test.py`'s `CONNECTOR_CASES` per dataset it provides, plus a fixture in `fixtures/`. A (source, dataset) pair with no case is reported as untested rather than silently passing.
 
 ### Two rules worth following
 
@@ -244,7 +346,7 @@ You write the API call and the field mapping. `base.py` handles config, retries,
 
 ## Testing
 
-`self-test.py` fetches from each connector's fixture and then runs **every script the contract claims to feed**, asserting each one actually finds rows. Exit 0 with an empty table is the failure mode this catches — a mis-mapped column doesn't look wrong in the CSV, it just makes every downstream number quietly zero.
+`self-test.py` fetches each (source, dataset) pair from its fixture and then runs **every script the contract claims to feed**, asserting each one actually finds rows. Exit 0 with an empty table is the failure mode this catches — a mis-mapped column doesn't look wrong in the CSV, it just makes every downstream number quietly zero.
 
 This is what pins the contract. Renaming `done` to `resolved` in `datasets.py` turns it red immediately:
 
@@ -257,4 +359,4 @@ No network and no credentials needed — fixtures only.
 
 ## Status
 
-Step 1 of the plan in [`docs/suggested-tools.md`](../docs/suggested-tools.md): contract + base + CLI + the no-auth connector. Next: **Jira → `issues`** (highest fan-out), then **gateway → `llm_usage`** (turns ~8 cost scripts from estimators into actuals), then **Linear → `issues`** — which is the real test of the contract. If adding Linear forces a change to `issues`, the contract was wrong, and better to learn that at connector 3 than connector 9.
+Five contracts, three sources, 14 of 114 scripts fed (`issues` 7, `sprints` 3, `llm_usage` 2, `burndown` 1, `transitions` 1). See [`docs/suggested-tools.md`](../docs/suggested-tools.md) for what is next. **Linear → `issues`** remains the real test of that contract: if adding it forces a change to `issues`, the contract was wrong, and better to learn that at connector 4 than connector 9.
