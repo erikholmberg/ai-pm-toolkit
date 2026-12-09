@@ -25,6 +25,7 @@ A comprehensive collection of prompts, templates, tools, and frameworks for Prod
 | [**templates/**](./templates/) | PRD, postmortem, OKRs, RICE, technical specs, prioritization, prompt library management |
 | [**scripts/**](./scripts/) | 118 Python utilities by category: experiments, cost/ROI, delivery & velocity, adoption & health, incidents/SLO, feedback & support, risk & governance, launch, evals, strategy, agentic AI & orchestration, AI safety & red-teaming — plus shared modules for [pricing](./scripts/model_pricing.py), [CSV headers](./scripts/csv_columns.py), [result envelope](./scripts/toolkit_io.py), and a [smoke test](./scripts/smoke-test.py) that runs all 114 scripts against real sample data. See [scripts/README.md](./scripts/README.md) for the full index and sample CSVs. |
 | [**connectors/**](./connectors/) | Pull data from Jira (API or CSV export — issues, sprint aggregates, burndown, status history), AI gateways (LiteLLM, OpenRouter), and eval platforms (Braintrust, or any export) into the CSV shapes `scripts/` already reads — canonical [dataset contracts](./connectors/datasets.py), a [one-command CLI](./connectors/fetch.py), and a [self-test](./connectors/self-test.py) that verifies each connector's output actually feeds its consuming scripts. See [connectors/README.md](./connectors/README.md). |
+| [**plugin/**](./plugin/) | Claude Code plugin: `sprint-review`, `llm-cost-review` and `eval-gate` skills that fetch, analyze and interpret in one request |
 | [**frameworks/**](./frameworks/) | Prioritization, ML product lifecycle, build vs. buy, AI feature deprecation, SPACE (team health) |
 | [**mcps/**](./mcps/) | MCP servers for Jira, Confluence, GitHub, Slack, Notion, Braintrust, LangSmith, product analytics, and Calendar/meetings ([mcps/README.md](./mcps/README.md)) |
 | [**agents/**](./agents/) | System prompts, rules, and patterns for AI agents |
@@ -132,6 +133,16 @@ python scripts/model_pricing.py --check
 python scripts/launch-checklist.py --name "Agent Copilot" --type backend --csv gate.csv
 ```
 
+### Using the Claude Code plugin
+
+Three skills chain the connectors and scripts into one request: `/pm-toolkit:sprint-review`, `/pm-toolkit:llm-cost-review`, and `/pm-toolkit:eval-gate`. Each fetches the data, runs the relevant scripts, and reports the decision with its caveats.
+
+```bash
+claude --plugin-dir ./plugin          # from a clone of this repo
+```
+
+Or install it: `claude plugin marketplace add erikholmberg/ai-pm-toolkit`, then `claude plugin install pm-toolkit@ai-pm-toolkit`. See [plugin/README.md](./plugin/README.md).
+
 ### Trusting the numbers
 
 - **Pricing** comes from one table ([scripts/model_pricing.py](./scripts/model_pricing.py)),
@@ -167,6 +178,7 @@ python scripts/launch-checklist.py --name "Agent Copilot" --type backend --csv g
 pm-toolkit/
 ├── README.md
 ├── .gitignore
+├── plugin/                   # Claude Code plugin: sprint-review, llm-cost-review, eval-gate skills
 ├── prompts/
 │   ├── core-pm/              # PRDs, user stories, stakeholder updates, pricing page, API changelog
 │   ├── ai-ml/                # ML system design, model cards, MLOps, migration playbooks
