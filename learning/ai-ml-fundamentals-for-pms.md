@@ -75,7 +75,7 @@ A **Large Language Model** is an AI trained on vast amounts of text that can:
 
 **Tokens:** The units LLMs process. "Hello world" = ~2 tokens. Pricing and limits are in tokens.
 
-**Context Window:** How much text the model can "see" at once. GPT-4 Turbo: 128K tokens. Claude: 200K tokens.
+**Context Window:** How much text the model can "see" at once. It varies by model, from roughly 100K tokens to 1M or more; check the provider's model page, because the number changes with each release.
 
 **Temperature:** Controls randomness. 0 = deterministic, 1 = creative.
 

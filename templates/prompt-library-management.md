@@ -83,7 +83,7 @@ Include:
 
 | Parameter | Value | Notes |
 |-----------|-------|-------|
-| Model | [e.g., claude-3-5-sonnet] | |
+| Model | [e.g., claude-sonnet-5-5] | |
 | Temperature | [e.g., 0.3] | |
 | Max tokens | [e.g., 1024] | |
 | Top-p | [e.g., 1.0] | |
@@ -124,7 +124,7 @@ Track every change to each prompt. One table per prompt.
 | v2.3 | [DATE] | [Name] | [e.g., Added edge case handling for empty input] | [e.g., +2% accuracy] | Production | Current |
 | v2.2 | [DATE] | [Name] | [e.g., Reduced token count by 15%] | [e.g., No quality change, -15% cost] | Archived | Cost optimization |
 | v2.1 | [DATE] | [Name] | [e.g., Added few-shot examples for category X] | [e.g., +5% on category X] | Archived | |
-| v2.0 | [DATE] | [Name] | [e.g., Major rewrite for new model (GPT-4o)] | [e.g., +8% overall] | Archived | Model migration |
+| v2.0 | [DATE] | [Name] | [e.g., Major rewrite for new model] | [e.g., +8% overall] | Archived | Model migration |
 | v1.0 | [DATE] | [Name] | [Initial version] | [Baseline] | Archived | |
 
 ### Version Naming Convention
@@ -133,7 +133,7 @@ Use semantic versioning adapted for prompts:
 
 | Change Type | Version Bump | Examples |
 |-------------|-------------|---------|
-| **Major** (v1→v2) | New model, complete rewrite, breaking output format change | Migrated from GPT-3.5 to GPT-4o; restructured output JSON |
+| **Major** (v1→v2) | New model, complete rewrite, breaking output format change | Migrated to a new model generation; restructured output JSON |
 | **Minor** (v2.1→v2.2) | New capability, additional examples, significant quality improvement | Added few-shot examples; new output field |
 | **Patch** (v2.2.0→v2.2.1) | Typo fix, minor wording adjustment, no measurable quality change | Fixed grammar in instruction; clarified ambiguous wording |
 

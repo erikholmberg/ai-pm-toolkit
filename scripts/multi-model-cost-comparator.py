@@ -9,7 +9,7 @@ rates at each provider's pricing page.
 Usage:
     python multi-model-cost-comparator.py --input-tokens 1000 --output-tokens 500
     python multi-model-cost-comparator.py -i 50000 -o 2000 --list-models
-    python multi-model-cost-comparator.py -i 1000 -o 500 --models gpt-4o claude-3-5-sonnet
+    python multi-model-cost-comparator.py -i 1000 -o 500 --models gpt-4o claude-sonnet-5-5
 
 Requirements:
     None (stdlib only).
