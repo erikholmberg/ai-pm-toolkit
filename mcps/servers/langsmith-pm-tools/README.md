@@ -27,6 +27,7 @@ Get your API key from LangSmith: **Settings** > **API Keys**
 ```bash
 export LANGSMITH_API_KEY=your-api-key
 export LANGSMITH_ENDPOINT=https://api.smith.langchain.com  # Optional, for self-hosted
+export LANGSMITH_WORKSPACE_ID=your-workspace-id               # Optional, for keys spanning several workspaces
 ```
 
 ### 3. Add to MCP Config
@@ -49,34 +50,34 @@ export LANGSMITH_ENDPOINT=https://api.smith.langchain.com  # Optional, for self-
 ## Available Tools
 
 ### list_projects
-List all LangSmith projects.
+List tracing projects and experiments, with run count, error rate and latency.
 
 ### get_project
 Get detailed information about a specific project.
 
 ### list_runs
-List runs/traces in a project with filtering options.
+List runs in a project, newest first, filtered by type, time window or error status. Without a start time LangSmith searches the last 24 hours only.
 
 ### get_run
-Get detailed information about a specific run.
+Get one run with inputs, outputs, tokens, cost and feedback. Pass `projectId` as well; without it the deprecated v1 endpoint is used.
 
 ### get_trace
-Get a trace with all child runs.
+Get a trace with all child runs. Needs `traceId` and the owning `projectId`.
 
 ### get_project_stats
-Get statistics for a project (run counts, error rates, average latency).
+Get LangSmith's own statistics for a project: run count, error rate, latency p50/p99, tokens, cost. Computed server-side over the whole window, not from a sample of runs.
 
 ### list_datasets
-List datasets in a project or all datasets.
+List datasets, optionally filtered by name.
 
 ### get_dataset
-Get details of a specific dataset.
+Get one dataset by ID or exact name.
 
 ### query_traces
-Query traces with advanced filtering.
+Query traces (root runs) with a LangSmith filter expression.
 
 ### get_eval_results
-Get evaluation results for a project or dataset.
+With `projectId` (an experiment): its aggregate feedback scores and per-example runs. With only `datasetId`: the experiments run on that dataset.
 
 ## Example Usage
 
@@ -120,6 +121,6 @@ accuracy and what are the failure cases?"
 
 ## API Reference
 
-The server uses the LangSmith REST API. See [LangSmith Documentation](https://docs.smith.langchain.com/) for details.
+The server uses the LangSmith v2 REST API (`/api/v2/sessions`, `/api/v2/runs/query`, `/api/v2/traces/{id}/runs`, `/api/v2/datasets`), following the [published reference](https://docs.langchain.com/langsmith). Projects can be given by ID or exact name; names are resolved to IDs first. It has been exercised against a mock of the documented responses, not a live workspace.
 
 For self-hosted LangSmith deployments, set `LANGSMITH_ENDPOINT` to your deployment URL.

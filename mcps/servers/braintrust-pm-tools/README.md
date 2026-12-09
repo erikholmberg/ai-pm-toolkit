@@ -26,7 +26,7 @@ Get your API key from Braintrust: **Settings** > **Organization** > **API keys**
 
 ```bash
 export BRAINTRUST_API_KEY=your-api-key
-export BRAINTRUST_ORG_ID=your-org-id  # Optional
+export BRAINTRUST_ORG_NAME=your-org-name  # Optional: only for keys spanning several orgs
 ```
 
 ### 3. Add to MCP Config
@@ -39,7 +39,7 @@ export BRAINTRUST_ORG_ID=your-org-id  # Optional
       "args": ["/path/to/braintrust-pm-tools/dist/index.js"],
       "env": {
         "BRAINTRUST_API_KEY": "your-api-key",
-        "BRAINTRUST_ORG_ID": "your-org-id"
+        "BRAINTRUST_ORG_NAME": "your-org-name"
       }
     }
   }
@@ -58,7 +58,7 @@ Get detailed information about a specific project.
 List experiments in a project.
 
 ### get_experiment
-Get detailed experiment information including results.
+Get experiment details with its aggregate scores and metrics.
 
 ### get_experiment_summary
 Get summary statistics for an experiment (run counts, average scores, etc.).
@@ -70,7 +70,7 @@ List datasets in a project or organization.
 Get details of a specific dataset.
 
 ### query_logs
-Query production logs and traces with time filters.
+Read the most recent production traces. The API takes no time range, so `startTime` / `endTime` narrow the page that was fetched; raise `limit` to reach further back.
 
 ### compare_experiments
 Compare metrics across multiple experiments.
