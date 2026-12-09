@@ -36,15 +36,15 @@ When cases carry more than one score, `eval_cases` stops and lists the score nam
 
 ```bash
 python3 TOOLKIT/scripts/eval-score-trend.py --csv WORK/runs.csv --regression-threshold 5
-python3 TOOLKIT/scripts/hallucination-safety-trend.py --csv WORK/runs.csv --metric NAME --metric-type hallucination|safety
+python3 TOOLKIT/scripts/hallucination-safety-trend.py --csv WORK/runs.csv
 python3 TOOLKIT/scripts/eval-run-diff.py --csv WORK/cases.csv \
     --baseline-run BASELINE --candidate-run CANDIDATE --by category
 ```
 
-Direction is not in the data, so both trend scripts must be told it:
+Direction is not in the data:
 
 - `eval-score-trend` treats higher as better. For a rate or a latency, run it again with `--metric NAME --lower-is-better`.
-- `hallucination-safety-trend` treats every metric as a hallucination rate (lower is better) unless told otherwise, and will flag an improving quality score as a regression. Run it once per metric that really is a hallucination rate (`--metric-type hallucination`) or a safety score (`--metric-type safety`), always with `--metric NAME`. If the runs carry no such metric, skip it and say hallucination and safety were not measured.
+- `hallucination-safety-trend` reads direction from each metric's name and skips metrics whose names say neither, listing them. If a skipped metric really is a hallucination rate or a safety score, run it again with `--metric NAME --metric-type hallucination|safety`. If it reports no metrics, say hallucination and safety were not measured.
 
 ## 4. Decide
 
