@@ -11,7 +11,7 @@ python connectors/fetch.py csvfile issues \
 python scripts/cycle-lead-time-analyzer.py --csv issues.csv
 ```
 
-Two steps, not one. The alternative — teaching all 115 scripts to speak HTTP — would put auth and network failures inside tools that are currently pure functions over a file, and would break the offline guarantee `smoke-test.py` relies on. It also leaves you a CSV on disk: inspectable, committable next to the deck that quotes it, re-runnable in six months.
+Two steps, not one. The alternative — teaching all 114 scripts to speak HTTP — would put auth and network failures inside tools that are currently pure functions over a file, and would break the offline guarantee `smoke-test.py` relies on. It also leaves you a CSV on disk: inspectable, committable next to the deck that quotes it, re-runnable in six months.
 
 ## Quick start
 

@@ -15,7 +15,7 @@ Usage:
     python exec-summary-generator.py --json metrics.json --output summary.md
 
     # LLM-powered narrative (requires API key)
-    python exec-summary-generator.py --csv metrics.csv --llm --model claude-3-5-sonnet-20241022
+    python exec-summary-generator.py --csv metrics.csv --llm --model claude-sonnet-5-5
 
     # With context for better narrative
     python exec-summary-generator.py --csv metrics.csv --llm --context "Q1 launch, 2 new features shipped"
@@ -69,6 +69,19 @@ try:
     OPENAI_AVAILABLE = True
 except ImportError:
     OPENAI_AVAILABLE = False
+
+
+def _anthropic_text(response) -> str:
+    """Visible text of an Anthropic response.
+
+    Current Claude models think by default, so content[0] is often a thinking
+    block rather than the answer — join the text blocks instead. A refusal
+    comes back as HTTP 200 with stop_reason "refusal" and no usable text, so
+    surface it as an error instead of scoring an empty string.
+    """
+    if getattr(response, "stop_reason", None) == "refusal":
+        raise RuntimeError("model declined the request (stop_reason: refusal)")
+    return "".join(b.text for b in response.content if getattr(b, "type", "") == "text")
 
 
 # ---------------------------------------------------------------------------
@@ -507,11 +520,10 @@ Write in plain prose (no bullet points, no headers). Target ~200 words."""
             client = anthropic.Anthropic()
             resp = client.messages.create(
                 model=model,
-                max_tokens=1024,
-                temperature=0.3,
+                max_tokens=16000,
                 messages=[{"role": "user", "content": prompt}],
             )
-            return resp.content[0].text
+            return _anthropic_text(resp)
         elif "gpt" in model.lower():
             if not OPENAI_AVAILABLE:
                 return "Error: openai package required. pip install openai"
@@ -541,7 +553,7 @@ def main():
 Examples:
   %(prog)s --csv metrics.csv
   %(prog)s --json metrics.json --output summary.md
-  %(prog)s --csv metrics.csv --llm --model claude-3-5-sonnet-20241022
+  %(prog)s --csv metrics.csv --llm --model claude-sonnet-5-5
   %(prog)s --csv metrics.csv --period "Week of Feb 10" --context "Shipped v2.1"
         """,
     )
@@ -550,7 +562,7 @@ Examples:
     parser.add_argument("--period", "-p", type=str, default="", help="Period label (e.g. 'Week of Feb 10, 2026')")
     parser.add_argument("--context", type=str, help="Additional context for the summary")
     parser.add_argument("--llm", action="store_true", help="Generate LLM-powered narrative")
-    parser.add_argument("--model", type=str, default="claude-3-5-sonnet-20241022", help="LLM model for narrative")
+    parser.add_argument("--model", type=str, default="claude-sonnet-5-5", help="LLM model for narrative")
     parser.add_argument("--output", "-o", type=str, help="Write markdown summary to file")
     args = parser.parse_args()
 

@@ -88,7 +88,7 @@ python scripts/nps-csat-summary.py nps --promoters 40 --passives 30 --detractors
 python scripts/survey-sample-size.py --margin 0.05 --confidence 0.95
 python scripts/latency-slo-calculator.py --availability 99.9 --requests-per-month 10e6
 python scripts/churn-risk-calculator.py --cohort "New Users" --usage-drop 40 --adoption 25 --tickets 12
-python scripts/prompt-cost-optimizer.py --file prompt.txt --model gpt-4o --requests-per-month 500000
+python scripts/prompt-cost-optimizer.py --file prompt.txt --model claude-opus-5-5 --requests-per-month 500000
 python scripts/data-drift-detector.py --baseline baseline.csv --current current.csv
 python scripts/adoption-funnel-analyzer.py --steps "Visit:10000" "Signup:4000" "Activate:2500" "Repeat:800"
 python scripts/sla-uptime-calculator.py --sla 99.9 --incidents 45 120 15 --forecast-days 90
@@ -135,9 +135,10 @@ python scripts/launch-checklist.py --name "Agent Copilot" --type backend --csv g
 ### Trusting the numbers
 
 - **Pricing** comes from one table ([scripts/model_pricing.py](./scripts/model_pricing.py)),
-  and every model carries a `last_verified` date. Anthropic rates are verified; Bedrock,
-  OpenAI, and Google entries are inherited from earlier versions of this toolkit and are
-  labeled `UNVERIFIED` until checked. Run `python scripts/model_pricing.py --check` to see
+  and every model carries a `last_verified` date. Anthropic, OpenAI, and Google
+  current-generation rates were checked against each vendor's pricing page on 2026-12-09;
+  Bedrock entries and a few retired-generation models are inherited from earlier versions
+  of this toolkit and are labeled `UNVERIFIED` until checked. Run `python scripts/model_pricing.py --check` to see
   what needs attention, and expect any comparison including an unverified model to say so.
 - **CSV headers** don't have to match exactly. `Duration (Minutes)`, `duration_minutes`,
   and `DURATION MINUTES` all resolve to the same column, so a raw Jira or analytics export

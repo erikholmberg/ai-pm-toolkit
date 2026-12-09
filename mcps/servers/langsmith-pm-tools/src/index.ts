@@ -22,7 +22,7 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 
-const LANGSMITH_API_KEY = process.env.LANGSMITH_API_KEY;
+const LANGSMITH_API_KEY = process.env.LANGSMITH_API_KEY ?? "";
 const LANGSMITH_ENDPOINT = process.env.LANGSMITH_ENDPOINT || "https://api.smith.langchain.com";
 
 if (!LANGSMITH_API_KEY) {

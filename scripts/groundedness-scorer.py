@@ -21,7 +21,7 @@ Usage:
     python groundedness-scorer.py --interactive
 
     # Use LLM judge for deeper analysis (requires API key)
-    python groundedness-scorer.py --csv pairs.csv --method llm --judge claude-3-5-sonnet-20241022
+    python groundedness-scorer.py --csv pairs.csv --method llm --judge claude-sonnet-5-5
 
 CSV format (header row required):
     id,source,response
@@ -78,6 +78,19 @@ try:
     OPENAI_AVAILABLE = True
 except ImportError:
     OPENAI_AVAILABLE = False
+
+
+def _anthropic_text(response) -> str:
+    """Visible text of an Anthropic response.
+
+    Current Claude models think by default, so content[0] is often a thinking
+    block rather than the answer — join the text blocks instead. A refusal
+    comes back as HTTP 200 with stop_reason "refusal" and no usable text, so
+    surface it as an error instead of scoring an empty string.
+    """
+    if getattr(response, "stop_reason", None) == "refusal":
+        raise RuntimeError("model declined the request (stop_reason: refusal)")
+    return "".join(b.text for b in response.content if getattr(b, "type", "") == "text")
 
 
 # ---------------------------------------------------------------------------
@@ -310,7 +323,7 @@ def composite_groundedness(
 def llm_groundedness_score(
     source: str,
     response: str,
-    judge_model: str = "claude-3-5-sonnet-20241022",
+    judge_model: str = "claude-sonnet-5-5",
 ) -> Dict[str, Any]:
     """
     Use an LLM to evaluate groundedness on a 1-5 scale with reasoning.
@@ -354,11 +367,10 @@ Provide your evaluation as valid JSON:"""
             client = anthropic.Anthropic()
             resp = client.messages.create(
                 model=judge_model,
-                max_tokens=1024,
-                temperature=0.0,
+                max_tokens=16000,
                 messages=[{"role": "user", "content": prompt}],
             )
-            text = resp.content[0].text
+            text = _anthropic_text(resp)
             tokens = resp.usage.input_tokens + resp.usage.output_tokens
         elif "gpt" in judge_model.lower():
             if not OPENAI_AVAILABLE:
@@ -616,7 +628,7 @@ def main():
 Examples:
   %(prog)s --csv pairs.csv
   %(prog)s --csv pairs.csv --method all --output report.json
-  %(prog)s --json pairs.json --method llm --judge claude-3-5-sonnet-20241022
+  %(prog)s --json pairs.json --method llm --judge claude-sonnet-5-5
   %(prog)s --interactive
         """,
     )
@@ -629,7 +641,7 @@ Examples:
         help="Scoring method: heuristic (fast, no API), llm (LLM judge), all (both) (default: heuristic)",
     )
     parser.add_argument(
-        "--judge", type=str, default="claude-3-5-sonnet-20241022",
+        "--judge", type=str, default="claude-sonnet-5-5",
         help="LLM judge model (for --method llm or all)",
     )
     parser.add_argument("--output", "-o", type=str, help="Write results to JSON file")

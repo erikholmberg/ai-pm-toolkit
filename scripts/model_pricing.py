@@ -13,8 +13,8 @@ confidently wrong number.
 Usage (as a library):
     from model_pricing import lookup, cost, staleness_warnings, PRICING
 
-    p = lookup("claude-opus-5")           # -> ModelPrice
-    c = cost("claude-opus-5", 1_000_000, 500_000)
+    p = lookup("claude-opus-5-5")         # -> ModelPrice
+    c = cost("claude-opus-5-5", 1_000_000, 500_000)
     for w in staleness_warnings():
         print(w)
 
@@ -22,7 +22,7 @@ Usage (as a CLI):
     python model_pricing.py --list
     python model_pricing.py --list --provider anthropic
     python model_pricing.py --check          # exit 1 if anything is stale/unverified
-    python model_pricing.py --cost claude-opus-5 --input-tokens 1e6 --output-tokens 5e5
+    python model_pricing.py --cost claude-opus-5-5 --input-tokens 1e6 --output-tokens 5e5
 
 Pricing conventions:
     - All prices are USD per 1,000,000 tokens ("per MTok").
@@ -61,6 +61,9 @@ class ModelPrice:
     # treat the numbers as indicative only.
     last_verified: Optional[str] = None
     notes: str = ""
+    # Cache reads are billed at this fraction of the base input price. It used
+    # to be a uniform 0.1x; newer models are cheaper, so it is per-model now.
+    cache_read_multiplier: float = 0.10
 
     def age_days(self, today: Optional[date] = None) -> Optional[int]:
         if not self.last_verified:
@@ -78,8 +81,12 @@ class ModelPrice:
 # Cache and batch multipliers (applied to the base input price)
 # ---------------------------------------------------------------------------
 # Anthropic: cache writes cost 1.25x base input at the 5-minute TTL and 2x at
-# the 1-hour TTL; cache reads cost ~0.1x. Batch API is 50% off all token usage.
-# Verified 2026-06-24 against platform.claude.com/docs/en/build-with-claude/prompt-caching
+# the 1-hour TTL on every model. Cache reads are 0.1x on most models but lower
+# on the newest ones (0.05x on Opus 5.5 / Sonnet 5.5, 0.025x on Fable 5.1 / 5.2),
+# so the read rate lives on each ModelPrice — use cache_read_multiplier(model).
+# CACHE_READ_MULTIPLIER below is only the default for models that don't set one.
+# Batch API is 50% off all token usage.
+# Verified 2026-12-09 against platform.claude.com/docs/en/about-claude/pricing
 CACHE_WRITE_5M_MULTIPLIER = 1.25
 CACHE_WRITE_1H_MULTIPLIER = 2.00
 CACHE_READ_MULTIPLIER = 0.10
@@ -88,49 +95,70 @@ BATCH_DISCOUNT = 0.50  # fraction off both input and output
 # Break-even reads for a cache entry to pay for itself, given the write premium:
 #   5m TTL: 1.25x + 0.1x  < 2x  -> pays off from the 2nd request
 #   1h TTL: 2.00x + 0.2x  < 3x  -> pays off from the 3rd request
+# Holds for every read multiplier at or below 0.1x, so it is model-independent.
 CACHE_BREAKEVEN_REQUESTS = {"5m": 2, "1h": 3}
 
 
 # ---------------------------------------------------------------------------
 # The table
 # ---------------------------------------------------------------------------
-_ANTHROPIC_SOURCE = "https://platform.claude.com/docs/en/about-claude/models/overview"
-_ANTHROPIC_VERIFIED = "2026-06-24"
+_ANTHROPIC_SOURCE = "https://platform.claude.com/docs/en/about-claude/pricing"
+_ANTHROPIC_VERIFIED = "2026-12-09"
+_OPENAI_SOURCE = "https://developers.openai.com/api/docs/pricing"
+_OPENAI_VERIFIED = "2026-12-09"
+_GOOGLE_SOURCE = "https://aistudio.google.com/docs/pricing"
+_GOOGLE_VERIFIED = "2026-12-09"
+
+
+def _anthropic(inp: float, out: float, notes: str = "", cache_read: float = 0.10) -> ModelPrice:
+    return ModelPrice(
+        inp, out, "anthropic", _ANTHROPIC_SOURCE, _ANTHROPIC_VERIFIED, notes,
+        cache_read_multiplier=cache_read,
+    )
+
 
 PRICING: Dict[str, ModelPrice] = {
     # --- Anthropic first-party API ---------------------------------------
-    "claude-fable-5": ModelPrice(
-        10.00, 50.00, "anthropic", _ANTHROPIC_SOURCE, _ANTHROPIC_VERIFIED,
-        "Most capable widely released model; 1M context, 128K max output.",
+    "claude-fable-5-2": _anthropic(
+        8.00, 40.00,
+        "Most capable widely released model; 1M context. Fast mode 16.00/80.00.",
+        cache_read=0.025,
     ),
-    "claude-mythos-5": ModelPrice(
-        10.00, 50.00, "anthropic", _ANTHROPIC_SOURCE, _ANTHROPIC_VERIFIED,
-        "Project Glasswing only; same capabilities and pricing as Fable 5.",
+    "claude-mythos-5-2": _anthropic(
+        8.00, 40.00,
+        "Limited availability; same pricing as Fable 5.2.",
+        cache_read=0.025,
     ),
-    "claude-opus-5": ModelPrice(
-        5.00, 25.00, "anthropic", _ANTHROPIC_SOURCE, _ANTHROPIC_VERIFIED,
-        "Current Opus. Fast mode is priced separately at 10.00/50.00.",
+    "claude-fable-5-1": _anthropic(10.00, 50.00, cache_read=0.025),
+    "claude-mythos-5-1": _anthropic(
+        10.00, 50.00, "Limited availability.", cache_read=0.025,
     ),
-    "claude-opus-4-8": ModelPrice(
-        5.00, 25.00, "anthropic", _ANTHROPIC_SOURCE, _ANTHROPIC_VERIFIED,
+    "claude-fable-5": _anthropic(10.00, 50.00),
+    "claude-mythos-5": _anthropic(10.00, 50.00, "Limited availability."),
+    "claude-opus-5-5": _anthropic(
+        4.00, 20.00,
+        "Current Opus. Fast mode is priced separately at 8.00/40.00.",
+        cache_read=0.05,
     ),
-    "claude-opus-4-7": ModelPrice(
-        5.00, 25.00, "anthropic", _ANTHROPIC_SOURCE, _ANTHROPIC_VERIFIED,
+    "claude-opus-5": _anthropic(
+        5.00, 25.00, "Fast mode (research preview) is 10.00/50.00.",
     ),
-    "claude-opus-4-6": ModelPrice(
-        5.00, 25.00, "anthropic", _ANTHROPIC_SOURCE, _ANTHROPIC_VERIFIED,
+    "claude-opus-4-8": _anthropic(5.00, 25.00),
+    "claude-opus-4-7": _anthropic(5.00, 25.00),
+    "claude-opus-4-6": _anthropic(5.00, 25.00),
+    "claude-sonnet-5-5": _anthropic(2.00, 10.00, "Current Sonnet.", cache_read=0.05),
+    "claude-sonnet-5": _anthropic(
+        2.00, 10.00,
+        "The 2.00/10.00 launch rate became the standard price; the planned "
+        "increase to 3.00/15.00 did not happen.",
     ),
-    "claude-sonnet-5": ModelPrice(
-        3.00, 15.00, "anthropic", _ANTHROPIC_SOURCE, _ANTHROPIC_VERIFIED,
-        "Introductory rate of 2.00/10.00 applies through 2026-08-31.",
+    "claude-sonnet-4-6": _anthropic(3.00, 15.00),
+    "claude-haiku-5-5": _anthropic(
+        0.10, 0.50,
+        "Current Haiku. Rate shown is for prompts up to 100K tokens; a request "
+        "whose prompt is larger bills at 0.50/2.50, which cost() does not model.",
     ),
-    "claude-sonnet-4-6": ModelPrice(
-        3.00, 15.00, "anthropic", _ANTHROPIC_SOURCE, _ANTHROPIC_VERIFIED,
-    ),
-    "claude-haiku-4-5": ModelPrice(
-        1.00, 5.00, "anthropic", _ANTHROPIC_SOURCE, _ANTHROPIC_VERIFIED,
-        "200K context (not 1M).",
-    ),
+    "claude-haiku-4-5": _anthropic(1.00, 5.00, "200K context (not 1M)."),
     # --- Amazon Bedrock (partner-operated; separate pricing) --------------
     # Bedrock publishes its own rates per region. These are carried over from
     # the toolkit's original tables and have never been verified against the
@@ -156,36 +184,54 @@ PRICING: Dict[str, ModelPrice] = {
         1.50, 2.00, "bedrock", "https://aws.amazon.com/bedrock/pricing/", None,
     ),
     # --- Other vendors ----------------------------------------------------
-    # Carried over from the toolkit's original tables. Unverified: the newest
-    # entries here predate the current model generations, so any comparison
-    # against them understates what a current competitor model costs.
+    # Current-generation entries were read off each vendor's pricing page on
+    # the date shown. Standard (non-batch, non-priority) text rates only.
+    "gpt-6.2-astra": ModelPrice(8.00, 40.00, "openai", _OPENAI_SOURCE, _OPENAI_VERIFIED),
+    "gpt-6.2-sol": ModelPrice(2.00, 10.00, "openai", _OPENAI_SOURCE, _OPENAI_VERIFIED),
+    "gpt-6.1-terra": ModelPrice(1.00, 5.00, "openai", _OPENAI_SOURCE, _OPENAI_VERIFIED),
+    "gpt-6-luna": ModelPrice(0.10, 0.50, "openai", _OPENAI_SOURCE, _OPENAI_VERIFIED),
     "gpt-4o": ModelPrice(
-        2.50, 10.00, "openai", "https://openai.com/api/pricing/", None,
+        2.50, 10.00, "openai", _OPENAI_SOURCE, _OPENAI_VERIFIED,
+        "Older generation, still listed.",
     ),
     "gpt-4o-mini": ModelPrice(
-        0.15, 0.60, "openai", "https://openai.com/api/pricing/", None,
+        0.15, 0.60, "openai", _OPENAI_SOURCE, _OPENAI_VERIFIED,
+        "Older generation, still listed.",
     ),
     "gpt-4-turbo": ModelPrice(
-        10.00, 30.00, "openai", "https://openai.com/api/pricing/", None,
+        10.00, 30.00, "openai", _OPENAI_SOURCE, None,
+        "No longer on the vendor's pricing page as of 2026-12-09; the figure is "
+        "the last one this toolkit carried and cannot be re-verified.",
+    ),
+    "gemini-4-carbon": ModelPrice(4.00, 20.00, "google", _GOOGLE_SOURCE, _GOOGLE_VERIFIED),
+    "gemini-4-neon": ModelPrice(3.00, 15.00, "google", _GOOGLE_SOURCE, _GOOGLE_VERIFIED),
+    "gemini-4-hydrogen": ModelPrice(1.50, 7.50, "google", _GOOGLE_SOURCE, _GOOGLE_VERIFIED),
+    "gemini-3.5-flash-lite": ModelPrice(
+        0.30, 2.50, "google", _GOOGLE_SOURCE, _GOOGLE_VERIFIED,
     ),
     "gemini-1.5-pro": ModelPrice(
-        1.25, 5.00, "google", "https://ai.google.dev/pricing", None,
+        1.25, 5.00, "google", _GOOGLE_SOURCE, None,
+        "No longer on the vendor's pricing page as of 2026-12-09.",
     ),
     "gemini-1.5-flash": ModelPrice(
-        0.075, 0.30, "google", "https://ai.google.dev/pricing", None,
+        0.075, 0.30, "google", _GOOGLE_SOURCE, None,
+        "No longer on the vendor's pricing page as of 2026-12-09.",
     ),
 }
 
 # Short aliases and legacy names -> canonical key. Keeps older CLI invocations
 # working after the table was consolidated.
 ALIASES: Dict[str, str] = {
-    "claude": "claude-opus-5",
-    "opus": "claude-opus-5",
-    "sonnet": "claude-sonnet-5",
-    "haiku": "claude-haiku-4-5",
-    "fable": "claude-fable-5",
+    "claude": "claude-opus-5-5",
+    "opus": "claude-opus-5-5",
+    "sonnet": "claude-sonnet-5-5",
+    "haiku": "claude-haiku-5-5",
+    "fable": "claude-fable-5-2",
+    "anthropic.claude-opus-5-5": "claude-opus-5-5",
     "anthropic.claude-opus-5": "claude-opus-5",
+    "anthropic.claude-sonnet-5-5": "claude-sonnet-5-5",
     "anthropic.claude-sonnet-5": "claude-sonnet-5",
+    "anthropic.claude-haiku-5-5": "claude-haiku-5-5",
     "anthropic.claude-haiku-4-5": "claude-haiku-4-5",
     "titan": "bedrock.amazon-titan-text-express",
     "titan-text-express": "bedrock.amazon-titan-text-express",
@@ -200,14 +246,17 @@ ALIASES: Dict[str, str] = {
 # Models the toolkit used to price that no longer exist. Pointing at the
 # replacement beats silently falling through to a substring match.
 RETIRED: Dict[str, str] = {
-    "claude-3-5-sonnet": "claude-sonnet-5",
-    "claude-3-5-sonnet-v2": "claude-sonnet-5",
-    "claude-3-5-sonnet-20241022": "claude-sonnet-5",
-    "claude-3-sonnet": "claude-sonnet-5",
-    "claude-3-opus": "claude-opus-5",
-    "claude-3-haiku": "claude-haiku-4-5",
-    "claude-3-5-haiku": "claude-haiku-4-5",
-    "claude-2.1": "claude-sonnet-5",
+    "claude-3-5-sonnet": "claude-sonnet-5-5",
+    "claude-3-5-sonnet-v2": "claude-sonnet-5-5",
+    "claude-3-5-sonnet-20241022": "claude-sonnet-5-5",
+    "claude-3-sonnet": "claude-sonnet-5-5",
+    "claude-3-sonnet-20240229": "claude-sonnet-5-5",
+    "claude-3-opus": "claude-opus-5-5",
+    "claude-3-opus-20240229": "claude-opus-5-5",
+    "claude-3-haiku": "claude-haiku-5-5",
+    "claude-3-haiku-20240307": "claude-haiku-5-5",
+    "claude-3-5-haiku": "claude-haiku-5-5",
+    "claude-2.1": "claude-sonnet-5-5",
     "gpt-4": "gpt-4-turbo",
     "gpt-3.5-turbo": "gpt-4o-mini",
 }
@@ -268,6 +317,11 @@ def get_pricing(model: str) -> Tuple[float, float]:
     return p.input_per_mtok, p.output_per_mtok
 
 
+def cache_read_multiplier(model: str) -> float:
+    """Fraction of the base input price a cache read costs on this model."""
+    return lookup(model).cache_read_multiplier
+
+
 def cost(
     model: str,
     input_tokens: float,
@@ -293,7 +347,7 @@ def cost(
 
     input_cost = input_tokens * per_token_in
     output_cost = output_tokens * per_token_out
-    cache_read_cost = cached_input_tokens * per_token_in * CACHE_READ_MULTIPLIER
+    cache_read_cost = cached_input_tokens * per_token_in * p.cache_read_multiplier
     cache_write_cost = cache_write_tokens * per_token_in * write_multiplier
 
     total = input_cost + output_cost + cache_read_cost + cache_write_cost
@@ -391,8 +445,8 @@ Examples:
   model_pricing.py --list
   model_pricing.py --list --provider anthropic
   model_pricing.py --check
-  model_pricing.py --cost claude-opus-5 --input-tokens 1e6 --output-tokens 5e5
-  model_pricing.py --cost claude-opus-5 --input-tokens 1e6 --output-tokens 5e5 --batch
+  model_pricing.py --cost claude-opus-5-5 --input-tokens 1e6 --output-tokens 5e5
+  model_pricing.py --cost claude-opus-5-5 --input-tokens 1e6 --output-tokens 5e5 --batch
         """,
     )
     parser.add_argument("--list", action="store_true", help="List all models and prices")
@@ -428,7 +482,8 @@ Examples:
         for name in names:
             print(_fmt_row(name, PRICING[name]))
         print(
-            f"\nCache read {CACHE_READ_MULTIPLIER:.2f}x input; cache write "
+            f"\nCache read {CACHE_READ_MULTIPLIER:.2f}x input on most models "
+            f"(0.05x on Opus 5.5 / Sonnet 5.5, 0.025x on Fable 5.1 / 5.2); cache write "
             f"{CACHE_WRITE_5M_MULTIPLIER:.2f}x (5m) / {CACHE_WRITE_1H_MULTIPLIER:.2f}x "
             f"(1h); batch {BATCH_DISCOUNT:.0%} off."
         )

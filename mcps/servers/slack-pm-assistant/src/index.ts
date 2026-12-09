@@ -357,7 +357,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         
         const query = args?.query as string;
         const count = Math.min((args?.count as number) || 20, 100);
-        const sort = (args?.sort as string) || "score";
+        const sort = args?.sort === "timestamp" ? "timestamp" : "score";
         
         const result = await userClient.search.messages({
           query,
