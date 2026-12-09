@@ -19,7 +19,7 @@ You are a prompt engineering expert. Help me improve this prompt.
 ---
 
 ## Context
-- LLM Being Used: [e.g., GPT-4, Claude, Llama]
+- LLM Being Used: [e.g., Claude, GPT, Gemini, Llama]
 - Use Case: [WHAT THIS PROMPT IS FOR]
 - Current Issues: [WHAT'S NOT WORKING WELL]
 

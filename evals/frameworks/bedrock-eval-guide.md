@@ -23,7 +23,7 @@ import boto3
 import json
 
 client = boto3.client("bedrock-runtime")
-model_id = "anthropic.claude-3-5-sonnet-v2-20241022"
+model_id = "<MODEL_ID>"  # copy the exact ID from the Bedrock model catalog
 
 def invoke(prompt: str, max_tokens: int = 1024) -> str:
     body = {
@@ -58,7 +58,7 @@ Amazon Bedrock has a **Model Evaluation** feature in the console (and APIs) for:
 ### 3. Hybrid: Generate on Bedrock, judge elsewhere
 
 - **Generate** responses with Bedrock (script or pipeline above).
-- **Judge** with your existing LLM-as-judge (e.g. Claude or GPT-4 via API) or with automated metrics.
+- **Judge** with your existing LLM-as-judge (e.g. Claude via API) or with automated metrics.
 - **Compare** multiple Bedrock models (e.g. Claude vs Llama vs Mistral) on the same test set using the same judge and metrics.
 
 ---

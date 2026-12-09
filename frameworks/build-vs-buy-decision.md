@@ -231,7 +231,7 @@ These factors are unique to AI/ML build-vs-buy decisions and often overlooked.
 Most successful AI products follow this pattern:
 
 ```
-Phase 1 (0-6 months):    Use API (GPT-4, Claude, etc.)
+Phase 1 (0-6 months):    Use API (a hosted frontier model)
                           → Validate product-market fit
                           → Build eval suite
                           → Collect user data and feedback
@@ -253,9 +253,9 @@ Use different solutions for different tiers of the same feature:
 
 | Tier | Model | Use Case |
 |------|-------|----------|
-| Simple requests | Small/fast model (Haiku, GPT-4o-mini) | Low-cost, high-volume |
-| Standard requests | Mid-tier API (Sonnet, GPT-4o) | Balance of quality and cost |
-| Complex requests | Best available (Opus, GPT-4) or custom | Quality-critical, lower volume |
+| Simple requests | Small/fast model (e.g. Claude Haiku, or another provider's smallest tier) | Low-cost, high-volume |
+| Standard requests | Mid-tier API (e.g. Claude Sonnet, or another provider's mid tier) | Balance of quality and cost |
+| Complex requests | Best available (e.g. Claude Opus, or another provider's top tier) or custom | Quality-critical, lower volume |
 
 ---
 

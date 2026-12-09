@@ -37,7 +37,7 @@ DEFAULT_POLICY = {
             "cost_per_1k": 0.005,
         },
         {
-            "id": "claude-3-5-sonnet",
+            "id": "claude-sonnet-5-5",
             "provider": "anthropic",
             "quality_score": 0.9,
             "latency_ms": 2800,
